@@ -1,0 +1,3245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STRONGELLA RESTAURANT — A/C Hall Booking & Quotation System</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Sinhala', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .font-display {
+      font-family: 'Playfair Display', serif;
+    }
+    .sinhala-text {
+      font-family: 'Noto Sans Sinhala', 'Plus Jakarta Sans', sans-serif;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    @media print {
+      body {
+        background: #ffffff !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-break-inside {
+        break-inside: avoid;
+      }
+      body.printing-quote #main-app-shell {
+        display: none !important;
+      }
+      body.printing-quote #quote-modal {
+        position: static !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        display: block !important;
+      }
+      body.printing-quote #quote-modal-card {
+        box-shadow: none !important;
+        border: none !important;
+        max-width: 100% !important;
+        width: 100% !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 antialiased">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none no-print"></div>
+
+  <!-- ===================================================================== -->
+  <!-- STAFF AUTHENTICATION LOGIN SCREEN                                     -->
+  <!-- ===================================================================== -->
+  <div id="login-screen" class="min-h-screen flex items-center justify-center bg-slate-950 px-4 py-8 relative overflow-hidden no-print">
+    <!-- Subtle Background Accent Glows -->
+    <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-emerald-600/15 blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-amber-500/10 blur-3xl pointer-events-none"></div>
+
+    <div class="w-full max-w-md bg-slate-900/95 backdrop-blur-md border border-slate-800 rounded-3xl shadow-2xl overflow-hidden relative z-10">
+      <!-- Top Brand Header -->
+      <div class="px-7 pt-8 pb-6 text-center border-b border-slate-800/80 bg-slate-950/60">
+        <div class="w-14 h-14 rounded-2xl bg-white p-1.5 mx-auto mb-3.5 flex items-center justify-center shadow-md ring-2 ring-amber-400/80">
+          <svg viewBox="0 0 220 220" width="44" height="44" class="w-11 h-11 block" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Strongella Logo">
+            <g transform="rotate(-34 110 110)">
+              <path d="M74 22 L146 22 L152 82 L68 82 Z" fill="#0f172a"/>
+              <path d="M68 74 L152 74 L154 84 L66 84 Z" fill="#ffffff"/>
+              <path d="M67 84 L153 84 L155 92 L65 92 Z" fill="#0f172a"/>
+              <path d="M36 90 C54 106, 166 106, 184 88 C176 114, 142 122, 110 122 C78 122, 44 114, 36 90 Z" fill="#0f172a"/>
+              <path d="M56 96 C82 108, 138 108, 164 96 C144 112, 76 112, 56 96 Z" fill="#ffffff"/>
+              <path d="M64 112 C62 142, 82 166, 110 172 C138 166, 158 142, 156 112 C150 136, 132 154, 110 158 C88 154, 70 136, 64 112 Z" fill="#0f172a"/>
+              <path d="M94 138 Q103 131 110 136 Q117 131 126 138 Q110 142 94 138 Z" fill="#0f172a"/>
+              <path d="M96 140 Q110 150 124 140 Q110 143 96 140 Z" fill="#0f172a"/>
+              <path d="M52 184 L96 174 L84 192 Z" fill="#0f172a"/>
+              <path d="M168 184 L124 174 L136 192 Z" fill="#0f172a"/>
+              <path d="M92 178 L106 184 L92 192 Z" fill="#0f172a"/>
+              <path d="M128 178 L114 184 L128 192 Z" fill="#0f172a"/>
+              <circle cx="110" cy="185" r="4.5" fill="#0f172a"/>
+              <path d="M106 189 L101 204 M114 189 L119 204" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+        <h1 class="font-display text-xl font-bold tracking-wide text-white">STRONGELLA RESTAURANT</h1>
+        <p class="text-xs text-slate-400 mt-1">A/C Hall Booking &amp; Quotation Management Portal</p>
+        <span class="inline-flex items-center gap-1.5 mt-3 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[11px] font-semibold">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          Authorized Staff Login
+        </span>
+      </div>
+
+      <!-- Login Form (Dual inline + listener bindings so login always fires cleanly) -->
+      <form id="login-form" novalidate onsubmit="return window.attemptLogin(event);" class="p-7 space-y-4">
+        <div id="login-error-box" class="hidden p-3 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-200 text-xs font-semibold flex items-center gap-2">
+          <span>⚠️</span>
+          <span id="login-error-msg">Invalid username or password. Please try again.</span>
+        </div>
+
+        <div>
+          <label for="login-username" class="block text-xs font-semibold text-slate-300 mb-1.5">User Name</label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+            </span>
+            <input type="text" id="login-username" autocomplete="username" onkeydown="if(event.key==='Enter'){event.preventDefault();window.attemptLogin(event);}" placeholder="Enter your username" class="w-full rounded-xl bg-slate-950/90 border border-slate-700 pl-10 pr-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/25 outline-none transition" />
+          </div>
+        </div>
+
+        <div>
+          <label for="login-password" class="block text-xs font-semibold text-slate-300 mb-1.5">Password</label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            </span>
+            <input type="password" id="login-password" autocomplete="current-password" onkeydown="if(event.key==='Enter'){event.preventDefault();window.attemptLogin(event);}" placeholder="Enter your password" class="w-full rounded-xl bg-slate-950/90 border border-slate-700 pl-10 pr-11 py-2.5 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/25 outline-none transition" />
+            <button type="button" id="btn-toggle-password" onclick="window.toggleLoginPassword()" aria-label="Show or hide password" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-200 cursor-pointer">
+              <svg id="icon-eye-open" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+              <svg id="icon-eye-closed" class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <button type="button" id="btn-login-submit" onclick="window.attemptLogin(event)" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-lg shadow-emerald-950/50 transition flex items-center justify-center gap-2 cursor-pointer mt-2">
+          <span>Sign In to System</span>
+          <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </button>
+
+        <!-- One-Click Quick Staff Select Helpers -->
+        <div class="pt-3 border-t border-slate-800/80">
+          <p class="text-[11px] text-slate-400 text-center mb-2">Quick Staff Select (Pre-fill Username):</p>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" data-quick-user="dhammika" onclick="window.quickFillLogin('dhammika')" class="quick-staff-btn py-1.5 px-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-700 hover:border-emerald-500/60 text-slate-200 text-xs font-semibold capitalize transition cursor-pointer">
+              dhammika
+            </button>
+            <button type="button" data-quick-user="seenu" onclick="window.quickFillLogin('seenu')" class="quick-staff-btn py-1.5 px-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-700 hover:border-emerald-500/60 text-slate-200 text-xs font-semibold capitalize transition cursor-pointer">
+              seenu
+            </button>
+            <button type="button" data-quick-user="ananda" onclick="window.quickFillLogin('ananda')" class="quick-staff-btn py-1.5 px-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-700 hover:border-emerald-500/60 text-slate-200 text-xs font-semibold capitalize transition cursor-pointer">
+              ananda
+            </button>
+          </div>
+        </div>
+
+        <p class="text-center text-[11px] text-slate-500 pt-1">
+          430/1A, Ganemulla Road, Kadawatha • +94 77 697 9121
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Main Application Shell (Hidden until authenticated) -->
+  <div id="main-app-shell" class="hidden flex-1 flex flex-col">
+
+    <!-- Compact Top Hospitality Navbar -->
+    <header class="bg-slate-950 text-white border-b border-slate-800 sticky top-0 z-30 shadow-sm no-print">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between py-2.5 gap-2.5">
+          <!-- Left: Compact Logo Badge + Restaurant Identity -->
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-white p-1 flex items-center justify-center shadow-sm ring-1 ring-amber-400/70 shrink-0" title="Strongella Restaurant">
+              <svg viewBox="0 0 220 220" width="28" height="28" class="w-7 h-7 block" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Strongella Logo">
+                <g transform="rotate(-34 110 110)">
+                  <path d="M74 22 L146 22 L152 82 L68 82 Z" fill="#0f172a"/>
+                  <path d="M68 74 L152 74 L154 84 L66 84 Z" fill="#ffffff"/>
+                  <path d="M67 84 L153 84 L155 92 L65 92 Z" fill="#0f172a"/>
+                  <path d="M36 90 C54 106, 166 106, 184 88 C176 114, 142 122, 110 122 C78 122, 44 114, 36 90 Z" fill="#0f172a"/>
+                  <path d="M56 96 C82 108, 138 108, 164 96 C144 112, 76 112, 56 96 Z" fill="#ffffff"/>
+                  <path d="M64 112 C62 142, 82 166, 110 172 C138 166, 158 142, 156 112 C150 136, 132 154, 110 158 C88 154, 70 136, 64 112 Z" fill="#0f172a"/>
+                  <path d="M94 138 Q103 131 110 136 Q117 131 126 138 Q110 142 94 138 Z" fill="#0f172a"/>
+                  <path d="M96 140 Q110 150 124 140 Q110 143 96 140 Z" fill="#0f172a"/>
+                  <path d="M52 184 L96 174 L84 192 Z" fill="#0f172a"/>
+                  <path d="M168 184 L124 174 L136 192 Z" fill="#0f172a"/>
+                  <path d="M92 178 L106 184 L92 192 Z" fill="#0f172a"/>
+                  <path d="M128 178 L114 184 L128 192 Z" fill="#0f172a"/>
+                  <circle cx="110" cy="185" r="4.5" fill="#0f172a"/>
+                  <path d="M106 189 L101 204 M114 189 L119 204" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>
+                </g>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <h1 class="font-display text-base sm:text-lg font-bold tracking-wide text-white truncate">STRONGELLA RESTAURANT</h1>
+                <span class="hidden sm:inline-flex items-center px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">A/C Hall</span>
+              </div>
+              <p class="text-[11px] text-slate-400 truncate">
+                430/1A, Ganemulla Road, Kadawatha &nbsp;•&nbsp; <span class="text-amber-300 font-medium">+94 77 697 9121</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Right: Pill Navigation Tabs & Staff Session Controls -->
+          <div class="flex flex-wrap items-center justify-between lg:justify-end gap-2">
+            <nav class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0" aria-label="Main Tabs">
+              <button type="button" data-tab="bookings" id="tab-btn-bookings" class="tab-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition bg-emerald-600 text-white shadow-sm cursor-pointer">
+                <svg class="w-3.5 h-3.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                Hall Schedule
+              </button>
+              <button type="button" data-tab="calculator" id="tab-btn-calculator" class="tab-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition bg-white/10 text-slate-200 hover:bg-white/15 cursor-pointer">
+                <svg class="w-3.5 h-3.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                Quotation Builder
+              </button>
+              <button type="button" data-tab="drafts" id="tab-btn-drafts" class="tab-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition bg-white/10 text-slate-200 hover:bg-white/15 cursor-pointer">
+                <svg class="w-3.5 h-3.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>
+                Saved Drafts
+                <span id="nav-drafts-count" class="px-1.5 py-0.2 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold">0</span>
+              </button>
+              <button type="button" data-tab="brochure" id="tab-btn-brochure" class="tab-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition bg-white/10 text-slate-200 hover:bg-white/15 cursor-pointer">
+                <svg class="w-3.5 h-3.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                Rate Card &amp; Brochure
+              </button>
+            </nav>
+
+            <!-- Logged-in Staff Badge & Logout -->
+            <div class="flex items-center gap-2 pl-2 border-l border-slate-800 shrink-0">
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-[11px] font-semibold text-slate-200">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span id="nav-current-user" class="capitalize">Staff</span>
+              </div>
+              <button type="button" id="btn-logout" onclick="window.logoutUser()" title="Sign Out" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-xs font-semibold transition cursor-pointer">
+                <svg class="w-3.5 h-3.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+                <span>Logout</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Operational Policy Strip -->
+    <div class="bg-white border-b border-slate-200 no-print">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-semibold">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span> Flexible PAX
+          </span>
+          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-semibold">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Kitchen 10:30 PM
+          </span>
+          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-semibold">
+            <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span> Restaurant 11:30 PM
+          </span>
+          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200 font-semibold">
+            Free Hall &gt; Rs. 50,000 (5h)
+          </span>
+          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-semibold">
+            Add. Hr: Rs. 3,000 | Midnight: Rs. 3,500/hr
+          </span>
+        </div>
+        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-50 text-amber-900 border border-amber-200 font-semibold">
+          <span>⏳</span> 24h Pre-booking (Buffet / 1KG Bites)
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Workspace Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+      <!-- =================================================================== -->
+      <!-- TAB 1: HALL SCHEDULE & NEW BOOKING                                  -->
+      <!-- =================================================================== -->
+      <section id="tab-bookings" class="space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+          <!-- Left Column: New / Edit A/C Hall Reservation Form -->
+          <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
+              <div>
+                <h2 id="booking-form-title" class="font-bold text-sm tracking-wide">New A/C Hall Reservation</h2>
+                <p class="text-[11px] text-slate-400">Flexible Guest Capacity • Real-time conflict &amp; closing check</p>
+              </div>
+              <button type="button" id="btn-reset-booking" class="hidden text-xs px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-amber-300 font-semibold cursor-pointer">
+                Cancel Edit
+              </button>
+            </div>
+
+            <form id="booking-form" class="p-5 space-y-4">
+              <input type="hidden" id="edit-booking-id" value="" />
+
+              <!-- Customer Name & Phone -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Customer Name *</label>
+                  <input type="text" id="bk-name" required placeholder="e.g., Kasun Perera" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Contact Number *</label>
+                  <input type="tel" id="bk-phone" required placeholder="e.g., 077 123 4567" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none" />
+                </div>
+              </div>
+
+              <!-- Event Type & PAX -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Event / Function Type</label>
+                  <select id="bk-event-type" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none">
+                    <option value="Birthday Party">Birthday Party</option>
+                    <option value="Family Get-Together">Family Get-Together</option>
+                    <option value="Corporate / Office Party">Corporate / Office Party</option>
+                    <option value="Anniversary Dinner">Anniversary Dinner</option>
+                    <option value="Friends Night / Bites">Friends Night / Bites</option>
+                    <option value="Other Function">Other Function</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Guest Count (PAX) *</label>
+                  <input type="number" id="bk-pax" min="1" value="25" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none" />
+                </div>
+              </div>
+
+              <!-- Date, Start Time & Duration -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Event Date *</label>
+                  <input type="date" id="bk-date" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Start Time *</label>
+                  <input type="time" id="bk-start" value="18:30" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Duration (Hrs)</label>
+                  <select id="bk-hours" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none">
+                    <option value="3">3 Hours</option>
+                    <option value="4">4 Hours</option>
+                    <option value="5" selected>5 Hours (Standard)</option>
+                    <option value="6">6 Hours (+1 Add. Hr)</option>
+                    <option value="7">7 Hours (+2 Add. Hrs)</option>
+                    <option value="8">8 Hours (+3 Add. Hrs)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Hall Option & Sound System -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">A/C Hall Package Option</label>
+                  <select id="bk-hall-option" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none">
+                    <option value="option2">Option 02: Restaurant Food (Free &gt;50k / Rs. 3,000/hr)</option>
+                    <option value="option1">Option 01: Outside Food Allowed (Rs. 20,000 / 5h)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Sounds &amp; Multimedia</label>
+                  <select id="bk-sound" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none">
+                    <option value="none">No Sound System (Rs. 0)</option>
+                    <option value="multimedia">Multimedia / Sound + 02 Mic (Rs. 5,000)</option>
+                    <option value="jbl">JBL Partybox 310 + Mic (Rs. 3,000)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Food Plan & Advance Status -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Catering Plan</label>
+                  <select id="bk-catering" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none">
+                    <option value="Buffet Menu">Buffet Menu (24h Pre-book)</option>
+                    <option value="1KG Bites + A La Carte">1KG Bites + A La Carte</option>
+                    <option value="Bites & Normal Menu">Bites &amp; Normal Menu</option>
+                    <option value="Outside Food (Option 01)">Outside Food (Option 01)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Booking Status (Rs. 10,000 Adv.)</label>
+                  <select id="bk-status" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none">
+                    <option value="Confirmed (Advance Paid)">Confirmed (Rs. 10,000 Advance Paid)</option>
+                    <option value="Tentative (Pending Advance)">Tentative (Pending Rs. 10,000 Advance)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Live Schedule & Policy Alert Box -->
+              <div id="bk-live-alerts" class="space-y-1.5 text-xs"></div>
+
+              <!-- Notes -->
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Special Notes / Menu Summary</label>
+                <textarea id="bk-notes" rows="2" placeholder="e.g., Menu 03 selected, Plates & Glass included, JBL speaker..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none"></textarea>
+              </div>
+
+              <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2 cursor-pointer">
+                <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                <span id="bk-submit-label">Save A/C Hall Reservation</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Right Column: Scheduled Hall Bookings & Timeline -->
+          <div class="lg:col-span-7 space-y-4">
+            <!-- Summary KPI Cards -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+                <p class="text-[11px] font-semibold text-slate-500 uppercase">Total Bookings</p>
+                <p id="kpi-total" class="text-xl font-extrabold text-slate-900 mt-0.5">0</p>
+              </div>
+              <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+                <p class="text-[11px] font-semibold text-emerald-700 uppercase">Confirmed (Adv. Paid)</p>
+                <p id="kpi-confirmed" class="text-xl font-extrabold text-emerald-700 mt-0.5">0</p>
+              </div>
+              <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+                <p class="text-[11px] font-semibold text-amber-700 uppercase">Pending Advance</p>
+                <p id="kpi-tentative" class="text-xl font-extrabold text-amber-600 mt-0.5">0</p>
+              </div>
+              <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+                <p class="text-[11px] font-semibold text-slate-500 uppercase">Hall Capacity</p>
+                <p class="text-xl font-extrabold text-slate-900 mt-0.5">Flexible <span class="text-xs font-normal text-slate-500">PAX</span></p>
+              </div>
+            </div>
+
+            <!-- Filter Bar -->
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <input type="date" id="filter-date" class="rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-medium bg-white focus:border-emerald-600 outline-none" />
+                <button type="button" id="btn-clear-date-filter" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer">All Dates</button>
+              </div>
+              <input type="text" id="filter-search" placeholder="Search customer or phone..." class="rounded-xl border border-slate-300 px-3 py-1.5 text-xs w-full sm:w-56 focus:border-emerald-600 outline-none" />
+            </div>
+
+            <!-- Bookings List Container -->
+            <div id="bookings-list" class="space-y-3"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- TAB 2: INTERACTIVE QUOTATION / ORDER DRAFT BUILDER                  -->
+      <!-- =================================================================== -->
+      <section id="tab-calculator" class="hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+          <!-- Left Column: Menu & Hall Charge Selector (7 cols) -->
+          <div class="lg:col-span-7 space-y-5">
+
+            <!-- Step 1: Customer, Event & Advance Payment Status -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                <div>
+                  <h2 class="font-bold text-sm text-slate-900">1. Customer, Event &amp; Payment Details</h2>
+                  <p class="text-xs text-slate-500">Fill customer details or import an existing A/C Hall reservation</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <select id="qt-import-booking" class="rounded-xl border border-slate-300 px-2.5 py-1.5 text-xs bg-slate-50 font-semibold text-slate-700 max-w-[200px]">
+                    <option value="">Import from Hall Schedule...</option>
+                  </select>
+                  <button type="button" id="btn-new-draft" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer">Reset</button>
+                </div>
+              </div>
+
+              <input type="hidden" id="qt-draft-id" value="" />
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Customer Name *</label>
+                  <input type="text" id="qt-customer" placeholder="e.g., Nimal Silva" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Contact Number *</label>
+                  <input type="tel" id="qt-phone" placeholder="e.g., 077 697 9121" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Quotation Ref ID</label>
+                  <input type="text" id="qt-ref" readonly class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-mono font-bold text-slate-700" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Event Date</label>
+                  <input type="date" id="qt-date" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Start Time</label>
+                  <input type="time" id="qt-start" value="18:30" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Duration (Hrs)</label>
+                  <select id="qt-hours" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:border-emerald-600 outline-none">
+                    <option value="3">3 Hours</option>
+                    <option value="4">4 Hours</option>
+                    <option value="5" selected>5 Hours</option>
+                    <option value="6">6 Hours (+1 Add. Hr)</option>
+                    <option value="7">7 Hours (+2 Add. Hrs)</option>
+                    <option value="8">8 Hours (+3 Add. Hrs)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Guests (PAX)</label>
+                  <input type="number" id="qt-pax" min="1" value="30" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold focus:border-emerald-600 outline-none" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">A/C Hall Option</label>
+                  <select id="qt-hall-option" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:border-emerald-600 outline-none">
+                    <option value="option2">Option 02: Restaurant Food (Free &gt;50k / Rs. 3,000/hr)</option>
+                    <option value="option1">Option 01: Outside Food Allowed (Rs. 20,000 / 5h)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Sound / Multimedia Package</label>
+                  <select id="qt-sound" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:border-emerald-600 outline-none">
+                    <option value="none">No Sound System (Rs. 0)</option>
+                    <option value="multimedia">Multimedia / Sound + 02 Mic (Rs. 5,000)</option>
+                    <option value="jbl">JBL Partybox 310 + Mic (Rs. 3,000)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Checkboxes Row: Plates & Glass, Service Charge, Advance Paid -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+                <label class="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-slate-100/70 cursor-pointer">
+                  <input type="checkbox" id="qt-plates-glass" class="mt-0.5 w-4 h-4 rounded text-emerald-600 focus:ring-emerald-600 cursor-pointer" />
+                  <div class="text-xs">
+                    <span class="font-bold text-slate-900 block">Buffet Plates &amp; Glass</span>
+                    <span class="text-slate-600">Add Rs. 5,000.00</span>
+                  </div>
+                </label>
+
+                <label class="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-slate-100/70 cursor-pointer">
+                  <input type="checkbox" id="qt-service-charge" checked class="mt-0.5 w-4 h-4 rounded text-emerald-600 focus:ring-emerald-600 cursor-pointer" />
+                  <div class="text-xs">
+                    <span class="font-bold text-slate-900 block">10% Service Charge</span>
+                    <span class="text-slate-600">Standard on Food</span>
+                  </div>
+                </label>
+
+                <label id="qt-advance-paid-box" class="flex items-start gap-2.5 p-3 rounded-xl border border-amber-300 bg-amber-50/70 hover:bg-amber-100/60 cursor-pointer transition">
+                  <input type="checkbox" id="qt-advance-paid" class="mt-0.5 w-4 h-4 rounded text-emerald-600 focus:ring-emerald-600 cursor-pointer" />
+                  <div class="text-xs">
+                    <span class="font-bold text-slate-900 block">Advance Paid (Rs. 10k)</span>
+                    <span id="qt-advance-paid-hint" class="text-amber-800">Unchecked: Pending Adv.</span>
+                  </div>
+                </label>
+              </div>
+
+              <!-- Order Notes -->
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Order Details / Special Instructions</label>
+                <textarea id="qt-order-notes" rows="2" placeholder="e.g., Welcome drinks at 6:30 PM, Buffet served at 8:00 PM, Chicken devilled spicy..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 outline-none"></textarea>
+              </div>
+
+              <div id="qt-prebook-alert"></div>
+            </div>
+
+            <!-- Step 2: Menu Selection Sub-Tabs -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+              <div class="px-5 py-3.5 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-2">
+                <h2 class="font-bold text-sm">2. Select Buffet Package, 1KG Bites, Menu or Custom Items</h2>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" data-food-tab="buffet" id="food-subtab-buffet" class="food-subtab px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-600 text-white cursor-pointer">Buffet Menus (01–06)</button>
+                  <button type="button" data-food-tab="onekg" id="food-subtab-onekg" class="food-subtab px-3 py-1 rounded-lg text-xs font-semibold bg-white/10 text-slate-200 hover:bg-white/20 cursor-pointer">1KG Rate Card</button>
+                  <button type="button" data-food-tab="bites" id="food-subtab-bites" class="food-subtab px-3 py-1 rounded-lg text-xs font-semibold bg-white/10 text-slate-200 hover:bg-white/20 cursor-pointer">Bites (250g/200g)</button>
+                  <button type="button" data-food-tab="normal" id="food-subtab-normal" class="food-subtab px-3 py-1 rounded-lg text-xs font-semibold bg-white/10 text-slate-200 hover:bg-white/20 cursor-pointer">Normal Menu</button>
+                  <button type="button" data-food-tab="custom" id="food-subtab-custom" class="food-subtab px-3 py-1 rounded-lg text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-400/40 hover:bg-amber-500/30 cursor-pointer flex items-center gap-1">
+                    <span>+ Custom Item</span>
+                    <span id="custom-items-badge" class="hidden px-1.5 py-0.2 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold">0</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Food Sub-Tab A: Buffet Menus 01 - 06 -->
+              <div id="food-panel-buffet" class="p-5 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-950">
+                  <div>
+                    <strong>Pre-Booking Policy:</strong> Buffet Menu requires at least <strong>24 hours (1 Day)</strong> advance notice. Uses the &le;50 Heads or &gt;50 Heads tier rate automatically based on PAX (custom rate override supported).
+                  </div>
+                  <button type="button" id="btn-clear-buffet" class="px-2.5 py-1 rounded-lg bg-white border border-amber-300 text-amber-900 font-semibold hover:bg-amber-100 shrink-0 cursor-pointer">Clear Buffet</button>
+                </div>
+                <div id="buffet-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+              </div>
+
+              <!-- Food Sub-Tab B: 1KG Rate Card -->
+              <div id="food-panel-onekg" class="hidden p-5 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-950">
+                  <span><strong>1KG Rate Card:</strong> Pre-booking required at least <strong>24 hours (1 Day)</strong> in advance.</span>
+                  <input type="text" id="search-onekg" placeholder="Filter 1KG items..." class="rounded-lg border border-amber-300 bg-white px-2.5 py-1 text-xs w-full sm:w-48 outline-none" />
+                </div>
+                <div id="onekg-items-list" class="space-y-4"></div>
+              </div>
+
+              <!-- Food Sub-Tab C: Bites Menu (250g / 200g / 100g) -->
+              <div id="food-panel-bites" class="hidden p-5 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <span class="text-xs text-slate-600">Standard Bites Portions (250g / 200g / 100g)</span>
+                  <input type="text" id="search-bites" placeholder="Search bites..." class="rounded-xl border border-slate-300 px-3 py-1.5 text-xs w-full sm:w-56 outline-none" />
+                </div>
+                <div id="bites-items-list" class="space-y-4"></div>
+              </div>
+
+              <!-- Food Sub-Tab D: Normal Menu (Rice, Kottu, Noodles) -->
+              <div id="food-panel-normal" class="hidden p-5 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <span class="text-xs text-slate-600">Regular (Serves 1) &amp; Large (Serves 2)</span>
+                  <input type="text" id="search-normal" placeholder="Search Rice, Kottu, Noodles..." class="rounded-xl border border-slate-300 px-3 py-1.5 text-xs w-full sm:w-56 outline-none" />
+                </div>
+                <div id="normal-items-list" class="space-y-4"></div>
+              </div>
+
+              <!-- Food Sub-Tab E: Custom / New Order Items -->
+              <div id="food-panel-custom" class="hidden p-5 space-y-4">
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+                  <div class="flex items-center justify-between">
+                    <h3 id="custom-item-form-title" class="font-bold text-xs text-slate-900">Add Custom / Special Order Item</h3>
+                    <button type="button" id="btn-cancel-custom-edit" class="hidden text-[11px] font-semibold text-amber-700 hover:underline cursor-pointer">Cancel Edit</button>
+                  </div>
+                  <input type="hidden" id="custom-edit-id" value="" />
+                  <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                    <div class="sm:col-span-5">
+                      <label class="block text-[11px] font-semibold text-slate-700 mb-1">Item / Charge Description *</label>
+                      <input type="text" id="custom-item-name" placeholder="e.g., Welcome Drinks / Cake / Corkage" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs focus:border-emerald-600 outline-none" />
+                    </div>
+                    <div class="sm:col-span-3">
+                      <label class="block text-[11px] font-semibold text-slate-700 mb-1">Unit Price (Rs.) *</label>
+                      <input type="number" id="custom-item-price" min="0" step="50" placeholder="e.g., 1500" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold focus:border-emerald-600 outline-none" />
+                    </div>
+                    <div class="sm:col-span-2">
+                      <label class="block text-[11px] font-semibold text-slate-700 mb-1">Qty *</label>
+                      <input type="number" id="custom-item-qty" min="1" value="1" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-center focus:border-emerald-600 outline-none" />
+                    </div>
+                    <div class="sm:col-span-2 flex items-end">
+                      <button type="button" id="btn-add-custom-item" class="w-full py-2 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shadow-xs cursor-pointer transition">
+                        + Add
+                      </button>
+                    </div>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-4 pt-0.5 text-xs">
+                    <label class="inline-flex items-center gap-2 cursor-pointer">
+                      <input type="radio" name="custom-item-type" value="food" checked class="text-emerald-600 focus:ring-emerald-600 cursor-pointer" />
+                      <span class="text-slate-700 font-medium"><strong>Food / Catering Item</strong> <span class="text-[11px] text-slate-500">(Counts toward 10% S/C &amp; Rs. 50,000 Free Hall)</span></span>
+                    </label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer">
+                      <input type="radio" name="custom-item-type" value="addon" class="text-emerald-600 focus:ring-emerald-600 cursor-pointer" />
+                      <span class="text-slate-700 font-medium"><strong>Other / Add-on Charge</strong> <span class="text-[11px] text-slate-500">(No 10% S/C; separate charge)</span></span>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Added Custom Items List -->
+                <div id="custom-items-list" class="space-y-2"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Live Quotation Summary, Important Notes & Bank Details (5 cols) -->
+          <div class="lg:col-span-5 space-y-4 lg:sticky lg:top-20">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+              <div class="px-5 py-3.5 bg-slate-900 text-white flex items-center justify-between">
+                <div>
+                  <h2 class="font-bold text-sm">Live Quotation &amp; Order Draft</h2>
+                  <p id="summary-ref-label" class="text-[11px] text-amber-300 font-mono">Ref: STR-QT-1001</p>
+                </div>
+                <span id="summary-hall-badge" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[11px] font-bold">
+                  Checking Hall...
+                </span>
+              </div>
+
+              <div class="p-5 space-y-4">
+                <!-- Selected Items Breakdown -->
+                <div id="summary-line-items" class="space-y-2 max-h-64 overflow-y-auto pr-1 divide-y divide-slate-100 text-xs"></div>
+
+                <!-- Totals Box -->
+                <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200 space-y-1.5 text-xs">
+                  <div class="flex justify-between text-slate-600">
+                    <span>Food &amp; Catering Subtotal (Excl. S/C):</span>
+                    <span id="sum-food-subtotal" class="font-semibold text-slate-900">Rs. 0.00</span>
+                  </div>
+                  <div id="sum-custom-addon-row" class="hidden flex justify-between text-slate-600">
+                    <span>Custom Add-on / Other Charges:</span>
+                    <span id="sum-custom-addon" class="font-semibold text-slate-900">Rs. 0.00</span>
+                  </div>
+                  <div class="flex justify-between text-slate-600">
+                    <span>Buffet Plates &amp; Glass:</span>
+                    <span id="sum-plates" class="font-semibold text-slate-900">Rs. 0.00</span>
+                  </div>
+                  <div class="flex justify-between text-slate-600">
+                    <span>10% Service Charge (on Food):</span>
+                    <span id="sum-sc" class="font-semibold text-slate-900">Rs. 0.00</span>
+                  </div>
+                  <div class="flex justify-between text-slate-600">
+                    <span id="sum-hall-label">A/C Hall Hire:</span>
+                    <span id="sum-hall" class="font-semibold text-slate-900">Rs. 0.00</span>
+                  </div>
+                  <div id="sum-midnight-row" class="hidden flex justify-between text-rose-700 font-semibold">
+                    <span id="sum-midnight-label">After 12 Midnight Surcharge (Rs. 3,500/hr):</span>
+                    <span id="sum-midnight">Rs. 0.00</span>
+                  </div>
+                  <div class="flex justify-between text-slate-600">
+                    <span>Sound / Multimedia System:</span>
+                    <span id="sum-sound" class="font-semibold text-slate-900">Rs. 0.00</span>
+                  </div>
+
+                  <div class="border-t border-slate-300 pt-2 mt-2 flex justify-between items-center text-sm font-extrabold text-slate-900">
+                    <span>GRAND TOTAL:</span>
+                    <span id="sum-grand-total" class="text-base text-emerald-700">Rs. 0.00</span>
+                  </div>
+
+                  <!-- Conditional Advance Paid vs Pending Advance -->
+                  <div id="sum-advance-status-box" class="pt-1.5 border-t border-dashed border-slate-300 space-y-1"></div>
+                </div>
+
+                <!-- Important Notes & Commercial Bank Details Preview -->
+                <div class="rounded-xl border border-slate-200 bg-amber-50/50 p-3.5 text-[11px] space-y-2.5 text-slate-700">
+                  <div>
+                    <p class="font-bold text-slate-900">Important Notes:</p>
+                    <ul id="preview-important-notes" class="list-disc pl-4 space-y-0.5 mt-1 text-slate-700">
+                      <li>Kitchen closing time: <strong>10:30 PM</strong></li>
+                      <li>Restaurant closing time: <strong>11:30 PM</strong></li>
+                      <li id="preview-advance-note-li">An advance payment of <strong>Rs. 10,000/-</strong> is required to confirm the reservation.</li>
+                    </ul>
+                  </div>
+
+                  <div id="preview-bank-block" class="pt-2 border-t border-amber-200/80">
+                    <p class="font-bold text-slate-900">🏦 Bank Details:</p>
+                    <div class="mt-1 space-y-0.5 text-slate-700">
+                      <div>Account Name: <strong>STRONGELLA SWIMMING POOL &amp; RESTAURANT</strong></div>
+                      <div>Account Number: <strong>1000638156</strong> (Current Account)</div>
+                      <div>Bank: <strong>Commercial Bank</strong> &nbsp;|&nbsp; Branch: <strong>Kadawatha</strong></div>
+                    </div>
+                    <p id="preview-slip-note" class="mt-1.5 text-emerald-800 font-semibold">
+                      Please send us the payment slip to 0776979121 (WhatsApp) once the advance payment has been made.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="grid grid-cols-2 gap-2 pt-1">
+                  <button type="button" id="btn-save-draft" class="py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs shadow-sm transition flex items-center justify-center gap-1.5 cursor-pointer">
+                    <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/></svg>
+                    Save Draft
+                  </button>
+                  <button type="button" id="btn-print-quote" class="py-2.5 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shadow-sm transition flex items-center justify-center gap-1.5 cursor-pointer">
+                    <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                    View / Print A4 Quote
+                  </button>
+                  <button type="button" id="btn-copy-wa" class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs transition flex items-center justify-center gap-1.5 cursor-pointer">
+                    <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
+                    Copy WhatsApp Text
+                  </button>
+                  <button type="button" id="btn-send-wa" class="py-2.5 px-3 rounded-xl bg-green-600 hover:bg-green-700 text-white font-bold text-xs shadow-sm transition flex items-center justify-center gap-1.5 cursor-pointer">
+                    <svg class="w-4 h-4 pointer-events-none" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                    Send on WhatsApp
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- TAB 3: SAVED QUOTATION / ORDER DRAFTS                               -->
+      <!-- =================================================================== -->
+      <section id="tab-drafts" class="hidden space-y-5">
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="font-bold text-base text-slate-900">Saved Quotation &amp; Order Drafts</h2>
+            <p class="text-xs text-slate-500">Load any saved customer quotation to edit, print A4 PDF, or share on WhatsApp.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <input type="text" id="drafts-search" placeholder="Search customer, ref ID or phone..." class="rounded-xl border border-slate-300 px-3 py-2 text-xs w-full sm:w-64 outline-none focus:border-emerald-600" />
+            <button type="button" id="btn-create-new-from-drafts" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold whitespace-nowrap cursor-pointer">
+              + New Draft
+            </button>
+          </div>
+        </div>
+
+        <div id="saved-drafts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- TAB 4: RATE CARD & HALL BROCHURE (PRINTABLE)                        -->
+      <!-- =================================================================== -->
+      <section id="tab-brochure" class="hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm no-print">
+          <div>
+            <h2 class="font-bold text-base text-slate-900">Official Strongella Restaurant Rate Cards &amp; A/C Hall Brochure (2026)</h2>
+            <p class="text-xs text-slate-500">Updated with Option 01 &amp; 02 Hall Rates (Rs. 3,000/hr additional, Rs. 3,500/hr after 12 midnight), Rs. 50,000/- Free 5-Hr Hall Policy, Rs. 5,000/- Plates &amp; Glass, Buffet Menus 01–06, and 1KG Rate Card.</p>
+          </div>
+          <button type="button" id="btn-print-brochure" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm shadow-sm flex items-center gap-2 self-start sm:self-center cursor-pointer">
+            <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+            Print Rate Cards &amp; Brochure
+          </button>
+        </div>
+
+        <!-- Brochure Document Container -->
+        <div id="brochure-document" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-10 max-w-5xl mx-auto space-y-8">
+          <!-- Brochure Header -->
+          <div class="text-center border-b-2 border-amber-500 pb-6">
+            <div class="w-10 h-10 rounded-xl bg-slate-50 border border-slate-200 p-1 mx-auto mb-2.5 flex items-center justify-center">
+              <svg viewBox="0 0 220 220" width="30" height="30" class="w-[30px] h-[30px] block" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g transform="rotate(-34 110 110)">
+                  <path d="M74 22 L146 22 L152 82 L68 82 Z" fill="#0f172a"/>
+                  <path d="M68 74 L152 74 L154 84 L66 84 Z" fill="#ffffff"/>
+                  <path d="M67 84 L153 84 L155 92 L65 92 Z" fill="#0f172a"/>
+                  <path d="M36 90 C54 106, 166 106, 184 88 C176 114, 142 122, 110 122 C78 122, 44 114, 36 90 Z" fill="#0f172a"/>
+                  <path d="M56 96 C82 108, 138 108, 164 96 C144 112, 76 112, 56 96 Z" fill="#ffffff"/>
+                  <path d="M64 112 C62 142, 82 166, 110 172 C138 166, 158 142, 156 112 C150 136, 132 154, 110 158 C88 154, 70 136, 64 112 Z" fill="#0f172a"/>
+                  <path d="M94 138 Q103 131 110 136 Q117 131 126 138 Q110 142 94 138 Z" fill="#0f172a"/>
+                  <path d="M96 140 Q110 150 124 140 Q110 143 96 140 Z" fill="#0f172a"/>
+                  <path d="M52 184 L96 174 L84 192 Z" fill="#0f172a"/>
+                  <path d="M168 184 L124 174 L136 192 Z" fill="#0f172a"/>
+                  <path d="M92 178 L106 184 L92 192 Z" fill="#0f172a"/>
+                  <path d="M128 178 L114 184 L128 192 Z" fill="#0f172a"/>
+                  <circle cx="110" cy="185" r="4.5" fill="#0f172a"/>
+                  <path d="M106 189 L101 204 M114 189 L119 204" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>
+                </g>
+              </svg>
+            </div>
+            <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-emerald-700">Official Banquet, 1KG Bites &amp; A/C Hall Tariff</p>
+            <h1 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-1">STRONGELLA RESTAURANT</h1>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1.5">430/1A, Ganemulla Road, Kadawatha &nbsp;|&nbsp; Tel: +94 77 697 9121</p>
+            <div class="mt-3 inline-flex flex-wrap justify-center gap-2 text-xs font-semibold">
+              <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">A/C Hall Capacity: Flexible PAX</span>
+              <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-900 border border-amber-200">Buffet with Plates &amp; Glass: Rs. 5,000/-</span>
+            </div>
+            <div class="mt-3 max-w-2xl mx-auto px-4 py-2 rounded-xl bg-amber-50/80 border border-amber-300 text-amber-950 text-xs font-semibold">
+              Note: Buffet Menu &amp; 1KG Bites — Pre-booking required at least 24 hours (1 Day) in advance.
+            </div>
+          </div>
+
+          <!-- Brochure Section 1: Buffet Menus 01 - 06 -->
+          <div>
+            <h3 class="font-display text-lg font-bold text-slate-900 border-l-4 border-emerald-600 pl-3 mb-4">Buffet Packages (Menus 01 – 06)</h3>
+            <div id="brochure-buffet-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          </div>
+
+          <!-- Brochure Section 2: 1KG Rate Card -->
+          <div class="print-break-inside">
+            <h3 class="font-display text-lg font-bold text-slate-900 border-l-4 border-amber-500 pl-3 mb-4">1KG Bulk Bites Rate Card</h3>
+            <div id="brochure-onekg-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs"></div>
+          </div>
+
+          <!-- Brochure Section 3: Updated Hire Charges for A/C Hall & Sounds -->
+          <div class="print-break-inside border-t-2 border-slate-200 pt-6">
+            <h3 class="font-display text-lg font-bold text-slate-900 border-l-4 border-slate-900 pl-3 mb-4">Hire Charges for A/C Hall &amp; Sounds (Updated Policy)</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+              <!-- Option 01 -->
+              <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+                <h4 class="font-bold text-sm text-slate-900">Option 01 (Only A/C Hall — Outside Foods Allowed)</h4>
+                <div class="flex justify-between py-1 border-b border-slate-200">
+                  <span>A/C Hall for 05 Hours:</span>
+                  <strong class="text-slate-900">Rs. 20,000.00</strong>
+                </div>
+                <div class="flex justify-between py-1">
+                  <span>A/C Hall Additional Hours (Per Hour):</span>
+                  <strong class="text-slate-900">Rs. 3,000.00</strong>
+                </div>
+              </div>
+
+              <!-- Option 02 -->
+              <div class="p-4 rounded-xl border-2 border-emerald-600 bg-emerald-50/40 space-y-2">
+                <h4 class="font-bold text-sm text-emerald-950">Option 02 (Outside Foods Are Not Allowed)</h4>
+                <div class="flex justify-between py-1 border-b border-emerald-200">
+                  <span>Above Rs. 50,000/- Bills (A/C Hall for 05 Hours):</span>
+                  <strong class="text-emerald-700 uppercase">FREE *(Excl. Service Charges)</strong>
+                </div>
+                <div class="flex justify-between py-1 border-b border-emerald-200">
+                  <span>Below Rs. 50,000/- Bills (Per Hour):</span>
+                  <strong class="text-slate-900">Rs. 3,000.00 *(Excl. Service Charges)</strong>
+                </div>
+                <div class="flex justify-between py-1">
+                  <span>A/C Hall Additional Hours (Per Hour):</span>
+                  <strong class="text-slate-900">Rs. 3,000.00</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sounds, Midnight Surcharge, Timings & Bank Details -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4 text-xs">
+              <div class="p-4 rounded-xl border border-slate-200 bg-white space-y-2">
+                <h4 class="font-bold text-sm text-slate-900">Sounds &amp; Equipment Hire</h4>
+                <div class="flex justify-between py-1 border-b border-slate-100">
+                  <span>Multimedia / Sound System (Mixer, Projector Screen, 02 Mic):</span>
+                  <strong>Rs. 5,000.00</strong>
+                </div>
+                <div class="flex justify-between py-1 border-b border-slate-100">
+                  <span>JBL Partybox 310 Speaker with Mic:</span>
+                  <strong>Rs. 3,000.00</strong>
+                </div>
+                <div class="flex justify-between py-1">
+                  <span>Buffet with Plates &amp; Glass:</span>
+                  <strong>Rs. 5,000.00</strong>
+                </div>
+                <div class="mt-2 p-2.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-900 font-semibold">
+                  After 12 Midnight — Additional payment of Rs. 3,500.00 per Hour will be charged for every hour.
+                </div>
+              </div>
+
+              <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+                <h4 class="font-bold text-sm text-slate-900">Operating Hours &amp; Advance Confirmation</h4>
+                <div class="flex justify-between py-1 border-b border-slate-200">
+                  <span>Kitchen Closing Time:</span>
+                  <strong>10:30 PM</strong>
+                </div>
+                <div class="flex justify-between py-1 border-b border-slate-200">
+                  <span>Restaurant Closing Time:</span>
+                  <strong>11:30 PM</strong>
+                </div>
+                <div class="flex justify-between py-1 border-b border-slate-200">
+                  <span>A/C Hall Capacity:</span>
+                  <strong>Flexible PAX</strong>
+                </div>
+                <div class="pt-1 text-slate-700">
+                  <strong>Reservation Advance:</strong> Rs. 10,000/- to <em>STRONGELLA SWIMMING POOL &amp; RESTAURANT</em> (Commercial Bank, Kadawatha — A/C: 1000638156).
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- PRINTABLE A4 QUOTATION MODAL                                          -->
+  <!-- ===================================================================== -->
+  <div id="quote-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs overflow-y-auto p-4 sm:p-8">
+    <div id="quote-modal-card" class="bg-white max-w-3xl mx-auto rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+      <!-- Modal Action Header -->
+      <div class="px-6 py-3.5 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-2 no-print">
+        <div class="flex flex-wrap items-center gap-2 min-w-0">
+          <span class="font-bold text-sm">Customer Quotation / Order Draft Preview</span>
+          <span id="modal-pdf-filename-badge" class="px-2.5 py-0.5 rounded-md bg-white/10 border border-white/15 text-amber-300 font-mono text-[11px] truncate max-w-[260px] sm:max-w-xs" title="PDF Save File Name">
+            Strongella_Valued Guest_2026-12-11.pdf
+          </span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="btn-modal-print" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer">
+            Print / Save PDF
+          </button>
+          <button type="button" id="btn-modal-close" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-semibold cursor-pointer">
+            Close
+          </button>
+        </div>
+      </div>
+
+      <!-- Printable A4 Body -->
+      <div id="quote-modal-content" class="p-6 sm:p-10 space-y-6 text-slate-900"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- ADMIN / MANAGER DELETE AUTHORIZATION MODAL                            -->
+  <!-- ===================================================================== -->
+  <div id="delete-auth-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4 no-print" role="dialog" aria-modal="true" aria-labelledby="delete-auth-title">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-6 py-4 bg-rose-950 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-rose-500/20 border border-rose-400/40 flex items-center justify-center text-rose-300 shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          </div>
+          <div>
+            <h3 id="delete-auth-title" class="font-bold text-sm tracking-wide">Delete Authorization Required</h3>
+            <p class="text-[11px] text-rose-200/80">Manager credentials required to remove records</p>
+          </div>
+        </div>
+        <button type="button" id="btn-delete-auth-close" aria-label="Close modal" class="p-1.5 rounded-lg text-rose-200 hover:text-white hover:bg-white/10 transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Modal Form Body -->
+      <form id="delete-auth-form" novalidate class="p-6 space-y-4">
+        <!-- Target Record Summary -->
+        <div class="p-3.5 rounded-2xl bg-rose-50/80 border border-rose-200 text-xs space-y-1">
+          <div class="font-bold text-rose-950 flex items-center gap-1.5">
+            <span>🗑️</span>
+            <span id="delete-auth-target-type">Confirm Order / Reservation Deletion</span>
+          </div>
+          <p id="delete-auth-target-details" class="text-rose-800 font-medium leading-relaxed"></p>
+        </div>
+
+        <!-- Invalid Credentials Error Banner -->
+        <div id="delete-auth-error" class="hidden p-3 rounded-xl bg-rose-600 text-white text-xs font-semibold flex items-center gap-2 shadow-xs">
+          <span>⚠️</span>
+          <span>Authorization failed. Only authorized Admin/Manager credentials can delete orders.</span>
+        </div>
+
+        <div>
+          <label for="delete-auth-username" class="block text-xs font-semibold text-slate-700 mb-1">Authorized User Name *</label>
+          <input type="text" id="delete-auth-username" autocomplete="off" placeholder="Enter authorized username" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-rose-600 focus:ring-2 focus:ring-rose-600/20 outline-none transition" />
+        </div>
+
+        <div>
+          <label for="delete-auth-password" class="block text-xs font-semibold text-slate-700 mb-1">Authorization Password *</label>
+          <div class="relative">
+            <input type="password" id="delete-auth-password" autocomplete="off" placeholder="Enter authorization password" class="w-full rounded-xl border border-slate-300 pl-3.5 pr-11 py-2.5 text-sm focus:border-rose-600 focus:ring-2 focus:ring-rose-600/20 outline-none transition" />
+            <button type="button" id="btn-toggle-delete-password" aria-label="Show or hide authorization password" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-700 cursor-pointer">
+              <svg id="del-eye-open" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+              <svg id="del-eye-closed" class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-slate-100">
+          <button type="button" id="btn-delete-auth-cancel" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition cursor-pointer">
+            Cancel
+          </button>
+          <button type="button" id="btn-delete-auth-submit" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow-sm transition flex items-center gap-1.5 cursor-pointer">
+            <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+            <span>Authorize &amp; Delete</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. SANDBOX-SAFE STORAGE LAYER (Prevents iframe SecurityError crashes)
+      // =========================================================================
+      const memoryStore = {};
+      function safeGetItem(key) {
+        try {
+          const val = window.localStorage.getItem(key);
+          return val !== null ? val : (memoryStore[key] || null);
+        } catch (e) {
+          return memoryStore[key] || null;
+        }
+      }
+      function safeSetItem(key, value) {
+        memoryStore[key] = value;
+        try {
+          window.localStorage.setItem(key, value);
+        } catch (e) {
+          // Ignore sandboxed storage restriction; memoryStore keeps session active
+        }
+      }
+
+      const sessionMemoryStore = {};
+      function safeGetSession(key) {
+        try {
+          const val = window.sessionStorage.getItem(key);
+          return val !== null ? val : (sessionMemoryStore[key] || null);
+        } catch (e) {
+          return sessionMemoryStore[key] || null;
+        }
+      }
+      function safeSetSession(key, value) {
+        sessionMemoryStore[key] = value;
+        try {
+          window.sessionStorage.setItem(key, value);
+        } catch (e) {
+          // Fallback to memoryStore
+        }
+      }
+      function safeRemoveSession(key) {
+        delete sessionMemoryStore[key];
+        try {
+          window.sessionStorage.removeItem(key);
+        } catch (e) {
+          // Ignore
+        }
+      }
+
+      // =========================================================================
+      // 1B. STAFF AUTHENTICATION CONFIGURATION & GLOBAL HANDLERS
+      // =========================================================================
+      const AUTHORIZED_USERS = {
+        dhammika: 'dhammika123',
+        seenu: 'seenu123',
+        ananda: 'ananda123'
+      };
+      const DELETE_AUTH_USER = 'dhammika';
+      const DELETE_AUTH_PASS = 'dhammika123';
+      const SESSION_USER_KEY = 'strongella_logged_in_user_v1';
+      let currentUser = null;
+      let pendingDeletion = null;
+
+      function applyAuthenticatedUI(username) {
+        currentUser = username;
+        const loginScreen = document.getElementById('login-screen');
+        const appShell = document.getElementById('main-app-shell');
+        const userBadge = document.getElementById('nav-current-user');
+
+        if (userBadge) userBadge.textContent = username;
+        if (loginScreen) loginScreen.classList.add('hidden');
+        if (appShell) appShell.classList.remove('hidden');
+      }
+
+      function attemptStaffLogin(e) {
+        if (e && typeof e.preventDefault === 'function') {
+          e.preventDefault();
+        }
+        const userEl = document.getElementById('login-username');
+        const passEl = document.getElementById('login-password');
+        const errBox = document.getElementById('login-error-box');
+        const errMsg = document.getElementById('login-error-msg');
+        if (!userEl || !passEl) return false;
+
+        const rawUser = userEl.value.trim().toLowerCase();
+        const rawPass = passEl.value.trim();
+
+        if (!rawUser || !rawPass) {
+          if (errMsg) errMsg.textContent = 'Please enter both username and password.';
+          if (errBox) errBox.classList.remove('hidden');
+          return false;
+        }
+
+        if (Object.prototype.hasOwnProperty.call(AUTHORIZED_USERS, rawUser) && AUTHORIZED_USERS[rawUser] === rawPass) {
+          if (errBox) errBox.classList.add('hidden');
+          safeSetSession(SESSION_USER_KEY, rawUser);
+          applyAuthenticatedUI(rawUser);
+          showToast(`Welcome back, ${rawUser.charAt(0).toUpperCase() + rawUser.slice(1)}!`);
+        } else {
+          if (errMsg) errMsg.textContent = 'Invalid username or password. Please check your credentials and try again.';
+          if (errBox) errBox.classList.remove('hidden');
+          passEl.value = '';
+          passEl.focus();
+        }
+        return false;
+      }
+
+      function quickFillStaffLogin(staffName) {
+        const userInput = document.getElementById('login-username');
+        const passInput = document.getElementById('login-password');
+        const errBox = document.getElementById('login-error-box');
+        if (errBox) errBox.classList.add('hidden');
+        if (userInput) userInput.value = staffName || '';
+        if (passInput) {
+          passInput.value = '';
+          passInput.focus();
+        }
+      }
+
+      function toggleStaffLoginPassword() {
+        const passInput = document.getElementById('login-password');
+        const eyeOpen = document.getElementById('icon-eye-open');
+        const eyeClosed = document.getElementById('icon-eye-closed');
+        if (!passInput) return;
+        const isPassword = passInput.type === 'password';
+        passInput.type = isPassword ? 'text' : 'password';
+        if (eyeOpen) eyeOpen.classList.toggle('hidden', isPassword);
+        if (eyeClosed) eyeClosed.classList.toggle('hidden', !isPassword);
+      }
+
+      function handleLogout() {
+        currentUser = null;
+        safeRemoveSession(SESSION_USER_KEY);
+        const loginScreen = document.getElementById('login-screen');
+        const appShell = document.getElementById('main-app-shell');
+        const quoteModal = document.getElementById('quote-modal');
+        const userInput = document.getElementById('login-username');
+        const passInput = document.getElementById('login-password');
+        const errBox = document.getElementById('login-error-box');
+
+        if (quoteModal) quoteModal.classList.add('hidden');
+        if (appShell) appShell.classList.add('hidden');
+        if (loginScreen) loginScreen.classList.remove('hidden');
+        if (userInput) userInput.value = '';
+        if (passInput) passInput.value = '';
+        if (errBox) errBox.classList.add('hidden');
+        showToast('Logged out successfully.', 'warning');
+      }
+
+      // Expose global inline handlers immediately on window so inline onclick/onsubmit always succeed
+      window.attemptLogin = attemptStaffLogin;
+      window.quickFillLogin = quickFillStaffLogin;
+      window.toggleLoginPassword = toggleStaffLoginPassword;
+      window.logoutUser = handleLogout;
+
+      function openDeleteAuthModal(type, id, summaryTitle, summaryDetails) {
+        pendingDeletion = { type, id };
+        const modal = document.getElementById('delete-auth-modal');
+        const titleEl = document.getElementById('delete-auth-target-type');
+        const detailsEl = document.getElementById('delete-auth-target-details');
+        const userInput = document.getElementById('delete-auth-username');
+        const passInput = document.getElementById('delete-auth-password');
+        const errorBox = document.getElementById('delete-auth-error');
+        const eyeOpen = document.getElementById('del-eye-open');
+        const eyeClosed = document.getElementById('del-eye-closed');
+
+        if (titleEl) titleEl.textContent = summaryTitle;
+        if (detailsEl) detailsEl.textContent = summaryDetails;
+        if (userInput) userInput.value = '';
+        if (passInput) {
+          passInput.value = '';
+          passInput.type = 'password';
+        }
+        if (eyeOpen) eyeOpen.classList.remove('hidden');
+        if (eyeClosed) eyeClosed.classList.add('hidden');
+        if (errorBox) errorBox.classList.add('hidden');
+        if (modal) modal.classList.remove('hidden');
+        if (userInput) setTimeout(() => userInput.focus(), 30);
+      }
+
+      function closeDeleteAuthModal() {
+        pendingDeletion = null;
+        const modal = document.getElementById('delete-auth-modal');
+        const errorBox = document.getElementById('delete-auth-error');
+        const userInput = document.getElementById('delete-auth-username');
+        const passInput = document.getElementById('delete-auth-password');
+        if (modal) modal.classList.add('hidden');
+        if (errorBox) errorBox.classList.add('hidden');
+        if (userInput) userInput.value = '';
+        if (passInput) passInput.value = '';
+      }
+
+      function executeAuthorizedDeletion() {
+        if (!pendingDeletion) return;
+        const { type, id } = pendingDeletion;
+
+        if (type === 'booking') {
+          const bk = bookings.find(b => b.id === id);
+          bookings = bookings.filter(b => b.id !== id);
+          persistBookings();
+          renderBookings();
+          const editEl = document.getElementById('edit-booking-id');
+          if (editEl && editEl.value === id) {
+            resetBookingForm();
+          }
+          showToast(`Authorized deletion: Removed booking for ${bk ? bk.name : 'customer'}`, 'warning');
+        } else if (type === 'draft') {
+          const draft = savedDrafts.find(d => d.id === id);
+          savedDrafts = savedDrafts.filter(d => d.id !== id);
+          persistDrafts();
+          renderSavedDrafts();
+          const draftIdEl = document.getElementById('qt-draft-id');
+          if (draftIdEl && draftIdEl.value === id) {
+            draftIdEl.value = '';
+          }
+          showToast(`Authorized deletion: Removed draft ${draft && draft.calculation ? draft.calculation.draftRef : ''}`, 'warning');
+        }
+
+        closeDeleteAuthModal();
+      }
+
+      function verifyAndExecuteDelete() {
+        const userEl = document.getElementById('delete-auth-username');
+        const passEl = document.getElementById('delete-auth-password');
+        const errorBox = document.getElementById('delete-auth-error');
+        if (!userEl || !passEl) return;
+
+        const enteredUser = userEl.value.trim().toLowerCase();
+        const enteredPass = passEl.value.trim();
+
+        if (enteredUser === DELETE_AUTH_USER && enteredPass === DELETE_AUTH_PASS) {
+          if (errorBox) errorBox.classList.add('hidden');
+          executeAuthorizedDeletion();
+        } else {
+          if (errorBox) errorBox.classList.remove('hidden');
+          passEl.value = '';
+          passEl.focus();
+        }
+      }
+
+      function initAuthentication() {
+        const savedUser = safeGetSession(SESSION_USER_KEY);
+        if (savedUser && Object.prototype.hasOwnProperty.call(AUTHORIZED_USERS, savedUser.toLowerCase())) {
+          applyAuthenticatedUI(savedUser.toLowerCase());
+        }
+      }
+
+      // =========================================================================
+      // 2. COMPLETE MENU & TARIFF DATA (STRONGELLA RESTAURANT)
+      // =========================================================================
+      const BUFFET_MENUS = [
+        {
+          id: 'menu01',
+          code: 'Menu 01',
+          priceMore50: 2000,
+          priceLess50: 2400,
+          itemsSi: [
+            'වෙල්කම් ඩ්‍රින්ක්ස් (Welcome Drinks)',
+            'ෆ්‍රයිඩ් රයිස් - කීරි සම්බා (Fried Rice - Keeri Samba)',
+            'සුදු බත් - කීරි සම්බා (White Rice - Keeri Samba)',
+            'චිකන් කරි (Chicken Curry)',
+            'මාළු ඇඹුල් තියල් (Fish Ambul Thiyal)',
+            'අල තෙම්පරාදුව (Potato Tempered)',
+            'සිංහල අච්චාරු (Sinhala Achcharu)',
+            'පරිප්පු (Dhal Curry)',
+            'පපඩම් (Papadam)',
+            'සලාද (Salad)',
+            'අතුරුපස: අයිස් ක්‍රීම් (Dessert: Ice Cream)'
+          ]
+        },
+        {
+          id: 'menu02',
+          code: 'Menu 02',
+          priceMore50: 2200,
+          priceLess50: 2500,
+          itemsSi: [
+            'වෙල්කම් ඩ්‍රින්ක්ස් (Welcome Drinks)',
+            'ෆ්‍රයිඩ් රයිස් - කීරි සම්බා (Fried Rice - Keeri Samba)',
+            'සුදු බත් - කීරි සම්බා (White Rice - Keeri Samba)',
+            'චිකන් කරි (Chicken Curry)',
+            'මාළු ඇඹුල් තියල් හෝ මිරිසට (Fish Ambul Thiyal or Mirisata)',
+            'අල සුදු කරිය (Potato White Curry)',
+            'සිංහල අච්චාරු (Sinhala Achcharu)',
+            'උම්බලකඩ සම්බෝල (Maldive Fish Sambol)',
+            'කට්ලට් (Cutlets)',
+            'පපඩම් (Papadam)',
+            'අන්නාසි පෙති සලාද (Pineapple Salad)',
+            'අතුරුපස: අයිස් ක්‍රීම් (Dessert: Ice Cream)'
+          ]
+        },
+        {
+          id: 'menu03',
+          code: 'Menu 03',
+          priceMore50: 2650,
+          priceLess50: 3000,
+          itemsSi: [
+            'වෙල්කම් ඩ්‍රින්ක්ස් (Welcome Drinks)',
+            'ෆ්‍රයිඩ් රයිස් - කීරි සම්බා (Fried Rice - Keeri Samba)',
+            'සුදු බත් - කීරි සම්බා (White Rice - Keeri Samba)',
+            'චිකන් කරි (Chicken Curry)',
+            'මාළු ඇඹුල් තියල් (Fish Ambul Thiyal)',
+            'අල සුදු කරිය (Potato White Curry)',
+            'සිංහල අච්චාරු (Sinhala Achcharu)',
+            'කජු හාල්මැස්සෝ බැඳුම (Cashew & Sprats Fry)',
+            'කට්ලට් (Cutlets)',
+            'බටු මෝජු (Brinjal Moju)',
+            'පපඩම් (Papadam)',
+            'බිත්තර සලාද (Egg Salad)',
+            'අතුරුපස: අයිස් ක්‍රීම්, වටලප්පන් (Ice Cream & Watalappan)'
+          ]
+        },
+        {
+          id: 'menu04',
+          code: 'Menu 04',
+          priceMore50: 3100,
+          priceLess50: 3450,
+          itemsSi: [
+            'වෙල්කම් ඩ්‍රින්ක්ස් (Welcome Drinks)',
+            'ෆ්‍රයිඩ් රයිස් - කීරි සම්බා (Fried Rice - Keeri Samba)',
+            'සුදු බත් - බාස්මති (White Rice - Basmati)',
+            'චිකන් කරි (Chicken Curry)',
+            'මාළු ඇඹුල් තියල් (Fish Ambul Thiyal)',
+            'අල තෙම්පරාදුව (Potato Tempered)',
+            'සිංහල අච්චාරු (Sinhala Achcharu)',
+            'ඉස්සෝ ඩෙවල් (Devilled Prawns)',
+            'කට්ලට් (Cutlets)',
+            'බටු මෝජු (Brinjal Moju)',
+            'කජු කරිය (Cashew Curry)',
+            'පපඩම් (Papadam)',
+            'කැට සලාද (Diced Salad)',
+            'අතුරුපස: අයිස් ක්‍රීම්, ෆෘට් සැලඩ් (Ice Cream & Fruit Salad)'
+          ]
+        },
+        {
+          id: 'menu05',
+          code: 'Menu 05',
+          priceMore50: 3300,
+          priceLess50: 3600,
+          itemsSi: [
+            'වෙල්කම් ඩ්‍රින්ක්ස් (Welcome Drinks)',
+            'චිකන් ෆ්‍රයිඩ් රයිස් - බාස්මති (Chicken Fried Rice - Basmati)',
+            'සුදු බත් - කීරි සම්බා (White Rice - Keeri Samba)',
+            'රතු බත් (Red Rice)',
+            'චිකන් ඩෙවල් (Devilled Chicken)',
+            'මාළු ඇඹුල් තියල් (Fish Ambul Thiyal)',
+            'අල තෙම්පරාදුව (Potato Tempered)',
+            'කජු කරිය (Cashew Curry)',
+            'අච්චාරු - සිංහල හෝ මැලේ (Sinhala or Malay Pickle)',
+            'බටු මෝජු (Brinjal Moju)',
+            'ඉස්සෝ තෙලට (Tempered Prawns)',
+            'කට්ලට් (Cutlets)',
+            'පපඩම් (Papadam)',
+            'ස්ටීම් එළවළු සලාද (Steamed Vegetable Salad)',
+            'අතුරුපස: අයිස් ක්‍රීම්, වටලප්පන් (Ice Cream & Watalappan)'
+          ]
+        },
+        {
+          id: 'menu06',
+          code: 'Menu 06',
+          priceMore50: 3700,
+          priceLess50: 4100,
+          itemsSi: [
+            'වෙල්කම් ඩ්‍රින්ක්ස් (Welcome Drinks)',
+            'ෆ්‍රයිඩ් රයිස් - බාස්මති (Fried Rice - Basmati)',
+            'චිකන් කරි (Chicken Curry)',
+            'මාළු ඇඹුල් තියල් (Fish Ambul Thiyal)',
+            'අල සුදු කරිය (Potato White Curry)',
+            'ඌරු මස් කළු කරිය (Black Pork Curry)',
+            'අච්චාරු - සිංහල හෝ මැලේ (Sinhala or Malay Pickle)',
+            'බටු මෝජු (Brinjal Moju)',
+            'කට්ලට් (Cutlets)',
+            'පපඩම් (Papadam)',
+            'බිත්තර සලාද (Egg Salad)',
+            'චිලි පේස්ට් (Chilli Paste)',
+            'අතුරුපස: අයිස් ක්‍රීම්, වටලප්පන්, ජෙලි (Ice Cream, Watalappan & Jelly)'
+          ]
+        }
+      ];
+
+      const ONE_KG_CATEGORIES = [
+        {
+          category: 'CHICKEN 1KG',
+          items: [
+            { id: '1kg-chk-black', name: 'Chicken Black Curry (1KG)', price: 3800 },
+            { id: '1kg-chk-dev', name: 'Chicken Devilled (1KG)', price: 3950 },
+            { id: '1kg-chk-fri', name: 'Chicken Fried (1KG)', price: 3600 },
+            { id: '1kg-chk-stew', name: 'Chicken Stew (1KG)', price: 4400 }
+          ]
+        },
+        {
+          category: 'PORK 1KG',
+          items: [
+            { id: '1kg-prk-black', name: 'Pork Black Curry (1KG)', price: 4800 },
+            { id: '1kg-prk-dev', name: 'Pork Devilled (1KG)', price: 5000 },
+            { id: '1kg-prk-fri', name: 'Pork Fried (1KG)', price: 4700 },
+            { id: '1kg-prk-stew', name: 'Pork Stew (1KG)', price: 5600 }
+          ]
+        },
+        {
+          category: 'BEEF 1KG',
+          items: [
+            { id: '1kg-bef-black', name: 'Beef Black Curry (1KG)', price: 5400 },
+            { id: '1kg-bef-dev', name: 'Beef Devilled (1KG)', price: 5800 },
+            { id: '1kg-bef-fri', name: 'Beef Fried (1KG)', price: 5500 },
+            { id: '1kg-bef-stew', name: 'Beef Stew (1KG)', price: 6200 }
+          ]
+        },
+        {
+          category: 'FISH (THALAPATH) 1KG',
+          items: [
+            { id: '1kg-fsh-black', name: 'Fish Thalapath Black Curry (1KG)', price: 5800 },
+            { id: '1kg-fsh-dev', name: 'Fish Thalapath Devilled (1KG)', price: 5800 },
+            { id: '1kg-fsh-fri', name: 'Fish Thalapath Fried (1KG)', price: 5700 },
+            { id: '1kg-fsh-stew', name: 'Fish Thalapath Stew (1KG)', price: 6200 }
+          ]
+        },
+        {
+          category: 'HANDALLO & SAUSAGES 1KG',
+          items: [
+            { id: '1kg-hnd-fri', name: 'Handallo Fried (1KG)', price: 4900 },
+            { id: '1kg-sau-dev', name: 'Sausages Devilled (1KG)', price: 4000 },
+            { id: '1kg-sau-fri', name: 'Sausages Fried (1KG)', price: 3800 },
+            { id: '1kg-sau-gri', name: 'Sausages Grilled (1KG)', price: 4500 }
+          ]
+        },
+        {
+          category: 'VEGETABLES & SIDES 1KG',
+          items: [
+            { id: '1kg-veg-boil', name: 'Boiled Vegetables (1KG)', price: 3000 },
+            { id: '1kg-veg-chop', name: 'Vegetable Chop-Suey (1KG)', price: 3500 },
+            { id: '1kg-chk-peas', name: 'Deviled Chickpeas (1KG)', price: 3000 },
+            { id: '1kg-egg-peas', name: 'Egg Kochchi Mixed Chickpeas (1KG)', price: 3500 },
+            { id: '1kg-mush-bat', name: 'Hot Battered Mushroom (1KG)', price: 3000 },
+            { id: '1kg-frn-fri', name: 'French Fries (1KG)', price: 3500 }
+          ]
+        }
+      ];
+
+      const BITES_CATEGORIES = [
+        {
+          category: 'DEVILLED (250g)',
+          items: [
+            { id: 'b61', name: '61. Devilled Thalapath (250g)', price: 1650 },
+            { id: 'b62', name: '62. Devilled Cuttlefish (250g)', price: 1550 },
+            { id: 'b63', name: '63. Devilled Prawns (250g)', price: 1700 },
+            { id: 'b64', name: '64. Devilled Chicken (250g)', price: 1250 },
+            { id: 'b65', name: '65. Devilled Pork (250g)', price: 1500 },
+            { id: 'b66', name: '66. Devilled Beef (250g)', price: 1700 },
+            { id: 'b67', name: '67. Devilled Sausages (250g)', price: 1250 }
+          ]
+        },
+        {
+          category: 'FRIED (250g / 200g / 100g)',
+          items: [
+            { id: 'b80', name: '80. Fried Cashew (100g)', price: 900 },
+            { id: 'b81', name: '81. Fried Cashew (200g)', price: 1700 },
+            { id: 'b82', name: '82. French Fries (200g)', price: 900 },
+            { id: 'b83', name: '83. Fried Chicken (250g)', price: 1000 },
+            { id: 'b84', name: '84. Fried Fish (250g)', price: 1500 },
+            { id: 'b85', name: '85. Fried Pork (250g)', price: 1350 },
+            { id: 'b86', name: '86. Fried Beef (250g)', price: 1500 },
+            { id: 'b87', name: '87. Fried Handallo (250g)', price: 1300 },
+            { id: 'b88', name: '88. Fried Garlic (250g)', price: 550 }
+          ]
+        },
+        {
+          category: 'STEW & GRILLED (250g)',
+          items: [
+            { id: 'b71', name: '71. Chicken Stew (250g)', price: 1600 },
+            { id: 'b72', name: '72. Pork Stew (250g)', price: 1700 },
+            { id: 'b73', name: '73. Beef Stew (250g)', price: 1850 },
+            { id: 'b74', name: '74. Thalapath Stew (250g)', price: 1850 },
+            { id: 'b91', name: '91. Grilled Chicken (250g)', price: 1200 },
+            { id: 'b92', name: '92. Grilled Fish (250g)', price: 1600 },
+            { id: 'b93', name: '93. Grilled Pork (250g)', price: 1600 },
+            { id: 'b94', name: '94. Grilled Beef (250g)', price: 1600 },
+            { id: 'b95', name: '95. Grilled Sausages (250g)', price: 1100 }
+          ]
+        },
+        {
+          category: 'HOT BATTER (200g), VEGETABLE & OMELETTES',
+          items: [
+            { id: 'b101', name: '101. Hot Battered Cuttlefish (200g)', price: 1500 },
+            { id: 'b102', name: '102. Hot Battered Prawns (200g)', price: 1850 },
+            { id: 'b103', name: '103. Battered Onion Rings (200g)', price: 600 },
+            { id: 'b104', name: '104. Hot Battered Mushroom (200g)', price: 900 },
+            { id: 'b51', name: '51. Vegetable Chop suey (250g)', price: 900 },
+            { id: 'b52', name: '52. Spicy Stir-fried Cashew & Kangkung', price: 800 },
+            { id: 'b53', name: '53. Boiled Vegetable (250g)', price: 800 },
+            { id: 'b54', name: '54. Boiled Garlic (250g)', price: 500 },
+            { id: 'b55', name: '55. Vegetable Salad', price: 700 },
+            { id: 'b56', name: '56. Vegetable & Chicken Salad', price: 1000 },
+            { id: 'b111', name: '111. Chicken Omelet', price: 600 },
+            { id: 'b112', name: '112. Cheese Omelet', price: 800 },
+            { id: 'b113', name: '113. Onion & Green Chili Omelet', price: 500 },
+            { id: 'b114', name: '114. Cheese & Chicken Omelet', price: 1000 }
+          ]
+        },
+        {
+          category: 'CURRY (250g)',
+          items: [
+            { id: 'b121', name: '121. Black Beef Curry (250g)', price: 1600 },
+            { id: 'b122', name: '122. Black Pork Curry (250g)', price: 1400 },
+            { id: 'b123', name: '123. Special Pork Curry (250g)', price: 1500 },
+            { id: 'b124', name: '124. Black Chicken Curry (250g)', price: 1300 },
+            { id: 'b125', name: '125. Black Fish Curry - Thalapath (250g)', price: 1700 }
+          ]
+        }
+      ];
+
+      const NORMAL_MENU_CATEGORIES = [
+        {
+          category: 'RICE (Regular: 1 Person | Large: 2 Persons)',
+          items: [
+            { id: 'n21r', name: '21. Vegetable Fried Rice (Regular)', price: 700 },
+            { id: 'n21l', name: '21. Vegetable Fried Rice (Large)', price: 1300 },
+            { id: 'n22r', name: '22. Egg Fried Rice (Regular)', price: 850 },
+            { id: 'n22l', name: '22. Egg Fried Rice (Large)', price: 1400 },
+            { id: 'n23r', name: '23. Chicken Fried Rice (Regular)', price: 1000 },
+            { id: 'n23l', name: '23. Chicken Fried Rice (Large)', price: 1600 },
+            { id: 'n24r', name: '24. Mixed Fried Rice (Regular)', price: 1350 },
+            { id: 'n24l', name: '24. Mixed Fried Rice (Large)', price: 1900 },
+            { id: 'n25r', name: '25. Sea Food Fried Rice (Regular)', price: 1200 },
+            { id: 'n25l', name: '25. Sea Food Fried Rice (Large)', price: 1750 },
+            { id: 'n26r', name: '26. Seafood Chop suey Rice (Regular)', price: 2000 },
+            { id: 'n26l', name: '26. Seafood Chop suey Rice (Large)', price: 2800 },
+            { id: 'n27r', name: '27. Mixed Chop suey Rice (Regular)', price: 2800 },
+            { id: 'n27l', name: '27. Mixed Chop suey Rice (Large)', price: 3500 }
+          ]
+        },
+        {
+          category: 'KOTTU (Regular: 1 Person | Large: 2 Persons)',
+          items: [
+            { id: 'n31r', name: '31. Vegetable Kottu (Regular)', price: 850 },
+            { id: 'n31l', name: '31. Vegetable Kottu (Large)', price: 1250 },
+            { id: 'n32r', name: '32. Vegetable & Cheese Kottu (Regular)', price: 1150 },
+            { id: 'n32l', name: '32. Vegetable & Cheese Kottu (Large)', price: 1750 },
+            { id: 'n33r', name: '33. Chicken Kottu (Regular)', price: 1200 },
+            { id: 'n33l', name: '33. Chicken Kottu (Large)', price: 1900 },
+            { id: 'n34r', name: '34. Mixed Kottu (Regular)', price: 1500 },
+            { id: 'n34l', name: '34. Mixed Kottu (Large)', price: 2300 },
+            { id: 'n35r', name: '35. Egg Kottu (Regular)', price: 1000 },
+            { id: 'n35l', name: '35. Egg Kottu (Large)', price: 1700 }
+          ]
+        },
+        {
+          category: 'NOODLES (Regular: 1 Person | Large: 2 Persons)',
+          items: [
+            { id: 'n41r', name: '41. Vegetable Noodles (Regular)', price: 850 },
+            { id: 'n41l', name: '41. Vegetable Noodles (Large)', price: 1250 },
+            { id: 'n42r', name: '42. Egg & Sausage Noodles (Regular)', price: 950 },
+            { id: 'n42l', name: '42. Egg & Sausage Noodles (Large)', price: 1600 },
+            { id: 'n43r', name: '43. Chicken Noodles (Regular)', price: 1100 },
+            { id: 'n43l', name: '43. Chicken Noodles (Large)', price: 1700 },
+            { id: 'n44r', name: '44. Mixed Noodles (Regular)', price: 1250 },
+            { id: 'n44l', name: '44. Mixed Noodles (Large)', price: 1850 },
+            { id: 'n45r', name: '45. Seafood Noodles (Regular)', price: 1150 },
+            { id: 'n45l', name: '45. Seafood Noodles (Large)', price: 1750 }
+          ]
+        }
+      ];
+
+      // =========================================================================
+      // 3. APPLICATION STATE
+      // =========================================================================
+      const STORAGE_BOOKINGS_KEY = 'strongella_ac_bookings_v2';
+      const STORAGE_DRAFTS_KEY = 'strongella_quote_drafts_v2';
+
+      function getTomorrowDateStr() {
+        const d = new Date();
+        d.setDate(d.getDate() + 2);
+        return d.toISOString().split('T')[0];
+      }
+
+      const DEFAULT_BOOKINGS = [
+        {
+          id: 'bk-101',
+          name: 'Chaminda Bandara',
+          phone: '077 452 8890',
+          eventType: 'Birthday Party',
+          pax: 32,
+          date: getTomorrowDateStr(),
+          startTime: '18:30',
+          hours: 5,
+          hallOption: 'option2',
+          sound: 'jbl',
+          catering: 'Buffet Menu',
+          status: 'Confirmed (Advance Paid)',
+          notes: 'Menu 03 selected, Plates & Glass included, JBL Partybox 310.'
+        }
+      ];
+
+      let bookings = [];
+      let savedDrafts = [];
+      let selectedBuffetId = null;
+      let customBuffetRate = null;
+      let itemQuantities = {};
+      let customItems = [];
+      let latestCalculation = null;
+
+      function loadPersistedData() {
+        try {
+          const rawB = safeGetItem(STORAGE_BOOKINGS_KEY);
+          bookings = rawB ? JSON.parse(rawB) : [...DEFAULT_BOOKINGS];
+          if (!Array.isArray(bookings)) bookings = [...DEFAULT_BOOKINGS];
+        } catch (e) {
+          bookings = [...DEFAULT_BOOKINGS];
+        }
+
+        try {
+          const rawD = safeGetItem(STORAGE_DRAFTS_KEY);
+          savedDrafts = rawD ? JSON.parse(rawD) : [];
+          if (!Array.isArray(savedDrafts)) savedDrafts = [];
+        } catch (e) {
+          savedDrafts = [];
+        }
+      }
+
+      function persistBookings() {
+        safeSetItem(STORAGE_BOOKINGS_KEY, JSON.stringify(bookings));
+      }
+
+      function persistDrafts() {
+        safeSetItem(STORAGE_DRAFTS_KEY, JSON.stringify(savedDrafts));
+        updateDraftCounterBadge();
+      }
+
+      // =========================================================================
+      // 4. FORMATTING, TIME & SCHEDULE HELPERS
+      // =========================================================================
+      function formatLKR(amount) {
+        const num = Number(amount) || 0;
+        return 'Rs. ' + num.toLocaleString('en-LK', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function generateDraftRef() {
+        const rand = Math.floor(1000 + Math.random() * 9000);
+        return `STR-QT-${rand}`;
+      }
+
+      function showToast(message, type = 'success') {
+        const container = document.getElementById('toast-container');
+        if (!container) return;
+        const toast = document.createElement('div');
+        const bg = type === 'error' ? 'bg-rose-700' : type === 'warning' ? 'bg-amber-600' : 'bg-slate-900';
+        toast.className = `${bg} text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg border border-white/10 flex items-center gap-2 transition-all duration-300`;
+        toast.innerHTML = `<span>${type === 'error' ? '⚠️' : type === 'warning' ? '⏳' : '✅'}</span><span>${message}</span>`;
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          setTimeout(() => toast.remove(), 300);
+        }, 3200);
+      }
+
+      function parseTimeToMinutes(timeStr) {
+        if (!timeStr || !timeStr.includes(':')) return 18 * 60 + 30;
+        const [h, m] = timeStr.split(':').map(Number);
+        return h * 60 + m;
+      }
+
+      function formatMinutesTo12Hour(totalMins) {
+        const normalized = ((totalMins % 1440) + 1440) % 1440;
+        let h = Math.floor(normalized / 60);
+        const m = normalized % 60;
+        const ampm = h >= 12 ? 'PM' : 'AM';
+        h = h % 12;
+        if (h === 0) h = 12;
+        return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')} ${ampm}`;
+      }
+
+      function analyzeScheduleWindow(dateStr, startTimeStr, durationHours) {
+        const startMins = parseTimeToMinutes(startTimeStr);
+        const dur = Number(durationHours) || 5;
+        const endMins = startMins + dur * 60;
+
+        const crossesKitchenClose = endMins > (22 * 60 + 30); // 10:30 PM
+        const crossesRestaurantClose = endMins > (23 * 60 + 30); // 11:30 PM
+
+        let midnightHours = 0;
+        if (endMins > 1440) {
+          const minsPastMidnight = endMins - Math.max(startMins, 1440);
+          midnightHours = Math.ceil(minsPastMidnight / 60);
+        }
+
+        let isUnder24Hours = false;
+        if (dateStr) {
+          const eventDateTime = new Date(`${dateStr}T${startTimeStr || '12:00'}:00`);
+          const diffHours = (eventDateTime.getTime() - Date.now()) / (1000 * 60 * 60);
+          if (!isNaN(diffHours) && diffHours < 24) {
+            isUnder24Hours = true;
+          }
+        }
+
+        return {
+          startMins,
+          endMins,
+          endTimeLabel: formatMinutesTo12Hour(endMins),
+          crossesKitchenClose,
+          crossesRestaurantClose,
+          midnightHours,
+          isUnder24Hours
+        };
+      }
+
+      function findBookingConflict(dateStr, startTimeStr, durationHours, ignoreId = '') {
+        const newStart = parseTimeToMinutes(startTimeStr);
+        const newEnd = newStart + (Number(durationHours) || 5) * 60;
+
+        return bookings.find(b => {
+          if (b.id === ignoreId || b.date !== dateStr) return false;
+          const bStart = parseTimeToMinutes(b.startTime);
+          const bEnd = bStart + (Number(b.hours) || 5) * 60;
+          return newStart < bEnd && newEnd > bStart;
+        });
+      }
+
+      // =========================================================================
+      // 5. NAVIGATION & SUB-TAB SWITCHING
+      // =========================================================================
+      function switchTab(tabName) {
+        ['bookings', 'calculator', 'drafts', 'brochure'].forEach(t => {
+          const panel = document.getElementById(`tab-${t}`);
+          const btn = document.getElementById(`tab-btn-${t}`);
+          if (panel) panel.classList.add('hidden');
+          if (btn) {
+            btn.classList.remove('bg-emerald-600', 'text-white', 'shadow-sm');
+            btn.classList.add('bg-white/10', 'text-slate-200');
+          }
+        });
+
+        const targetPanel = document.getElementById(`tab-${tabName}`);
+        const activeBtn = document.getElementById(`tab-btn-${tabName}`);
+        if (targetPanel) targetPanel.classList.remove('hidden');
+        if (activeBtn) {
+          activeBtn.classList.remove('bg-white/10', 'text-slate-200');
+          activeBtn.classList.add('bg-emerald-600', 'text-white', 'shadow-sm');
+        }
+
+        if (tabName === 'drafts') renderSavedDrafts();
+        if (tabName === 'calculator') recalculateBill();
+      }
+
+      function switchFoodSubtab(subName) {
+        ['buffet', 'onekg', 'bites', 'normal', 'custom'].forEach(s => {
+          const panel = document.getElementById(`food-panel-${s}`);
+          const btn = document.getElementById(`food-subtab-${s}`);
+          if (panel) panel.classList.add('hidden');
+          if (btn) {
+            if (s === 'custom') {
+              btn.classList.remove('bg-emerald-600', 'text-white');
+              btn.classList.add('bg-amber-500/20', 'text-amber-300', 'border', 'border-amber-400/40');
+            } else {
+              btn.classList.remove('bg-emerald-600', 'text-white');
+              btn.classList.add('bg-white/10', 'text-slate-200');
+            }
+          }
+        });
+
+        const activePanel = document.getElementById(`food-panel-${subName}`);
+        const activeBtn = document.getElementById(`food-subtab-${subName}`);
+        if (activePanel) activePanel.classList.remove('hidden');
+        if (activeBtn) {
+          activeBtn.classList.remove('bg-white/10', 'text-slate-200', 'bg-amber-500/20', 'text-amber-300');
+          activeBtn.classList.add('bg-emerald-600', 'text-white');
+        }
+      }
+
+      // =========================================================================
+      // 6. TAB 1: HALL SCHEDULE & BOOKING MANAGEMENT
+      // =========================================================================
+      function updateBookingFormAlerts() {
+        const pax = Number(document.getElementById('bk-pax').value) || 0;
+        const dateStr = document.getElementById('bk-date').value;
+        const startTime = document.getElementById('bk-start').value;
+        const hours = Number(document.getElementById('bk-hours').value) || 5;
+        const catering = document.getElementById('bk-catering').value;
+        const editId = document.getElementById('edit-booking-id').value;
+
+        const win = analyzeScheduleWindow(dateStr, startTime, hours);
+        const conflict = findBookingConflict(dateStr, startTime, hours, editId);
+
+        const alerts = [];
+        alerts.push(`<div class="px-3 py-2 rounded-xl bg-slate-100 text-slate-700 font-medium">🕒 Event Window: <strong>${formatMinutesTo12Hour(win.startMins)}</strong> to <strong>${win.endTimeLabel}</strong> (${hours} Hrs)</div>`);
+
+        if (conflict) {
+          alerts.push(`<div class="px-3 py-2 rounded-xl bg-rose-50 border border-rose-300 text-rose-900 font-semibold">🚫 Overlap Warning: Conflicts with <strong>${conflict.name}</strong> (${conflict.startTime}, ${conflict.hours}h) on ${conflict.date}.</div>`);
+        }
+        if (win.crossesKitchenClose) {
+          alerts.push(`<div class="px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-900">🍳 Ends past <strong>10:30 PM Kitchen Closing Time</strong>.</div>`);
+        }
+        if (win.crossesRestaurantClose) {
+          alerts.push(`<div class="px-3 py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-900">🚪 Ends past <strong>11:30 PM Restaurant Closing Time</strong>.</div>`);
+        }
+        if (win.midnightHours > 0) {
+          alerts.push(`<div class="px-3 py-2 rounded-xl bg-rose-100 border border-rose-300 text-rose-950 font-semibold">🌙 After 12 Midnight Surcharge applies: <strong>${win.midnightHours} hr(s) × Rs. 3,500 = ${formatLKR(win.midnightHours * 3500)}</strong>.</div>`);
+        }
+        if ((catering.includes('Buffet') || catering.includes('1KG')) && win.isUnder24Hours) {
+          alerts.push(`<div class="px-3 py-2 rounded-xl bg-amber-50 border border-amber-300 text-amber-950 font-semibold">⏳ Pre-Booking Notice: Buffet Menu &amp; 1KG Bites require at least 24 hours (1 Day) advance booking.</div>`);
+        }
+
+        const alertsEl = document.getElementById('bk-live-alerts');
+        if (alertsEl) alertsEl.innerHTML = alerts.join('');
+      }
+
+      function renderBookings() {
+        const listEl = document.getElementById('bookings-list');
+        if (!listEl) return;
+        const filterDate = document.getElementById('filter-date').value;
+        const filterQuery = document.getElementById('filter-search').value.trim().toLowerCase();
+
+        document.getElementById('kpi-total').textContent = bookings.length;
+        document.getElementById('kpi-confirmed').textContent = bookings.filter(b => b.status.includes('Confirmed')).length;
+        document.getElementById('kpi-tentative').textContent = bookings.filter(b => !b.status.includes('Confirmed')).length;
+
+        const importSel = document.getElementById('qt-import-booking');
+        if (importSel) {
+          importSel.innerHTML = `<option value="">Import from Hall Schedule...</option>` +
+            bookings.map(b => `<option value="${b.id}">${b.date} • ${b.name} (${b.pax} PAX)</option>`).join('');
+        }
+
+        const filtered = bookings
+          .filter(b => (!filterDate || b.date === filterDate))
+          .filter(b => (!filterQuery || b.name.toLowerCase().includes(filterQuery) || b.phone.toLowerCase().includes(filterQuery)))
+          .sort((a, b) => (a.date + a.startTime).localeCompare(b.date + b.startTime));
+
+        if (filtered.length === 0) {
+          listEl.innerHTML = `
+            <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-500 text-xs">
+              No A/C Hall bookings match your current filter. Use the form on the left to add a reservation.
+            </div>`;
+          return;
+        }
+
+        listEl.innerHTML = filtered.map(b => {
+          const isConfirmed = b.status.includes('Confirmed');
+          const win = analyzeScheduleWindow(b.date, b.startTime, b.hours);
+          const optLabel = b.hallOption === 'option1' ? 'Option 01 (Outside Food Allowed)' : 'Option 02 (Restaurant Food)';
+          const soundLabel = b.sound === 'multimedia' ? 'Multimedia + 2 Mic (Rs. 5,000)' : b.sound === 'jbl' ? 'JBL Partybox 310 (Rs. 3,000)' : 'No Sound';
+
+          return `
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 hover:border-slate-300 transition">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h3 class="font-bold text-sm text-slate-900">${b.name}</h3>
+                    <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${isConfirmed ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-amber-50 text-amber-800 border border-amber-200'}">
+                      ${b.status}
+                    </span>
+                  </div>
+                  <p class="text-xs text-slate-600 mt-0.5">📞 ${b.phone} &nbsp;•&nbsp; 🎉 ${b.eventType} &nbsp;•&nbsp; 👥 <strong>${b.pax} PAX</strong></p>
+                </div>
+                <div class="text-right">
+                  <div class="text-xs font-extrabold text-slate-900">📅 ${b.date}</div>
+                  <div class="text-[11px] font-semibold text-emerald-700">${formatMinutesTo12Hour(win.startMins)} – ${win.endTimeLabel} (${b.hours}h)</div>
+                </div>
+              </div>
+
+              <div class="mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600">
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2 py-0.5 rounded bg-slate-100 font-medium">${optLabel}</span>
+                  <span class="px-2 py-0.5 rounded bg-slate-100 font-medium">${b.catering}</span>
+                  <span class="px-2 py-0.5 rounded bg-slate-100 font-medium">${soundLabel}</span>
+                  ${b.createdBy ? `<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-500 font-medium capitalize">By: ${b.createdBy}</span>` : ''}
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" data-action="quote-booking" data-id="${b.id}" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold cursor-pointer">
+                    Create Quote
+                  </button>
+                  <button type="button" data-action="edit-booking" data-id="${b.id}" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold cursor-pointer">
+                    Edit
+                  </button>
+                  <button type="button" data-action="delete-booking" data-id="${b.id}" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold cursor-pointer">
+                    Delete
+                  </button>
+                </div>
+              </div>
+              ${b.notes ? `<p class="mt-2 text-[11px] text-slate-500 bg-slate-50 px-2.5 py-1.5 rounded-lg">📝 ${b.notes}</p>` : ''}
+            </div>
+          `;
+        }).join('');
+      }
+
+      function resetBookingForm() {
+        document.getElementById('edit-booking-id').value = '';
+        document.getElementById('booking-form-title').textContent = 'New A/C Hall Reservation';
+        document.getElementById('bk-submit-label').textContent = 'Save A/C Hall Reservation';
+        document.getElementById('btn-reset-booking').classList.add('hidden');
+        document.getElementById('bk-name').value = '';
+        document.getElementById('bk-phone').value = '';
+        document.getElementById('bk-pax').value = '25';
+        document.getElementById('bk-date').value = getTomorrowDateStr();
+        document.getElementById('bk-start').value = '18:30';
+        document.getElementById('bk-hours').value = '5';
+        document.getElementById('bk-hall-option').value = 'option2';
+        document.getElementById('bk-sound').value = 'none';
+        document.getElementById('bk-catering').value = 'Buffet Menu';
+        document.getElementById('bk-status').value = 'Confirmed (Advance Paid)';
+        document.getElementById('bk-notes').value = '';
+        updateBookingFormAlerts();
+      }
+
+      // =========================================================================
+      // 7. TAB 2: MENU RENDERING & LIVE QUOTATION CALCULATOR
+      // =========================================================================
+      function renderBuffetCards() {
+        const grid = document.getElementById('buffet-cards-grid');
+        if (!grid) return;
+        grid.innerHTML = BUFFET_MENUS.map(m => {
+          const isSelected = selectedBuffetId === m.id;
+          const currentPaxVal = Math.max(1, Number(document.getElementById('qt-pax')?.value) || 30);
+          const defaultTierRate = currentPaxVal > 50 ? m.priceMore50 : m.priceLess50;
+          const activeRate = isSelected && customBuffetRate !== null ? customBuffetRate : defaultTierRate;
+          return `
+            <div class="rounded-2xl border-2 transition p-4 flex flex-col justify-between ${isSelected ? 'border-emerald-600 bg-emerald-50/40 shadow-xs' : 'border-slate-200 bg-white hover:border-slate-300'}">
+              <div>
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-extrabold ${isSelected ? 'bg-emerald-600 text-white' : 'bg-slate-900 text-amber-300'}">${m.code}</span>
+                    <div class="mt-1.5 text-xs text-slate-600">
+                      <span>&lt;50 Heads: <strong class="text-slate-900">Rs. ${m.priceLess50.toLocaleString()}</strong></span>
+                      <span class="mx-1 text-slate-300">|</span>
+                      <span>&gt;50 Heads: <strong>Rs. ${m.priceMore50.toLocaleString()}</strong></span>
+                    </div>
+                  </div>
+                  <button type="button" data-action="select-buffet" data-id="${m.id}" class="px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer transition ${isSelected ? 'bg-emerald-700 text-white' : 'bg-slate-100 hover:bg-emerald-600 hover:text-white text-slate-800'}">
+                    ${isSelected ? '✓ Selected' : 'Select'}
+                  </button>
+                </div>
+
+                <ul class="mt-3 space-y-1 text-[11px] text-slate-700 sinhala-text max-h-44 overflow-y-auto pr-1">
+                  ${m.itemsSi.map(item => `<li>• ${item}</li>`).join('')}
+                </ul>
+              </div>
+
+              ${isSelected ? `
+                <div class="mt-3 pt-2.5 border-t border-emerald-200 flex items-center justify-between gap-2 text-xs">
+                  <label class="font-semibold text-emerald-950">Rate / PAX (Rs.):</label>
+                  <input type="number" data-action="custom-buffet-rate" value="${activeRate}" min="500" step="50" class="w-28 rounded-lg border border-emerald-400 bg-white px-2.5 py-1 text-right font-bold text-slate-900 outline-none" />
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderItemCategories(containerId, categories, query = '') {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        const q = query.trim().toLowerCase();
+
+        const html = categories.map(cat => {
+          const matchingItems = cat.items.filter(it => !q || it.name.toLowerCase().includes(q) || cat.category.toLowerCase().includes(q));
+          if (matchingItems.length === 0) return '';
+
+          return `
+            <div class="rounded-xl border border-slate-200 overflow-hidden">
+              <div class="px-3.5 py-2 bg-slate-100 font-bold text-xs text-slate-800">${cat.category}</div>
+              <div class="divide-y divide-slate-100">
+                ${matchingItems.map(it => {
+                  const qty = itemQuantities[it.id] || 0;
+                  return `
+                    <div class="px-3.5 py-2.5 flex items-center justify-between gap-3 text-xs ${qty > 0 ? 'bg-emerald-50/40' : 'bg-white'}">
+                      <div>
+                        <div class="font-semibold text-slate-900">${it.name}</div>
+                        <div class="text-emerald-700 font-bold mt-0.5">${formatLKR(it.price)}</div>
+                      </div>
+                      <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" data-action="qty-dec" data-id="${it.id}" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-slate-800 flex items-center justify-center cursor-pointer">−</button>
+                        <span class="w-7 text-center font-extrabold text-slate-900">${qty}</span>
+                        <button type="button" data-action="qty-inc" data-id="${it.id}" class="w-7 h-7 rounded-lg bg-emerald-600 hover:bg-emerald-700 font-bold text-white flex items-center justify-center cursor-pointer">+</button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        container.innerHTML = html || `<p class="text-xs text-slate-500 text-center py-6">No matching items found.</p>`;
+      }
+
+      function findCatalogItemById(id) {
+        const allGroups = [...ONE_KG_CATEGORIES, ...BITES_CATEGORIES, ...NORMAL_MENU_CATEGORIES];
+        for (const grp of allGroups) {
+          const found = grp.items.find(i => i.id === id);
+          if (found) return found;
+        }
+        return null;
+      }
+
+      function renderCustomItemsList() {
+        const container = document.getElementById('custom-items-list');
+        const badge = document.getElementById('custom-items-badge');
+        if (badge) {
+          if (customItems.length > 0) {
+            badge.textContent = customItems.length;
+            badge.classList.remove('hidden');
+          } else {
+            badge.classList.add('hidden');
+          }
+        }
+        if (!container) return;
+
+        if (customItems.length === 0) {
+          container.innerHTML = `<p class="text-xs text-slate-400 text-center py-5 border border-dashed border-slate-200 rounded-xl">No custom items added yet. Use the form above to add extra dishes, welcome drinks, corkage, decor, or custom charges.</p>`;
+          return;
+        }
+
+        container.innerHTML = customItems.map(ci => {
+          const total = ci.price * ci.qty;
+          const isFood = ci.category === 'food';
+          return `
+            <div class="p-3 rounded-xl border border-slate-200 bg-white flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="font-bold text-slate-900">${ci.name}</span>
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold ${isFood ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-slate-100 text-slate-700 border border-slate-200'}">
+                    ${isFood ? 'Food (+10% S/C & Free Hall)' : 'Add-on / Other Charge'}
+                  </span>
+                </div>
+                <div class="text-slate-600 mt-0.5">
+                  ${formatLKR(ci.price)} × <strong>${ci.qty}</strong> = <strong class="text-emerald-700">${formatLKR(total)}</strong>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" data-action="custom-qty-dec" data-id="${ci.id}" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-slate-800 cursor-pointer">−</button>
+                <span class="w-6 text-center font-extrabold text-slate-900">${ci.qty}</span>
+                <button type="button" data-action="custom-qty-inc" data-id="${ci.id}" class="w-7 h-7 rounded-lg bg-emerald-600 hover:bg-emerald-700 font-bold text-white cursor-pointer">+</button>
+                <button type="button" data-action="custom-edit" data-id="${ci.id}" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold cursor-pointer">Edit</button>
+                <button type="button" data-action="custom-delete" data-id="${ci.id}" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold cursor-pointer">Remove</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function resetCustomItemForm() {
+        document.getElementById('custom-edit-id').value = '';
+        document.getElementById('custom-item-name').value = '';
+        document.getElementById('custom-item-price').value = '';
+        document.getElementById('custom-item-qty').value = '1';
+        const foodRadio = document.querySelector('input[name="custom-item-type"][value="food"]');
+        if (foodRadio) foodRadio.checked = true;
+        document.getElementById('custom-item-form-title').textContent = 'Add Custom / Special Order Item';
+        document.getElementById('btn-add-custom-item').textContent = '+ Add';
+        document.getElementById('btn-cancel-custom-edit').classList.add('hidden');
+      }
+
+      function recalculateBill() {
+        const customer = document.getElementById('qt-customer').value.trim() || 'Valued Guest';
+        const phone = document.getElementById('qt-phone').value.trim() || 'N/A';
+        const draftRef = document.getElementById('qt-ref').value || generateDraftRef();
+        const eventDate = document.getElementById('qt-date').value || getTomorrowDateStr();
+        const startTime = document.getElementById('qt-start').value || '18:30';
+        const totalHours = Number(document.getElementById('qt-hours').value) || 5;
+        const pax = Math.max(1, Number(document.getElementById('qt-pax').value) || 1);
+        const hallOption = document.getElementById('qt-hall-option').value;
+        const soundOption = document.getElementById('qt-sound').value;
+        const platesGlass = document.getElementById('qt-plates-glass').checked;
+        const includeSC = document.getElementById('qt-service-charge').checked;
+        const advancePaid = document.getElementById('qt-advance-paid').checked;
+        const orderNotes = document.getElementById('qt-order-notes').value.trim();
+
+        const lineItems = [];
+        let foodSubtotal = 0;
+        let customAddonSubtotal = 0;
+
+        // 1. Buffet Menu
+        if (selectedBuffetId) {
+          const buffet = BUFFET_MENUS.find(m => m.id === selectedBuffetId);
+          if (buffet) {
+            const tierRate = pax > 50 ? buffet.priceMore50 : buffet.priceLess50;
+            const unitRate = customBuffetRate !== null ? customBuffetRate : tierRate;
+            const total = unitRate * pax;
+            foodSubtotal += total;
+            lineItems.push({
+              title: `${buffet.code} Buffet Package (${pax} PAX × ${formatLKR(unitRate)})`,
+              amount: total,
+              isBuffet: true
+            });
+          }
+        }
+
+        // 2. Individual 1KG, Bites & Normal Menu Items
+        let hasOneKgItem = false;
+        Object.keys(itemQuantities).forEach(id => {
+          const qty = itemQuantities[id];
+          if (qty > 0) {
+            const item = findCatalogItemById(id);
+            if (item) {
+              if (id.startsWith('1kg-')) hasOneKgItem = true;
+              const lineTotal = item.price * qty;
+              foodSubtotal += lineTotal;
+              lineItems.push({
+                title: `${item.name} × ${qty}`,
+                amount: lineTotal
+              });
+            }
+          }
+        });
+
+        // 2b. Custom / Special Order Items
+        customItems.forEach(ci => {
+          if (ci.qty > 0) {
+            const lineTotal = ci.price * ci.qty;
+            if (ci.category === 'food') {
+              foodSubtotal += lineTotal;
+              lineItems.push({
+                title: `${ci.name} × ${ci.qty}`,
+                amount: lineTotal
+              });
+            } else {
+              customAddonSubtotal += lineTotal;
+              lineItems.push({
+                title: `${ci.name} × ${ci.qty} (Add-on)`,
+                amount: lineTotal
+              });
+            }
+          }
+        });
+
+        // 3. Buffet Plates & Glass (Rs. 5,000/-)
+        const platesAmount = platesGlass ? 5000 : 0;
+        if (platesGlass) {
+          lineItems.push({
+            title: 'Buffet with Plates & Glass',
+            amount: 5000
+          });
+        }
+
+        // 4. 10% Service Charge on Food
+        const serviceChargeAmount = includeSC ? Math.round(foodSubtotal * 0.10) : 0;
+
+        // 5. A/C Hall Hire Calculation
+        const hallQualifyingBill = foodSubtotal + platesAmount;
+        let hallHireAmount = 0;
+        let hallChargeDesc = '';
+        let isHallFree5Hrs = false;
+
+        if (hallOption === 'option1') {
+          const addHrs = Math.max(0, totalHours - 5);
+          hallHireAmount = 20000 + (addHrs * 3000);
+          hallChargeDesc = addHrs > 0
+            ? `Option 01: A/C Hall (5h Rs. 20,000 + ${addHrs} Add. Hr × Rs. 3,000)`
+            : `Option 01: A/C Hall (05 Hours — Outside Food Allowed)`;
+        } else {
+          if (hallQualifyingBill > 50000) {
+            isHallFree5Hrs = true;
+            const addHrs = Math.max(0, totalHours - 5);
+            hallHireAmount = addHrs * 3000;
+            hallChargeDesc = addHrs > 0
+              ? `Option 02: 5 Hrs FREE (>Rs. 50k) + ${addHrs} Add. Hr × Rs. 3,000`
+              : `Option 02: A/C Hall 05 Hours FREE (Bill > Rs. 50,000/-)`;
+          } else {
+            hallHireAmount = totalHours * 3000;
+            hallChargeDesc = `Option 02: A/C Hall (${totalHours} Hrs × Rs. 3,000/hr — Bill ≤ Rs. 50k)`;
+          }
+        }
+
+        // 6. After 12:00 Midnight Surcharge (Rs. 3,500/hr)
+        const win = analyzeScheduleWindow(eventDate, startTime, totalHours);
+        const midnightAmount = win.midnightHours * 3500;
+
+        // 7. Sound / Multimedia Package
+        let soundAmount = 0;
+        let soundDesc = '';
+        if (soundOption === 'multimedia') {
+          soundAmount = 5000;
+          soundDesc = 'Multimedia / Sound System (Mixer, Projector Screen, 02 Mic)';
+        } else if (soundOption === 'jbl') {
+          soundAmount = 3000;
+          soundDesc = 'JBL Partybox 310 Speaker with Mic';
+        }
+
+        const grandTotal = foodSubtotal + customAddonSubtotal + platesAmount + serviceChargeAmount + hallHireAmount + midnightAmount + soundAmount;
+        const advanceAmount = 10000;
+        const balanceAmount = Math.max(0, grandTotal - advanceAmount);
+
+        latestCalculation = {
+          customer,
+          phone,
+          draftRef,
+          eventDate,
+          startTime,
+          endTimeLabel: win.endTimeLabel,
+          totalHours,
+          pax,
+          hallOption,
+          soundOption,
+          soundDesc,
+          platesGlass,
+          includeSC,
+          advancePaid,
+          orderNotes,
+          lineItems,
+          foodSubtotal,
+          customAddonSubtotal,
+          platesAmount,
+          serviceChargeAmount,
+          hallHireAmount,
+          hallChargeDesc,
+          isHallFree5Hrs,
+          midnightHours: win.midnightHours,
+          midnightAmount,
+          soundAmount,
+          grandTotal,
+          advanceAmount,
+          balanceAmount
+        };
+
+        // Update Pre-booking & Closing Alerts in Builder
+        const alertParts = [];
+        if ((selectedBuffetId || hasOneKgItem) && win.isUnder24Hours) {
+          alertParts.push(`<div class="p-2.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-950 text-xs font-semibold">⏳ Note: Buffet Menu &amp; 1KG Bites require pre-booking at least 24 hours (1 Day) in advance.</div>`);
+        }
+        if (win.crossesKitchenClose) {
+          alertParts.push(`<div class="p-2.5 rounded-xl bg-slate-100 border border-slate-300 text-slate-800 text-xs">🕒 Event ends at <strong>${win.endTimeLabel}</strong> (Kitchen closes at 10:30 PM; Restaurant closes at 11:30 PM).</div>`);
+        }
+        document.getElementById('qt-prebook-alert').innerHTML = alertParts.join('');
+
+        // Update Live Summary UI
+        document.getElementById('summary-ref-label').textContent = `Ref: ${draftRef}`;
+        const badge = document.getElementById('summary-hall-badge');
+        if (hallOption === 'option2' && isHallFree5Hrs) {
+          badge.textContent = '5 Hrs A/C Hall FREE!';
+          badge.className = 'px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[11px] font-bold';
+        } else if (hallOption === 'option2') {
+          const needed = Math.max(0, 50001 - hallQualifyingBill);
+          badge.textContent = `Add ${formatLKR(needed)} for Free Hall`;
+          badge.className = 'px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/30 text-[11px] font-bold';
+        } else {
+          badge.textContent = 'Option 01 Hall Tariff';
+          badge.className = 'px-2.5 py-1 rounded-lg bg-white/10 text-slate-200 border border-white/20 text-[11px] font-bold';
+        }
+
+        const itemsContainer = document.getElementById('summary-line-items');
+        if (lineItems.length === 0) {
+          itemsContainer.innerHTML = `<p class="text-slate-400 italic py-2">No menu items selected yet. Choose a Buffet Menu, 1KG Bites, or Normal Menu items on the left.</p>`;
+        } else {
+          itemsContainer.innerHTML = lineItems.map(li => `
+            <div class="py-1.5 flex justify-between gap-2">
+              <span class="text-slate-700">${li.title}</span>
+              <span class="font-bold text-slate-900 shrink-0">${formatLKR(li.amount)}</span>
+            </div>
+          `).join('');
+        }
+
+        document.getElementById('sum-food-subtotal').textContent = formatLKR(foodSubtotal);
+        const customAddonRow = document.getElementById('sum-custom-addon-row');
+        if (customAddonSubtotal > 0) {
+          customAddonRow.classList.remove('hidden');
+          document.getElementById('sum-custom-addon').textContent = formatLKR(customAddonSubtotal);
+        } else {
+          customAddonRow.classList.add('hidden');
+        }
+        document.getElementById('sum-plates').textContent = formatLKR(platesAmount);
+        document.getElementById('sum-sc').textContent = formatLKR(serviceChargeAmount);
+        document.getElementById('sum-hall-label').textContent = hallChargeDesc + ':';
+        document.getElementById('sum-hall').textContent = hallHireAmount === 0 ? 'FREE (Rs. 0.00)' : formatLKR(hallHireAmount);
+
+        const midRow = document.getElementById('sum-midnight-row');
+        if (win.midnightHours > 0) {
+          midRow.classList.remove('hidden');
+          document.getElementById('sum-midnight-label').textContent = `After 12 Midnight (${win.midnightHours}h × Rs. 3,500):`;
+          document.getElementById('sum-midnight').textContent = formatLKR(midnightAmount);
+        } else {
+          midRow.classList.add('hidden');
+        }
+
+        document.getElementById('sum-sound').textContent = formatLKR(soundAmount);
+        document.getElementById('sum-grand-total').textContent = formatLKR(grandTotal);
+
+        // Conditional Advance Paid Styling & Notes
+        const advBox = document.getElementById('sum-advance-status-box');
+        const advCard = document.getElementById('qt-advance-paid-box');
+        const advHint = document.getElementById('qt-advance-paid-hint');
+        const advNoteLi = document.getElementById('preview-advance-note-li');
+        const slipNote = document.getElementById('preview-slip-note');
+
+        if (advancePaid) {
+          advCard.className = 'flex items-start gap-2.5 p-3 rounded-xl border border-emerald-400 bg-emerald-50/80 cursor-pointer transition';
+          advHint.textContent = 'Checked: Advance Paid';
+          advHint.className = 'text-emerald-800 font-semibold';
+
+          advBox.innerHTML = `
+            <div class="flex justify-between text-emerald-700 font-bold">
+              <span>Advance Paid (Confirmed):</span>
+              <span>- ${formatLKR(advanceAmount)}</span>
+            </div>
+            <div class="flex justify-between text-slate-900 font-extrabold">
+              <span>Balance Payable on Event Date:</span>
+              <span>${formatLKR(balanceAmount)}</span>
+            </div>
+          `;
+          if (advNoteLi) advNoteLi.classList.add('hidden');
+          if (slipNote) slipNote.classList.add('hidden');
+        } else {
+          advCard.className = 'flex items-start gap-2.5 p-3 rounded-xl border border-amber-300 bg-amber-50/70 hover:bg-amber-100/60 cursor-pointer transition';
+          advHint.textContent = 'Unchecked: Pending Adv.';
+          advHint.className = 'text-amber-800';
+
+          advBox.innerHTML = `
+            <div class="flex justify-between text-amber-800 font-semibold">
+              <span>Confirmation Advance Required:</span>
+              <span>${formatLKR(advanceAmount)}</span>
+            </div>
+            <div class="flex justify-between text-slate-700 font-semibold">
+              <span>Estimated Balance After Advance:</span>
+              <span>${formatLKR(balanceAmount)}</span>
+            </div>
+          `;
+          if (advNoteLi) advNoteLi.classList.remove('hidden');
+          if (slipNote) slipNote.classList.remove('hidden');
+        }
+      }
+
+      // =========================================================================
+      // 8. SAVED DRAFTS, WHATSAPP & PRINTABLE A4 QUOTATION
+      // =========================================================================
+      function updateDraftCounterBadge() {
+        const el = document.getElementById('nav-drafts-count');
+        if (el) el.textContent = savedDrafts.length;
+      }
+
+      function saveCurrentDraft() {
+        recalculateBill();
+        const c = latestCalculation;
+        const existingId = document.getElementById('qt-draft-id').value;
+
+        const draftObj = {
+          id: existingId || ('draft-' + Date.now()),
+          updatedAt: new Date().toLocaleString('en-LK'),
+          createdBy: currentUser || 'staff',
+          selectedBuffetId,
+          customBuffetRate,
+          itemQuantities: { ...itemQuantities },
+          customItems: customItems.map(ci => ({ ...ci })),
+          calculation: { ...c }
+        };
+
+        const idx = savedDrafts.findIndex(d => d.id === draftObj.id);
+        if (idx >= 0) {
+          savedDrafts[idx] = draftObj;
+        } else {
+          savedDrafts.unshift(draftObj);
+          document.getElementById('qt-draft-id').value = draftObj.id;
+        }
+
+        persistDrafts();
+        showToast(`Saved quotation draft ${c.draftRef} for ${c.customer}`);
+      }
+
+      function loadDraftIntoBuilder(draftId) {
+        const draft = savedDrafts.find(d => d.id === draftId);
+        if (!draft) return;
+
+        const c = draft.calculation;
+        document.getElementById('qt-draft-id').value = draft.id;
+        document.getElementById('qt-customer').value = c.customer === 'Valued Guest' ? '' : c.customer;
+        document.getElementById('qt-phone').value = c.phone === 'N/A' ? '' : c.phone;
+        document.getElementById('qt-ref').value = c.draftRef;
+        document.getElementById('qt-date').value = c.eventDate;
+        document.getElementById('qt-start').value = c.startTime;
+        document.getElementById('qt-hours').value = String(c.totalHours);
+        document.getElementById('qt-pax').value = String(c.pax);
+        document.getElementById('qt-hall-option').value = c.hallOption;
+        document.getElementById('qt-sound').value = c.soundOption;
+        document.getElementById('qt-plates-glass').checked = !!c.platesGlass;
+        document.getElementById('qt-service-charge').checked = !!c.includeSC;
+        document.getElementById('qt-advance-paid').checked = !!c.advancePaid;
+        document.getElementById('qt-order-notes').value = c.orderNotes || '';
+
+        selectedBuffetId = draft.selectedBuffetId || null;
+        customBuffetRate = draft.customBuffetRate || null;
+        itemQuantities = { ...(draft.itemQuantities || {}) };
+        customItems = Array.isArray(draft.customItems) ? draft.customItems.map(ci => ({ ...ci })) : [];
+
+        renderBuffetCards();
+        renderItemCategories('onekg-items-list', ONE_KG_CATEGORIES);
+        renderItemCategories('bites-items-list', BITES_CATEGORIES);
+        renderItemCategories('normal-items-list', NORMAL_MENU_CATEGORIES);
+        resetCustomItemForm();
+        renderCustomItemsList();
+        recalculateBill();
+        switchTab('calculator');
+        showToast(`Loaded draft ${c.draftRef}`);
+      }
+
+      function resetQuotationBuilder() {
+        document.getElementById('qt-draft-id').value = '';
+        document.getElementById('qt-customer').value = '';
+        document.getElementById('qt-phone').value = '';
+        document.getElementById('qt-ref').value = generateDraftRef();
+        document.getElementById('qt-date').value = getTomorrowDateStr();
+        document.getElementById('qt-start').value = '18:30';
+        document.getElementById('qt-hours').value = '5';
+        document.getElementById('qt-pax').value = '30';
+        document.getElementById('qt-hall-option').value = 'option2';
+        document.getElementById('qt-sound').value = 'none';
+        document.getElementById('qt-plates-glass').checked = false;
+        document.getElementById('qt-service-charge').checked = true;
+        document.getElementById('qt-advance-paid').checked = false;
+        document.getElementById('qt-order-notes').value = '';
+        document.getElementById('qt-import-booking').value = '';
+
+        selectedBuffetId = null;
+        customBuffetRate = null;
+        itemQuantities = {};
+        customItems = [];
+
+        renderBuffetCards();
+        renderItemCategories('onekg-items-list', ONE_KG_CATEGORIES);
+        renderItemCategories('bites-items-list', BITES_CATEGORIES);
+        renderItemCategories('normal-items-list', NORMAL_MENU_CATEGORIES);
+        resetCustomItemForm();
+        renderCustomItemsList();
+        recalculateBill();
+      }
+
+      function renderSavedDrafts() {
+        const grid = document.getElementById('saved-drafts-grid');
+        if (!grid) return;
+        const q = document.getElementById('drafts-search').value.trim().toLowerCase();
+
+        const filtered = savedDrafts.filter(d => {
+          const c = d.calculation;
+          return !q || c.customer.toLowerCase().includes(q) || c.draftRef.toLowerCase().includes(q) || c.phone.toLowerCase().includes(q);
+        });
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `
+            <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-10 text-center text-slate-500 text-xs">
+              No saved quotation drafts found. Build a quotation in the <strong>Quotation Builder</strong> tab and click <strong>Save Draft</strong>.
+            </div>`;
+          return;
+        }
+
+        grid.innerHTML = filtered.map(d => {
+          const c = d.calculation;
+          return `
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2.5 py-0.5 rounded-md bg-slate-900 text-amber-300 font-mono text-[11px] font-bold">${c.draftRef}</span>
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${c.advancePaid ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-800 border border-amber-200'}">
+                    ${c.advancePaid ? 'Advance Paid' : 'Pending Advance'}
+                  </span>
+                </div>
+                <h3 class="font-bold text-sm text-slate-900 mt-2">${c.customer}</h3>
+                <p class="text-xs text-slate-600">📞 ${c.phone} • 📅 ${c.eventDate} (${c.pax} PAX)</p>
+                ${d.createdBy ? `<p class="text-[11px] text-slate-400 mt-0.5 capitalize">Prepared by: ${d.createdBy}</p>` : ''}
+                <div class="mt-2 pt-2 border-t border-slate-100 flex justify-between items-center text-xs">
+                  <span class="text-slate-500">Grand Total:</span>
+                  <strong class="text-emerald-700 text-sm">${formatLKR(c.grandTotal)}</strong>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 pt-2 border-t border-slate-100 text-xs">
+                <button type="button" data-action="load-draft" data-id="${d.id}" class="flex-1 py-1.5 px-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold cursor-pointer">Open / Edit</button>
+                <button type="button" data-action="print-draft" data-id="${d.id}" class="py-1.5 px-2.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold cursor-pointer">Print</button>
+                <button type="button" data-action="delete-draft" data-id="${d.id}" class="py-1.5 px-2.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold cursor-pointer">Delete</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function buildWhatsAppMessage(c) {
+        const lines = [
+          `*STRONGELLA RESTAURANT — A/C HALL QUOTATION*`,
+          `430/1A, Ganemulla Road, Kadawatha | Tel: 0776979121`,
+          `----------------------------------------`,
+          `*Ref:* ${c.draftRef}`,
+          `*Customer:* ${c.customer}`,
+          `*Contact:* ${c.phone}`,
+          `*Date & Time:* ${c.eventDate} | ${formatMinutesTo12Hour(parseTimeToMinutes(c.startTime))} – ${c.endTimeLabel} (${c.totalHours} Hrs)`,
+          `*Guests:* ${c.pax} PAX`,
+          ``,
+          `*ORDER & TARIFF BREAKDOWN:*`
+        ];
+
+        c.lineItems.forEach(li => {
+          lines.push(`• ${li.title}: ${formatLKR(li.amount)}`);
+        });
+
+        if (c.includeSC) {
+          lines.push(`• 10% Service Charge (Food): ${formatLKR(c.serviceChargeAmount)}`);
+        }
+        lines.push(`• ${c.hallChargeDesc}: ${c.hallHireAmount === 0 ? 'FREE' : formatLKR(c.hallHireAmount)}`);
+        if (c.midnightHours > 0) {
+          lines.push(`• After 12 Midnight (${c.midnightHours}h × Rs. 3,500): ${formatLKR(c.midnightAmount)}`);
+        }
+        if (c.soundAmount > 0) {
+          lines.push(`• ${c.soundDesc}: ${formatLKR(c.soundAmount)}`);
+        }
+
+        lines.push(``);
+        lines.push(`*GRAND TOTAL: ${formatLKR(c.grandTotal)}*`);
+
+        if (c.advancePaid) {
+          lines.push(`*Advance Paid (Confirmed): ${formatLKR(c.advanceAmount)} (PAID)*`);
+          lines.push(`*Balance Payable: ${formatLKR(c.balanceAmount)}*`);
+        } else {
+          lines.push(`*Confirmation Advance: ${formatLKR(c.advanceAmount)}*`);
+          lines.push(`*Balance Payable: ${formatLKR(c.balanceAmount)}*`);
+        }
+
+        if (c.orderNotes) {
+          lines.push(``);
+          lines.push(`*Order Notes:* ${c.orderNotes}`);
+        }
+
+        lines.push(``);
+        lines.push(`*Important Notes:*`);
+        lines.push(`- Kitchen closing time: 10:30 PM`);
+        lines.push(`- Restaurant closing time: 11:30 PM`);
+        lines.push(`- Buffet Menu & 1KG Bites: Pre-booking required at least 24 hours (1 Day) in advance.`);
+
+        if (!c.advancePaid) {
+          lines.push(`- An advance payment of *Rs. 10,000/-* is required to confirm the reservation.`);
+          lines.push(``);
+          lines.push(`🏦 *Bank Details:*`);
+          lines.push(`Account Name: STRONGELLA SWIMMING POOL & RESTAURANT`);
+          lines.push(`Account Number: 1000638156 (Current Account)`);
+          lines.push(`Bank: Commercial Bank`);
+          lines.push(`Branch: Kadawatha`);
+          lines.push(``);
+          lines.push(`Please send us the payment slip to 0776979121 (WhatsApp) once the advance payment has been made.`);
+        }
+
+        lines.push(``);
+        lines.push(`Thank you, and we look forward to welcoming you to Strongella! 😊`);
+        return lines.join('\n');
+      }
+
+      function copyWhatsAppText() {
+        recalculateBill();
+        const text = buildWhatsAppMessage(latestCalculation);
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Quotation copied for WhatsApp!');
+        } catch (e) {
+          showToast('Unable to copy text automatically.', 'error');
+        }
+        document.body.removeChild(ta);
+      }
+
+      function openWhatsAppChat() {
+        recalculateBill();
+        const c = latestCalculation;
+        const text = encodeURIComponent(buildWhatsAppMessage(c));
+        let cleanPhone = c.phone.replace(/\D/g, '');
+        if (cleanPhone.startsWith('0')) cleanPhone = '94' + cleanPhone.slice(1);
+        const url = cleanPhone.length >= 11 ? `https://wa.me/${cleanPhone}?text=${text}` : `https://wa.me/?text=${text}`;
+        window.open(url, '_blank', 'noopener');
+      }
+
+      const DEFAULT_DOCUMENT_TITLE = 'STRONGELLA RESTAURANT — A/C Hall Booking & Quotation System';
+
+      function buildQuotationPdfFilename(c) {
+        const rawName = (c && c.customer ? c.customer : 'Valued Guest').trim();
+        const safeName = rawName
+          .replace(/[\\/:*?"<>|]+/g, '')
+          .replace(/\s+/g, ' ')
+          .trim() || 'Valued Guest';
+        const rawDate = (c && c.eventDate ? c.eventDate : getTomorrowDateStr()).trim();
+        const safeDate = rawDate.replace(/[\\/:*?"<>|]+/g, '-').trim() || getTomorrowDateStr();
+        return `Strongella_${safeName}_${safeDate}`;
+      }
+
+      function openPrintableQuotation() {
+        recalculateBill();
+        const c = latestCalculation;
+        const pdfBaseName = buildQuotationPdfFilename(c);
+        const badgeEl = document.getElementById('modal-pdf-filename-badge');
+        if (badgeEl) {
+          badgeEl.textContent = `${pdfBaseName}.pdf`;
+          badgeEl.title = `Save PDF filename: ${pdfBaseName}.pdf`;
+        }
+
+        const html = `
+          <div class="border-b-2 border-slate-900 pb-4 flex flex-col sm:flex-row justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-slate-50 border border-slate-300 p-1 flex items-center justify-center shrink-0">
+                <svg viewBox="0 0 220 220" width="32" height="32" class="w-8 h-8 block" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <g transform="rotate(-34 110 110)">
+                    <path d="M74 22 L146 22 L152 82 L68 82 Z" fill="#0f172a"/>
+                    <path d="M68 74 L152 74 L154 84 L66 84 Z" fill="#ffffff"/>
+                    <path d="M67 84 L153 84 L155 92 L65 92 Z" fill="#0f172a"/>
+                    <path d="M36 90 C54 106, 166 106, 184 88 C176 114, 142 122, 110 122 C78 122, 44 114, 36 90 Z" fill="#0f172a"/>
+                    <path d="M56 96 C82 108, 138 108, 164 96 C144 112, 76 112, 56 96 Z" fill="#ffffff"/>
+                    <path d="M64 112 C62 142, 82 166, 110 172 C138 166, 158 142, 156 112 C150 136, 132 154, 110 158 C88 154, 70 136, 64 112 Z" fill="#0f172a"/>
+                    <path d="M94 138 Q103 131 110 136 Q117 131 126 138 Q110 142 94 138 Z" fill="#0f172a"/>
+                    <path d="M96 140 Q110 150 124 140 Q110 143 96 140 Z" fill="#0f172a"/>
+                    <path d="M52 184 L96 174 L84 192 Z" fill="#0f172a"/>
+                    <path d="M168 184 L124 174 L136 192 Z" fill="#0f172a"/>
+                    <path d="M92 178 L106 184 L92 192 Z" fill="#0f172a"/>
+                    <path d="M128 178 L114 184 L128 192 Z" fill="#0f172a"/>
+                    <circle cx="110" cy="185" r="4.5" fill="#0f172a"/>
+                    <path d="M106 189 L101 204 M114 189 L119 204" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>
+                  </g>
+                </svg>
+              </div>
+              <div>
+                <h1 class="font-display text-xl font-bold text-slate-900">STRONGELLA RESTAURANT</h1>
+                <p class="text-xs text-slate-600 mt-0.5">430/1A, Ganemulla Road, Kadawatha • Tel: +94 77 697 9121</p>
+                <p class="text-xs font-semibold text-emerald-800 mt-0.5">QUOTATION / ORDER DRAFT — A/C Hall &amp; Catering</p>
+              </div>
+            </div>
+            <div class="text-left sm:text-right text-xs space-y-1">
+              <div class="inline-block px-2.5 py-0.5 rounded-md bg-slate-900 text-amber-300 font-mono font-bold">Ref: ${c.draftRef}</div>
+              <div class="text-slate-500">Issued: ${new Date().toLocaleDateString('en-LK')}</div>
+              <div class="font-bold text-slate-900">Customer: ${c.customer}</div>
+              <div>Contact No: <strong>${c.phone}</strong></div>
+              <div>Event Date: <strong>${c.eventDate}</strong> | ${formatMinutesTo12Hour(parseTimeToMinutes(c.startTime))} – ${c.endTimeLabel} (${c.totalHours} Hrs)</div>
+              <div>Guest Count: <strong>${c.pax} PAX</strong></div>
+            </div>
+          </div>
+
+          <table class="w-full text-xs border-collapse">
+            <thead>
+              <tr class="bg-slate-900 text-white">
+                <th class="text-left py-2.5 px-3 rounded-tl-lg">Description</th>
+                <th class="text-right py-2.5 px-3 rounded-tr-lg">Amount (LKR)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 border-x border-b border-slate-200">
+              ${c.lineItems.map(li => `
+                <tr>
+                  <td class="py-2 px-3">${li.title}</td>
+                  <td class="py-2 px-3 text-right font-semibold">${formatLKR(li.amount)}</td>
+                </tr>
+              `).join('')}
+              ${c.includeSC ? `
+                <tr>
+                  <td class="py-2 px-3">10% Service Charge (on Food)</td>
+                  <td class="py-2 px-3 text-right font-semibold">${formatLKR(c.serviceChargeAmount)}</td>
+                </tr>
+              ` : ''}
+              <tr>
+                <td class="py-2 px-3">${c.hallChargeDesc}</td>
+                <td class="py-2 px-3 text-right font-semibold">${c.hallHireAmount === 0 ? 'FREE (Rs. 0.00)' : formatLKR(c.hallHireAmount)}</td>
+              </tr>
+              ${c.midnightHours > 0 ? `
+                <tr>
+                  <td class="py-2 px-3 text-rose-800 font-semibold">After 12 Midnight Surcharge (${c.midnightHours} Hrs × Rs. 3,500.00)</td>
+                  <td class="py-2 px-3 text-right font-semibold text-rose-800">${formatLKR(c.midnightAmount)}</td>
+                </tr>
+              ` : ''}
+              ${c.soundAmount > 0 ? `
+                <tr>
+                  <td class="py-2 px-3">${c.soundDesc}</td>
+                  <td class="py-2 px-3 text-right font-semibold">${formatLKR(c.soundAmount)}</td>
+                </tr>
+              ` : ''}
+              <tr class="bg-slate-100 font-extrabold text-sm">
+                <td class="py-2.5 px-3">GRAND TOTAL</td>
+                <td class="py-2.5 px-3 text-right text-emerald-800">${formatLKR(c.grandTotal)}</td>
+              </tr>
+              ${c.advancePaid ? `
+                <tr class="bg-emerald-50/70 font-bold text-emerald-900">
+                  <td class="py-2 px-3">Advance Paid (Confirmed)</td>
+                  <td class="py-2 px-3 text-right">- ${formatLKR(c.advanceAmount)} (PAID)</td>
+                </tr>
+                <tr class="bg-slate-50 font-extrabold text-slate-900">
+                  <td class="py-2 px-3">Balance Payable on Event Date</td>
+                  <td class="py-2 px-3 text-right">${formatLKR(c.balanceAmount)}</td>
+                </tr>
+              ` : `
+                <tr class="bg-amber-50/70 font-bold text-amber-950">
+                  <td class="py-2 px-3">Confirmation Advance Required</td>
+                  <td class="py-2 px-3 text-right">${formatLKR(c.advanceAmount)}</td>
+                </tr>
+                <tr class="bg-slate-50 font-extrabold text-slate-900">
+                  <td class="py-2 px-3">Estimated Balance After Advance</td>
+                  <td class="py-2 px-3 text-right">${formatLKR(c.balanceAmount)}</td>
+                </tr>
+              `}
+            </tbody>
+          </table>
+
+          ${c.orderNotes ? `
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+              <strong>Order Notes:</strong> ${c.orderNotes}
+            </div>
+          ` : ''}
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+            <div class="p-4 rounded-xl bg-amber-50/60 border border-amber-200 space-y-1.5">
+              <h4 class="font-bold text-slate-900">Important Notes:</h4>
+              <ul class="list-disc pl-4 space-y-1 text-slate-700">
+                <li>Kitchen closing time: <strong>10:30 PM</strong></li>
+                <li>Restaurant closing time: <strong>11:30 PM</strong></li>
+                <li>Buffet Menu &amp; 1KG Bites: Pre-booking required at least <strong>24 hours (1 Day)</strong> in advance.</li>
+                ${!c.advancePaid ? `<li>An advance payment of <strong>Rs. 10,000/-</strong> is required to confirm the reservation.</li>` : ''}
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+              <h4 class="font-bold text-slate-900">🏦 Bank Details:</h4>
+              <div>Account Name: <strong>STRONGELLA SWIMMING POOL &amp; RESTAURANT</strong></div>
+              <div>Account Number: <strong>1000638156</strong> (Current Account)</div>
+              <div>Bank: <strong>Commercial Bank</strong> | Branch: <strong>Kadawatha</strong></div>
+              ${!c.advancePaid ? `<p class="pt-1.5 text-emerald-800 font-semibold">Please send us the payment slip to 0776979121 (WhatsApp) once the advance payment has been made.</p>` : ''}
+            </div>
+          </div>
+
+          <p class="text-center text-xs font-semibold text-slate-600 pt-2">
+            Thank you, and we look forward to welcoming you to Strongella! 😊
+          </p>
+        `;
+
+        document.getElementById('quote-modal-content').innerHTML = html;
+        document.getElementById('quote-modal').classList.remove('hidden');
+      }
+
+      function renderBrochureContent() {
+        const buffetGrid = document.getElementById('brochure-buffet-grid');
+        if (buffetGrid) {
+          buffetGrid.innerHTML = BUFFET_MENUS.map(m => `
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 print-break-inside">
+              <div class="flex items-center justify-between border-b border-slate-200 pb-2 mb-2">
+                <span class="font-bold text-sm text-emerald-900">${m.code}</span>
+                <div class="text-[11px] font-semibold text-slate-700">
+                  &lt;50 Heads: <strong>Rs. ${m.priceLess50.toLocaleString()}</strong> | &gt;50 Heads: <strong>Rs. ${m.priceMore50.toLocaleString()}</strong> (+10% S/C)
+                </div>
+              </div>
+              <ul class="space-y-0.5 text-[11px] text-slate-700 sinhala-text">
+                ${m.itemsSi.map(it => `<li>• ${it}</li>`).join('')}
+              </ul>
+            </div>
+          `).join('');
+        }
+
+        const oneKgGrid = document.getElementById('brochure-onekg-grid');
+        if (oneKgGrid) {
+          oneKgGrid.innerHTML = ONE_KG_CATEGORIES.map(cat => `
+            <div class="p-3.5 rounded-xl border border-slate-200 bg-white">
+              <h4 class="font-bold text-slate-900 border-b border-slate-200 pb-1.5 mb-2">${cat.category}</h4>
+              <div class="space-y-1">
+                ${cat.items.map(it => `
+                  <div class="flex justify-between gap-2 text-slate-700">
+                    <span>${it.name.replace(' (1KG)', '')}</span>
+                    <strong class="text-slate-900 shrink-0">${formatLKR(it.price)}</strong>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `).join('');
+        }
+      }
+
+      // =========================================================================
+      // 9. EVENT WIRING & INITIALIZATION
+      // =========================================================================
+      function bindAllEvents() {
+        // Main Navigation Tabs
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const tab = btn.getAttribute('data-tab');
+            if (tab) switchTab(tab);
+          });
+        });
+
+        // Food Sub-Tabs
+        document.querySelectorAll('.food-subtab').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const sub = btn.getAttribute('data-food-tab');
+            if (sub) switchFoodSubtab(sub);
+          });
+        });
+
+        // Hall Booking Form Live Alerts & Submission
+        ['bk-pax', 'bk-date', 'bk-start', 'bk-hours', 'bk-catering'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.addEventListener('input', updateBookingFormAlerts);
+            el.addEventListener('change', updateBookingFormAlerts);
+          }
+        });
+
+        document.getElementById('btn-reset-booking').addEventListener('click', resetBookingForm);
+
+        document.getElementById('booking-form').addEventListener('submit', function (e) {
+          e.preventDefault();
+          const name = document.getElementById('bk-name').value.trim();
+          const phone = document.getElementById('bk-phone').value.trim();
+          const pax = Number(document.getElementById('bk-pax').value) || 0;
+          const date = document.getElementById('bk-date').value;
+          const startTime = document.getElementById('bk-start').value;
+          const hours = Number(document.getElementById('bk-hours').value) || 5;
+          const editId = document.getElementById('edit-booking-id').value;
+
+          if (!name || !phone || !date || !startTime) {
+            showToast('Please fill all required booking fields.', 'error');
+            return;
+          }
+          if (pax < 1) {
+            showToast('Guest count (PAX) must be at least 1.', 'error');
+            return;
+          }
+          const conflict = findBookingConflict(date, startTime, hours, editId);
+          if (conflict) {
+            showToast(`Time conflict with ${conflict.name} on ${date}!`, 'error');
+            return;
+          }
+
+          const record = {
+            id: editId || ('bk-' + Date.now()),
+            name,
+            phone,
+            eventType: document.getElementById('bk-event-type').value,
+            pax,
+            date,
+            startTime,
+            hours,
+            hallOption: document.getElementById('bk-hall-option').value,
+            sound: document.getElementById('bk-sound').value,
+            catering: document.getElementById('bk-catering').value,
+            status: document.getElementById('bk-status').value,
+            notes: document.getElementById('bk-notes').value.trim(),
+            createdBy: currentUser || 'staff'
+          };
+
+          if (editId) {
+            const idx = bookings.findIndex(b => b.id === editId);
+            if (idx >= 0) bookings[idx] = record;
+            showToast(`Updated reservation for ${name}`);
+          } else {
+            bookings.push(record);
+            showToast(`Reserved A/C Hall for ${name}`);
+          }
+
+          persistBookings();
+          resetBookingForm();
+          renderBookings();
+        });
+
+        // Booking Filters
+        document.getElementById('filter-date').addEventListener('change', renderBookings);
+        document.getElementById('filter-search').addEventListener('input', renderBookings);
+        document.getElementById('btn-clear-date-filter').addEventListener('click', () => {
+          document.getElementById('filter-date').value = '';
+          renderBookings();
+        });
+
+        // Delegated Actions on Bookings List
+        document.getElementById('bookings-list').addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-action]');
+          if (!btn) return;
+          const action = btn.getAttribute('data-action');
+          const id = btn.getAttribute('data-id');
+          const bk = bookings.find(b => b.id === id);
+          if (!bk) return;
+
+          if (action === 'delete-booking') {
+            openDeleteAuthModal(
+              'booking',
+              id,
+              'Delete A/C Hall Reservation',
+              `${bk.name} (${bk.phone}) • Date: ${bk.date} at ${bk.startTime} (${bk.pax} PAX — ${bk.status})`
+            );
+          } else if (action === 'edit-booking') {
+            document.getElementById('edit-booking-id').value = bk.id;
+            document.getElementById('booking-form-title').textContent = 'Edit A/C Hall Reservation';
+            document.getElementById('bk-submit-label').textContent = 'Update Reservation';
+            document.getElementById('btn-reset-booking').classList.remove('hidden');
+            document.getElementById('bk-name').value = bk.name;
+            document.getElementById('bk-phone').value = bk.phone;
+            document.getElementById('bk-event-type').value = bk.eventType;
+            document.getElementById('bk-pax').value = bk.pax;
+            document.getElementById('bk-date').value = bk.date;
+            document.getElementById('bk-start').value = bk.startTime;
+            document.getElementById('bk-hours').value = String(bk.hours);
+            document.getElementById('bk-hall-option').value = bk.hallOption;
+            document.getElementById('bk-sound').value = bk.sound;
+            document.getElementById('bk-catering').value = bk.catering;
+            document.getElementById('bk-status').value = bk.status;
+            document.getElementById('bk-notes').value = bk.notes || '';
+            updateBookingFormAlerts();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          } else if (action === 'quote-booking') {
+            importBookingIntoQuotation(bk);
+            switchTab('calculator');
+          }
+        });
+
+        // Quotation Builder Inputs
+        [
+          'qt-customer', 'qt-phone', 'qt-date', 'qt-start', 'qt-hours', 'qt-pax',
+          'qt-hall-option', 'qt-sound', 'qt-plates-glass', 'qt-service-charge',
+          'qt-advance-paid', 'qt-order-notes'
+        ].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.addEventListener('input', recalculateBill);
+            el.addEventListener('change', recalculateBill);
+          }
+        });
+
+        document.getElementById('qt-import-booking').addEventListener('change', (e) => {
+          const bk = bookings.find(b => b.id === e.target.value);
+          if (bk) importBookingIntoQuotation(bk);
+        });
+
+        document.getElementById('btn-new-draft').addEventListener('click', () => {
+          resetQuotationBuilder();
+          showToast('Started fresh quotation draft');
+        });
+
+        // Buffet Selection & Rate Override
+        document.getElementById('buffet-cards-grid').addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-action="select-buffet"]');
+          if (!btn) return;
+          const id = btn.getAttribute('data-id');
+          if (selectedBuffetId === id) {
+            selectedBuffetId = null;
+            customBuffetRate = null;
+          } else {
+            selectedBuffetId = id;
+            const m = BUFFET_MENUS.find(x => x.id === id);
+            const curPax = Math.max(1, Number(document.getElementById('qt-pax').value) || 30);
+            customBuffetRate = m ? (curPax > 50 ? m.priceMore50 : m.priceLess50) : null;
+          }
+          renderBuffetCards();
+          recalculateBill();
+        });
+
+        document.getElementById('buffet-cards-grid').addEventListener('input', (e) => {
+          if (e.target.matches('input[data-action="custom-buffet-rate"]')) {
+            customBuffetRate = Math.max(0, Number(e.target.value) || 0);
+            recalculateBill();
+          }
+        });
+
+        document.getElementById('btn-clear-buffet').addEventListener('click', () => {
+          selectedBuffetId = null;
+          customBuffetRate = null;
+          renderBuffetCards();
+          recalculateBill();
+        });
+
+        // Quantity +/- Controls across 1KG, Bites & Normal Menus
+        ['onekg-items-list', 'bites-items-list', 'normal-items-list'].forEach(containerId => {
+          document.getElementById(containerId).addEventListener('click', (e) => {
+            const btn = e.target.closest('button[data-action]');
+            if (!btn) return;
+            const action = btn.getAttribute('data-action');
+            const id = btn.getAttribute('data-id');
+            const cur = itemQuantities[id] || 0;
+            if (action === 'qty-inc') itemQuantities[id] = cur + 1;
+            if (action === 'qty-dec') itemQuantities[id] = Math.max(0, cur - 1);
+
+            if (containerId === 'onekg-items-list') {
+              renderItemCategories('onekg-items-list', ONE_KG_CATEGORIES, document.getElementById('search-onekg').value);
+            } else if (containerId === 'bites-items-list') {
+              renderItemCategories('bites-items-list', BITES_CATEGORIES, document.getElementById('search-bites').value);
+            } else {
+              renderItemCategories('normal-items-list', NORMAL_MENU_CATEGORIES, document.getElementById('search-normal').value);
+            }
+            recalculateBill();
+          });
+        });
+
+        // Menu Search Inputs
+        document.getElementById('search-onekg').addEventListener('input', (e) => {
+          renderItemCategories('onekg-items-list', ONE_KG_CATEGORIES, e.target.value);
+        });
+        document.getElementById('search-bites').addEventListener('input', (e) => {
+          renderItemCategories('bites-items-list', BITES_CATEGORIES, e.target.value);
+        });
+        document.getElementById('search-normal').addEventListener('input', (e) => {
+          renderItemCategories('normal-items-list', NORMAL_MENU_CATEGORIES, e.target.value);
+        });
+
+        // Custom / New Item Builder Events
+        document.getElementById('btn-add-custom-item').addEventListener('click', () => {
+          const name = document.getElementById('custom-item-name').value.trim();
+          const price = Number(document.getElementById('custom-item-price').value);
+          const qty = Math.max(1, Math.floor(Number(document.getElementById('custom-item-qty').value) || 1));
+          const typeRadio = document.querySelector('input[name="custom-item-type"]:checked');
+          const category = typeRadio ? typeRadio.value : 'food';
+          const editId = document.getElementById('custom-edit-id').value;
+
+          if (!name) {
+            showToast('Please enter a custom item description.', 'error');
+            return;
+          }
+          if (isNaN(price) || price < 0) {
+            showToast('Please enter a valid unit price in Rs.', 'error');
+            return;
+          }
+
+          if (editId) {
+            const idx = customItems.findIndex(ci => ci.id === editId);
+            if (idx >= 0) {
+              customItems[idx] = { id: editId, name, price, qty, category };
+              showToast(`Updated "${name}"`);
+            }
+          } else {
+            customItems.push({
+              id: 'ci-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+              name,
+              price,
+              qty,
+              category
+            });
+            showToast(`Added "${name}" to quotation`);
+          }
+
+          resetCustomItemForm();
+          renderCustomItemsList();
+          recalculateBill();
+        });
+
+        document.getElementById('btn-cancel-custom-edit').addEventListener('click', resetCustomItemForm);
+
+        document.getElementById('custom-items-list').addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-action]');
+          if (!btn) return;
+          const action = btn.getAttribute('data-action');
+          const id = btn.getAttribute('data-id');
+          const item = customItems.find(ci => ci.id === id);
+          if (!item) return;
+
+          if (action === 'custom-qty-inc') {
+            item.qty += 1;
+          } else if (action === 'custom-qty-dec') {
+            if (item.qty > 1) {
+              item.qty -= 1;
+            } else {
+              customItems = customItems.filter(ci => ci.id !== id);
+            }
+          } else if (action === 'custom-delete') {
+            customItems = customItems.filter(ci => ci.id !== id);
+            if (document.getElementById('custom-edit-id').value === id) resetCustomItemForm();
+            showToast(`Removed "${item.name}"`, 'warning');
+          } else if (action === 'custom-edit') {
+            document.getElementById('custom-edit-id').value = item.id;
+            document.getElementById('custom-item-name').value = item.name;
+            document.getElementById('custom-item-price').value = item.price;
+            document.getElementById('custom-item-qty').value = item.qty;
+            const radio = document.querySelector(`input[name="custom-item-type"][value="${item.category}"]`);
+            if (radio) radio.checked = true;
+            document.getElementById('custom-item-form-title').textContent = 'Edit Custom Item';
+            document.getElementById('btn-add-custom-item').textContent = 'Update';
+            document.getElementById('btn-cancel-custom-edit').classList.remove('hidden');
+            return;
+          }
+
+          renderCustomItemsList();
+          recalculateBill();
+        });
+
+        // Quotation Action Buttons
+        document.getElementById('btn-save-draft').addEventListener('click', saveCurrentDraft);
+        document.getElementById('btn-print-quote').addEventListener('click', openPrintableQuotation);
+        document.getElementById('btn-copy-wa').addEventListener('click', copyWhatsAppText);
+        document.getElementById('btn-send-wa').addEventListener('click', openWhatsAppChat);
+
+        // Saved Drafts Tab Events
+        document.getElementById('drafts-search').addEventListener('input', renderSavedDrafts);
+        document.getElementById('btn-create-new-from-drafts').addEventListener('click', () => {
+          resetQuotationBuilder();
+          switchTab('calculator');
+        });
+
+        document.getElementById('saved-drafts-grid').addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-action]');
+          if (!btn) return;
+          const action = btn.getAttribute('data-action');
+          const id = btn.getAttribute('data-id');
+          if (action === 'load-draft') {
+            loadDraftIntoBuilder(id);
+          } else if (action === 'print-draft') {
+            loadDraftIntoBuilder(id);
+            openPrintableQuotation();
+          } else if (action === 'delete-draft') {
+            const draft = savedDrafts.find(d => d.id === id);
+            const c = draft ? draft.calculation : null;
+            openDeleteAuthModal(
+              'draft',
+              id,
+              'Delete Saved Quotation / Order Draft',
+              c ? `${c.draftRef} — ${c.customer} (${c.phone}) • Date: ${c.eventDate} • Total: ${formatLKR(c.grandTotal)}` : 'Selected quotation draft'
+            );
+          }
+        });
+
+        // Admin / Manager Delete Authorization Modal Events
+        document.getElementById('delete-auth-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          verifyAndExecuteDelete();
+        });
+
+        document.getElementById('btn-delete-auth-submit').addEventListener('click', (e) => {
+          e.preventDefault();
+          verifyAndExecuteDelete();
+        });
+
+        ['delete-auth-username', 'delete-auth-password'].forEach(inputId => {
+          const el = document.getElementById(inputId);
+          if (el) {
+            el.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter') {
+                e.preventDefault();
+                verifyAndExecuteDelete();
+              }
+            });
+          }
+        });
+
+        document.getElementById('btn-toggle-delete-password').addEventListener('click', () => {
+          const passInput = document.getElementById('delete-auth-password');
+          const eyeOpen = document.getElementById('del-eye-open');
+          const eyeClosed = document.getElementById('del-eye-closed');
+          if (!passInput) return;
+          const isPassword = passInput.type === 'password';
+          passInput.type = isPassword ? 'text' : 'password';
+          if (eyeOpen) eyeOpen.classList.toggle('hidden', isPassword);
+          if (eyeClosed) eyeClosed.classList.toggle('hidden', !isPassword);
+        });
+
+        document.getElementById('btn-delete-auth-cancel').addEventListener('click', closeDeleteAuthModal);
+        document.getElementById('btn-delete-auth-close').addEventListener('click', closeDeleteAuthModal);
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            const delModal = document.getElementById('delete-auth-modal');
+            if (delModal && !delModal.classList.contains('hidden')) {
+              closeDeleteAuthModal();
+            }
+          }
+        });
+
+        // Brochure & Modal Print Buttons
+        document.getElementById('btn-print-brochure').addEventListener('click', () => {
+          document.body.classList.remove('printing-quote');
+          document.title = DEFAULT_DOCUMENT_TITLE;
+          window.print();
+        });
+
+        document.getElementById('btn-modal-print').addEventListener('click', () => {
+          recalculateBill();
+          const pdfTitle = buildQuotationPdfFilename(latestCalculation);
+          document.title = pdfTitle;
+          document.body.classList.add('printing-quote');
+
+          let restored = false;
+          const restoreTitle = () => {
+            if (restored) return;
+            restored = true;
+            document.title = DEFAULT_DOCUMENT_TITLE;
+            document.body.classList.remove('printing-quote');
+            window.removeEventListener('afterprint', restoreTitle);
+          };
+
+          window.addEventListener('afterprint', restoreTitle);
+          window.print();
+          setTimeout(restoreTitle, 1200);
+        });
+
+        document.getElementById('btn-modal-close').addEventListener('click', () => {
+          document.title = DEFAULT_DOCUMENT_TITLE;
+          document.body.classList.remove('printing-quote');
+          document.getElementById('quote-modal').classList.add('hidden');
+        });
+      }
+
+      function importBookingIntoQuotation(bk) {
+        document.getElementById('qt-draft-id').value = '';
+        document.getElementById('qt-ref').value = generateDraftRef();
+        document.getElementById('qt-customer').value = bk.name;
+        document.getElementById('qt-phone').value = bk.phone;
+        document.getElementById('qt-date').value = bk.date;
+        document.getElementById('qt-start').value = bk.startTime;
+        document.getElementById('qt-hours').value = String(bk.hours);
+        document.getElementById('qt-pax').value = String(bk.pax);
+        document.getElementById('qt-hall-option').value = bk.hallOption;
+        document.getElementById('qt-sound').value = bk.sound;
+        document.getElementById('qt-advance-paid').checked = bk.status.includes('Confirmed');
+        document.getElementById('qt-order-notes').value = bk.notes || '';
+        recalculateBill();
+        showToast(`Imported reservation for ${bk.name}`);
+      }
+
+      let initialized = false;
+      function initApp() {
+        if (initialized) return;
+        initialized = true;
+
+        initAuthentication();
+        loadPersistedData();
+        resetBookingForm();
+        renderBookings();
+        resetQuotationBuilder();
+        renderBrochureContent();
+        updateDraftCounterBadge();
+        bindAllEvents();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+</body>
+</html>
