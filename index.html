@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>STRONGELLA RESTAURANT — A/C Hall Booking & Quotation System</title>
+  <title>STRONGELLA RESTAURANT — A/C Hall & VIP Room Booking, Quotation & Invoice System</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,7 +12,15 @@
     body {
       font-family: 'Plus Jakarta Sans', 'Noto Sans Sinhala', sans-serif;
       background-color: #f8fafc;
+      background-image: linear-gradient(to bottom, rgba(248, 250, 252, 0.91), rgba(241, 245, 249, 0.94)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
       color: #0f172a;
+    }
+    .glass-card {
+      background-color: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(6px);
     }
     .font-display {
       font-family: 'Playfair Display', serif;
@@ -35,6 +43,9 @@
       background: #94a3b8;
     }
     @media print {
+      @page {
+        margin: 10mm;
+      }
       body {
         background: #ffffff !important;
       }
@@ -70,7 +81,7 @@
   <!-- ===================================================================== -->
   <!-- STAFF AUTHENTICATION LOGIN SCREEN                                     -->
   <!-- ===================================================================== -->
-  <div id="login-screen" class="min-h-screen flex items-center justify-center bg-slate-950 px-4 py-8 relative overflow-hidden no-print">
+  <div id="login-screen" style="background-image: linear-gradient(to bottom right, rgba(2, 6, 23, 0.88), rgba(15, 23, 42, 0.92)), url('https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1920&q=80'); background-size: cover; background-position: center;" class="min-h-screen flex items-center justify-center bg-slate-950 px-4 py-8 relative overflow-hidden no-print">
     <!-- Subtle Background Accent Glows -->
     <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-emerald-600/15 blur-3xl pointer-events-none"></div>
     <div class="absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-amber-500/10 blur-3xl pointer-events-none"></div>
@@ -99,7 +110,7 @@
           </svg>
         </div>
         <h1 class="font-display text-xl font-bold tracking-wide text-white">STRONGELLA RESTAURANT</h1>
-        <p class="text-xs text-slate-400 mt-1">A/C Hall Booking &amp; Quotation Management Portal</p>
+        <p class="text-xs text-slate-400 mt-1">A/C Hall &amp; VIP Room Booking, Quotation &amp; Invoice Portal</p>
         <span class="inline-flex items-center gap-1.5 mt-3 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[11px] font-semibold">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
           Authorized Staff Login
@@ -145,7 +156,7 @@
         <!-- One-Click Quick Staff Select Helpers -->
         <div class="pt-3 border-t border-slate-800/80">
           <p class="text-[11px] text-slate-400 text-center mb-2">Quick Staff Select (Pre-fill Username):</p>
-          <div class="grid grid-cols-3 gap-2">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
             <button type="button" data-quick-user="dhammika" onclick="window.quickFillLogin('dhammika')" class="quick-staff-btn py-1.5 px-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-700 hover:border-emerald-500/60 text-slate-200 text-xs font-semibold capitalize transition cursor-pointer">
               dhammika
             </button>
@@ -154,6 +165,29 @@
             </button>
             <button type="button" data-quick-user="ananda" onclick="window.quickFillLogin('ananda')" class="quick-staff-btn py-1.5 px-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-700 hover:border-emerald-500/60 text-slate-200 text-xs font-semibold capitalize transition cursor-pointer">
               ananda
+            </button>
+            <button type="button" data-quick-user="sashi" onclick="window.quickFillLogin('sashi')" class="quick-staff-btn py-1.5 px-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-700 hover:border-emerald-500/60 text-slate-200 text-xs font-semibold capitalize transition cursor-pointer">
+              sashi
+            </button>
+          </div>
+        </div>
+
+        <!-- Server Connection Status / Setup on Login Screen -->
+        <div class="pt-2 border-t border-slate-800/60">
+          <div class="flex items-center justify-between text-[11px]">
+            <span id="login-server-status" class="text-slate-400 flex items-center gap-1.5">
+              <span id="login-server-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+              <span id="login-server-text">Checking Cloud Server...</span>
+            </span>
+            <button type="button" onclick="window.toggleLoginServerBox()" class="text-emerald-400 hover:text-emerald-300 font-semibold underline cursor-pointer">
+              Server URL
+            </button>
+          </div>
+          <div id="login-server-box" class="hidden mt-2.5 p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+            <label for="login-webhook-input" class="block text-[11px] font-semibold text-slate-300">Google Apps Script Web App URL</label>
+            <input type="url" id="login-webhook-input" placeholder="https://script.google.com/macros/s/.../exec" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-xs font-mono text-white placeholder-slate-500 focus:border-emerald-500 outline-none" />
+            <button type="button" onclick="window.saveLoginServerUrl()" class="w-full py-1.5 px-3 rounded-lg bg-slate-800 hover:bg-emerald-700 text-white text-xs font-semibold transition cursor-pointer">
+              Save Server URL
             </button>
           </div>
         </div>
@@ -197,7 +231,7 @@
             <div class="min-w-0">
               <div class="flex items-center gap-2">
                 <h1 class="font-display text-base sm:text-lg font-bold tracking-wide text-white truncate">STRONGELLA RESTAURANT</h1>
-                <span class="hidden sm:inline-flex items-center px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">A/C Hall</span>
+                <span class="hidden sm:inline-flex items-center px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">A/C Hall &amp; VIP Room</span>
               </div>
               <p class="text-[11px] text-slate-400 truncate">
                 430/1A, Ganemulla Road, Kadawatha &nbsp;•&nbsp; <span class="text-amber-300 font-medium">+94 77 697 9121</span>
@@ -214,7 +248,7 @@
               </button>
               <button type="button" data-tab="calculator" id="tab-btn-calculator" class="tab-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition bg-white/10 text-slate-200 hover:bg-white/15 cursor-pointer">
                 <svg class="w-3.5 h-3.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
-                Quotation Builder
+                Quotation &amp; Invoice
               </button>
               <button type="button" data-tab="drafts" id="tab-btn-drafts" class="tab-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition bg-white/10 text-slate-200 hover:bg-white/15 cursor-pointer">
                 <svg class="w-3.5 h-3.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>
@@ -264,10 +298,13 @@
             <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span> Restaurant 11:30 PM
           </span>
           <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200 font-semibold">
-            Free Hall &gt; Rs. 50,000 (5h)
+            A/C Hall Free &gt; 35k (5h)
+          </span>
+          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-purple-50 text-purple-900 border border-purple-200 font-semibold">
+            VIP Room (15 PAX): Free &gt; 20k (5h) | Rs. 1,500/hr
           </span>
           <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-semibold">
-            Add. Hr: Rs. 3,000 | Midnight: Rs. 3,500/hr
+            Add. Hr: Rs. 2,500 | Short Hr: Rs. 5,000 | After 11:30 PM: Rs. 3,000/hr
           </span>
         </div>
         <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-50 text-amber-900 border border-amber-200 font-semibold">
@@ -354,21 +391,25 @@
                 </div>
               </div>
 
-              <!-- Hall Option & Sound System -->
+              <!-- Venue / Hall Option & Sound System -->
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">A/C Hall Package Option</label>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Venue &amp; Package Option</label>
                   <select id="bk-hall-option" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none">
-                    <option value="option2">Option 02: Restaurant Food (Free &gt;50k / Rs. 3,000/hr)</option>
-                    <option value="option1">Option 01: Outside Food Allowed (Rs. 20,000 / 5h)</option>
+                    <option value="option2">A/C Hall — Option 02 (Free &gt;35k / Min 35k or Rs. 2,500/hr)</option>
+                    <option value="option1">A/C Hall — Option 01 Outside Food (Rs. 20,000 / 5h + Rs. 2,500/hr)</option>
+                    <option value="option3">A/C Hall — Option 03 Short Hours (Rs. 5,000/hr)</option>
+                    <option value="vip_room">VIP Room (Max 15 PAX — Free &gt;20k / Rs. 1,500/hr)</option>
                   </select>
                 </div>
                 <div>
                   <label class="block text-xs font-semibold text-slate-700 mb-1">Sounds &amp; Multimedia</label>
                   <select id="bk-sound" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none">
                     <option value="none">No Sound System (Rs. 0)</option>
-                    <option value="multimedia">Multimedia / Sound + 02 Mic (Rs. 5,000)</option>
-                    <option value="jbl">JBL Partybox 310 + Mic (Rs. 3,000)</option>
+                    <option value="multimedia">Multimedia System (Mixer, Projector Screen, Mics) (Rs. 5,000)</option>
+                    <option value="only_sounds">Only Sounds (Mixer &amp; Mics) (Rs. 3,000)</option>
+                    <option value="only_projector">Only Projector Screen (Rs. 2,500)</option>
+                    <option value="jbl">JBL Partybox 310 Speaker with Mics (Rs. 3,000)</option>
                   </select>
                 </div>
               </div>
@@ -385,16 +426,33 @@
                   </select>
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">Booking Status (Rs. 10,000 Adv.)</label>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Booking Status *</label>
                   <select id="bk-status" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none">
-                    <option value="Confirmed (Advance Paid)">Confirmed (Rs. 10,000 Advance Paid)</option>
-                    <option value="Tentative (Pending Advance)">Tentative (Pending Rs. 10,000 Advance)</option>
+                    <option value="Advance Paid">Advance Paid</option>
+                    <option value="Advance Not Paid">Advance Not Paid</option>
                   </select>
                 </div>
               </div>
 
+              <!-- Separate Advance Paid Amount Field (Shown when Advance Paid is selected) -->
+              <div id="bk-advance-amount-container" class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200">
+                <label class="block text-xs font-semibold text-emerald-950 mb-1">Advance Paid Amount (Rs.)</label>
+                <input type="number" id="bk-advance-amount" min="0" step="500" value="" placeholder="Enter advance amount paid (Rs.)" class="w-full rounded-xl border border-emerald-300 bg-white px-3 py-2 text-sm font-bold text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none" />
+              </div>
+
               <!-- Live Schedule & Policy Alert Box -->
               <div id="bk-live-alerts" class="space-y-1.5 text-xs"></div>
+
+              <!-- Optional Outside Restaurant Area Add-on -->
+              <label class="flex items-center justify-between gap-2.5 p-3 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-slate-100/70 cursor-pointer">
+                <div class="flex items-center gap-2.5">
+                  <input type="checkbox" id="bk-outside-area" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-600 cursor-pointer" />
+                  <div class="text-xs">
+                    <span class="font-bold text-slate-900 block">Outside Restaurant Area Charges</span>
+                    <span class="text-slate-600">Add Outside Restaurant Area (05 Hours — Rs. 12,500.00)</span>
+                  </div>
+                </div>
+              </label>
 
               <!-- Notes -->
               <div>
@@ -455,12 +513,28 @@
           <!-- Left Column: Menu & Hall Charge Selector (7 cols) -->
           <div class="lg:col-span-7 space-y-5">
 
-            <!-- Step 1: Customer, Event & Advance Payment Status -->
+            <!-- Step 1: Document Mode, Customer, Event & Payment Details -->
             <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+              <!-- Document Type Switcher Banner: Quotation Draft vs Final Customer Invoice -->
+              <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-slate-900 text-white">
+                <div class="flex items-center gap-2">
+                  <span id="doc-mode-badge" class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 text-[11px] font-extrabold uppercase tracking-wider">Quotation Draft</span>
+                  <span class="text-xs text-slate-300 hidden sm:inline">Switch mode to generate a Final Invoice</span>
+                </div>
+                <div class="inline-flex rounded-xl bg-slate-800 p-1 border border-slate-700">
+                  <button type="button" data-doc-type="quotation" id="btn-doc-quotation" class="doc-type-btn px-3 py-1 rounded-lg text-xs font-bold bg-emerald-600 text-white transition cursor-pointer">
+                    Quotation Draft
+                  </button>
+                  <button type="button" data-doc-type="invoice" id="btn-doc-invoice" class="doc-type-btn px-3 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer">
+                    Final Invoice
+                  </button>
+                </div>
+              </div>
+
               <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
                 <div>
-                  <h2 class="font-bold text-sm text-slate-900">1. Customer, Event &amp; Payment Details</h2>
-                  <p class="text-xs text-slate-500">Fill customer details or import an existing A/C Hall reservation</p>
+                  <h2 class="font-bold text-sm text-slate-900">1. Customer, Venue &amp; Billing Details</h2>
+                  <p class="text-xs text-slate-500">Import a scheduled booking or saved draft, verify items, and add extra charges</p>
                 </div>
                 <div class="flex items-center gap-2">
                   <select id="qt-import-booking" class="rounded-xl border border-slate-300 px-2.5 py-1.5 text-xs bg-slate-50 font-semibold text-slate-700 max-w-[200px]">
@@ -471,6 +545,7 @@
               </div>
 
               <input type="hidden" id="qt-draft-id" value="" />
+              <input type="hidden" id="qt-doc-type" value="quotation" />
 
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
@@ -482,7 +557,7 @@
                   <input type="tel" id="qt-phone" placeholder="e.g., 077 697 9121" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 outline-none" />
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">Quotation Ref ID</label>
+                  <label id="qt-ref-label" class="block text-xs font-semibold text-slate-700 mb-1">Quotation Ref ID</label>
                   <input type="text" id="qt-ref" readonly class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-mono font-bold text-slate-700" />
                 </div>
               </div>
@@ -497,14 +572,16 @@
                   <input type="time" id="qt-start" value="18:30" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 outline-none" />
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">Duration (Hrs)</label>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Total Duration (Hrs)</label>
                   <select id="qt-hours" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:border-emerald-600 outline-none">
                     <option value="3">3 Hours</option>
                     <option value="4">4 Hours</option>
-                    <option value="5" selected>5 Hours</option>
+                    <option value="5" selected>5 Hours (Base Package)</option>
                     <option value="6">6 Hours (+1 Add. Hr)</option>
                     <option value="7">7 Hours (+2 Add. Hrs)</option>
                     <option value="8">8 Hours (+3 Add. Hrs)</option>
+                    <option value="9">9 Hours (+4 Add. Hrs)</option>
+                    <option value="10">10 Hours (+5 Add. Hrs)</option>
                   </select>
                 </div>
                 <div>
@@ -515,24 +592,59 @@
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">A/C Hall Option</label>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Venue / Hall Package Option</label>
                   <select id="qt-hall-option" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:border-emerald-600 outline-none">
-                    <option value="option2">Option 02: Restaurant Food (Free &gt;50k / Rs. 3,000/hr)</option>
-                    <option value="option1">Option 01: Outside Food Allowed (Rs. 20,000 / 5h)</option>
+                    <option value="option2">A/C Hall — Option 02 (Free &gt;35k / Min 35k or Rs. 2,500/hr)</option>
+                    <option value="option1">A/C Hall — Option 01 Outside Food (Rs. 20,000 / 5h + Rs. 2,500/hr)</option>
+                    <option value="option3">A/C Hall — Option 03 Short Hours (Rs. 5,000/hr)</option>
+                    <option value="vip_room">VIP Room (Max 15 PAX — Free &gt;20k / Rs. 1,500/hr)</option>
                   </select>
                 </div>
                 <div>
                   <label class="block text-xs font-semibold text-slate-700 mb-1">Sound / Multimedia Package</label>
                   <select id="qt-sound" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:border-emerald-600 outline-none">
                     <option value="none">No Sound System (Rs. 0)</option>
-                    <option value="multimedia">Multimedia / Sound + 02 Mic (Rs. 5,000)</option>
-                    <option value="jbl">JBL Partybox 310 + Mic (Rs. 3,000)</option>
+                    <option value="multimedia">Multimedia System (Mixer, Projector Screen, Mics) (Rs. 5,000)</option>
+                    <option value="only_sounds">Only Sounds (Mixer &amp; Mics) (Rs. 3,000)</option>
+                    <option value="only_projector">Only Projector Screen (Rs. 2,500)</option>
+                    <option value="jbl">JBL Partybox 310 Speaker with Mics (Rs. 3,000)</option>
                   </select>
                 </div>
               </div>
 
-              <!-- Checkboxes Row: Plates & Glass, Service Charge, Advance Paid -->
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+              <!-- Option 02 Below Rs. 35,000 Billing Rule Selector -->
+              <div id="qt-opt2-rule-box" class="hidden p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                <div>
+                  <span class="font-bold text-emerald-950 block">Option 02 Rule (Food Bill Below Rs. 35,000/-):</span>
+                  <span class="text-[11px] text-emerald-800">Choose whether to top up the hall charge to reach Rs. 35,000/- or charge Rs. 2,500/hr</span>
+                </div>
+                <select id="qt-opt2-below-mode" class="rounded-lg border border-emerald-400 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-900 outline-none shrink-0">
+                  <option value="round35k">Round Bill to Rs. 35,000/- (Top-up Hall Charge)</option>
+                  <option value="hourly2500">Charge Rs. 2,500/- Per Hour</option>
+                </select>
+              </div>
+
+              <!-- Extra Manual Adjustments Row (Extra Hall Hours / Extra Hall Charge / Discount) -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-700 mb-1">Manual Extra Hall Hours</label>
+                  <input type="number" id="qt-extra-hall-hours" min="0" step="1" value="0" placeholder="0" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold focus:border-emerald-600 outline-none" />
+                  <span class="text-[10px] text-slate-500">Adds Rs. 2,500/hr (Hall), Rs. 5,000/hr (Opt 03) or Rs. 1,500/hr (VIP)</span>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-700 mb-1">Extra Hall / Misc Fee (Rs.)</label>
+                  <input type="number" id="qt-extra-hall-fee" min="0" step="100" value="0" placeholder="0" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold focus:border-emerald-600 outline-none" />
+                  <span class="text-[10px] text-slate-500">Custom overtime / setup / damage fee</span>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-700 mb-1">Discount Amount (Rs.)</label>
+                  <input type="number" id="qt-discount" min="0" step="100" value="0" placeholder="0" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold text-rose-700 focus:border-emerald-600 outline-none" />
+                  <span class="text-[10px] text-slate-500">Deducted from Grand Total</span>
+                </div>
+              </div>
+
+              <!-- Checkboxes Row: Plates & Glass, Outside Restaurant Area Charges, Service Charge, Advance Paid -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
                 <label class="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-slate-100/70 cursor-pointer">
                   <input type="checkbox" id="qt-plates-glass" class="mt-0.5 w-4 h-4 rounded text-emerald-600 focus:ring-emerald-600 cursor-pointer" />
                   <div class="text-xs">
@@ -540,6 +652,20 @@
                     <span class="text-slate-600">Add Rs. 5,000.00</span>
                   </div>
                 </label>
+
+                <div id="qt-outside-area-box" class="p-3 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-slate-100/70 transition space-y-1.5">
+                  <label class="flex items-start gap-2.5 cursor-pointer">
+                    <input type="checkbox" id="qt-outside-area" class="mt-0.5 w-4 h-4 rounded text-emerald-600 focus:ring-emerald-600 cursor-pointer" />
+                    <div class="text-xs">
+                      <span class="font-bold text-slate-900 block">Outside Restaurant Area Charges</span>
+                      <span id="qt-outside-area-hint" class="text-slate-600">05 Hours (Rs. 12,500.00)</span>
+                    </div>
+                  </label>
+                  <div id="qt-outside-area-rate-wrap" class="hidden pt-1 flex items-center gap-2 text-xs">
+                    <label for="qt-outside-area-rate" class="text-[11px] font-semibold text-emerald-950 shrink-0">Rate (Rs.):</label>
+                    <input type="number" id="qt-outside-area-rate" min="0" step="500" value="12500" class="w-full rounded-lg border border-emerald-400 bg-white px-2.5 py-1 text-xs font-bold text-slate-900 outline-none" />
+                  </div>
+                </div>
 
                 <label class="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-slate-100/70 cursor-pointer">
                   <input type="checkbox" id="qt-service-charge" checked class="mt-0.5 w-4 h-4 rounded text-emerald-600 focus:ring-emerald-600 cursor-pointer" />
@@ -549,13 +675,46 @@
                   </div>
                 </label>
 
-                <label id="qt-advance-paid-box" class="flex items-start gap-2.5 p-3 rounded-xl border border-amber-300 bg-amber-50/70 hover:bg-amber-100/60 cursor-pointer transition">
-                  <input type="checkbox" id="qt-advance-paid" class="mt-0.5 w-4 h-4 rounded text-emerald-600 focus:ring-emerald-600 cursor-pointer" />
-                  <div class="text-xs">
-                    <span class="font-bold text-slate-900 block">Advance Paid (Rs. 10k)</span>
-                    <span id="qt-advance-paid-hint" class="text-amber-800">Unchecked: Pending Adv.</span>
+                <div id="qt-advance-paid-box" class="p-3 rounded-xl border border-amber-300 bg-amber-50/70 transition space-y-1.5">
+                  <label class="flex items-start gap-2.5 cursor-pointer">
+                    <input type="checkbox" id="qt-advance-paid" class="mt-0.5 w-4 h-4 rounded text-emerald-600 focus:ring-emerald-600 cursor-pointer" />
+                    <div class="text-xs">
+                      <span class="font-bold text-slate-900 block">Advance Paid</span>
+                      <span id="qt-advance-paid-hint" class="text-amber-800">Unchecked: Pending Adv.</span>
+                    </div>
+                  </label>
+                  <div id="qt-advance-amount-wrap" class="hidden pt-1">
+                    <input type="number" id="qt-advance-amount" min="0" step="500" value="0" placeholder="Enter paid advance (Rs.)" class="w-full rounded-lg border border-emerald-400 bg-white px-2.5 py-1 text-xs font-bold text-slate-900 outline-none" />
                   </div>
-                </label>
+                </div>
+              </div>
+
+              <!-- Final Invoice Settlement Box (Visible in Final Invoice mode) -->
+              <div id="invoice-settlement-panel" class="hidden p-3.5 rounded-xl bg-emerald-50/80 border border-emerald-300 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-xs text-emerald-950">🧾 Final Invoice Settlement Details</span>
+                  <span class="text-[11px] font-semibold text-emerald-800">Verify final food &amp; overtime before printing</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-700 mb-1">Payment Method</label>
+                    <select id="inv-payment-method" class="w-full rounded-lg border border-emerald-300 bg-white px-2.5 py-1.5 text-xs font-semibold outline-none">
+                      <option value="Cash">Cash</option>
+                      <option value="Card Payment">Card Payment</option>
+                      <option value="Bank Transfer">Bank Transfer</option>
+                      <option value="Cash + Bank Transfer">Cash + Bank Transfer</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-700 mb-1">Additional Final Payment (Rs.)</label>
+                    <input type="number" id="inv-final-paid" min="0" step="100" value="0" placeholder="0" class="w-full rounded-lg border border-emerald-300 bg-white px-2.5 py-1.5 text-xs font-bold outline-none" />
+                  </div>
+                  <div class="flex items-end">
+                    <button type="button" id="btn-settle-full-balance" class="w-full py-1.5 px-3 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs cursor-pointer transition">
+                      Mark Full Balance Paid
+                    </button>
+                  </div>
+                </div>
               </div>
 
               <!-- Order Notes -->
@@ -671,11 +830,11 @@
             <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
               <div class="px-5 py-3.5 bg-slate-900 text-white flex items-center justify-between">
                 <div>
-                  <h2 class="font-bold text-sm">Live Quotation &amp; Order Draft</h2>
+                  <h2 id="summary-card-title" class="font-bold text-sm">Live Quotation &amp; Order Draft</h2>
                   <p id="summary-ref-label" class="text-[11px] text-amber-300 font-mono">Ref: STR-QT-1001</p>
                 </div>
                 <span id="summary-hall-badge" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[11px] font-bold">
-                  Checking Hall...
+                  Checking Venue...
                 </span>
               </div>
 
@@ -697,6 +856,10 @@
                     <span>Buffet Plates &amp; Glass:</span>
                     <span id="sum-plates" class="font-semibold text-slate-900">Rs. 0.00</span>
                   </div>
+                  <div id="sum-outside-area-row" class="hidden flex justify-between text-slate-600">
+                    <span>Outside Restaurant Area Charges (5 Hrs):</span>
+                    <span id="sum-outside-area" class="font-semibold text-slate-900">Rs. 0.00</span>
+                  </div>
                   <div class="flex justify-between text-slate-600">
                     <span>10% Service Charge (on Food):</span>
                     <span id="sum-sc" class="font-semibold text-slate-900">Rs. 0.00</span>
@@ -706,12 +869,20 @@
                     <span id="sum-hall" class="font-semibold text-slate-900">Rs. 0.00</span>
                   </div>
                   <div id="sum-midnight-row" class="hidden flex justify-between text-rose-700 font-semibold">
-                    <span id="sum-midnight-label">After 12 Midnight Surcharge (Rs. 3,500/hr):</span>
+                    <span id="sum-midnight-label">After 11:30 PM Surcharge (Rs. 3,000/hr):</span>
                     <span id="sum-midnight">Rs. 0.00</span>
+                  </div>
+                  <div id="sum-extra-hall-row" class="hidden flex justify-between text-slate-600">
+                    <span id="sum-extra-hall-label">Extra Hall / Overtime Charges:</span>
+                    <span id="sum-extra-hall" class="font-semibold text-slate-900">Rs. 0.00</span>
                   </div>
                   <div class="flex justify-between text-slate-600">
                     <span>Sound / Multimedia System:</span>
                     <span id="sum-sound" class="font-semibold text-slate-900">Rs. 0.00</span>
+                  </div>
+                  <div id="sum-discount-row" class="hidden flex justify-between text-rose-700 font-semibold">
+                    <span>Discount:</span>
+                    <span id="sum-discount">- Rs. 0.00</span>
                   </div>
 
                   <div class="border-t border-slate-300 pt-2 mt-2 flex justify-between items-center text-sm font-extrabold text-slate-900">
@@ -730,7 +901,7 @@
                     <ul id="preview-important-notes" class="list-disc pl-4 space-y-0.5 mt-1 text-slate-700">
                       <li>Kitchen closing time: <strong>10:30 PM</strong></li>
                       <li>Restaurant closing time: <strong>11:30 PM</strong></li>
-                      <li id="preview-advance-note-li">An advance payment of <strong>Rs. 10,000/-</strong> is required to confirm the reservation.</li>
+                      <li id="preview-advance-note-li">An <strong>advance payment</strong> is required to confirm the reservation.</li>
                     </ul>
                   </div>
 
@@ -755,7 +926,7 @@
                   </button>
                   <button type="button" id="btn-print-quote" class="py-2.5 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shadow-sm transition flex items-center justify-center gap-1.5 cursor-pointer">
                     <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-                    View / Print A4 Quote
+                    <span id="btn-print-quote-label">View / Print A4 Quote</span>
                   </button>
                   <button type="button" id="btn-copy-wa" class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs transition flex items-center justify-center gap-1.5 cursor-pointer">
                     <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
@@ -799,7 +970,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm no-print">
           <div>
             <h2 class="font-bold text-base text-slate-900">Official Strongella Restaurant Rate Cards &amp; A/C Hall Brochure (2026)</h2>
-            <p class="text-xs text-slate-500">Updated with Option 01 &amp; 02 Hall Rates (Rs. 3,000/hr additional, Rs. 3,500/hr after 12 midnight), Rs. 50,000/- Free 5-Hr Hall Policy, Rs. 5,000/- Plates &amp; Glass, Buffet Menus 01–06, and 1KG Rate Card.</p>
+            <p class="text-xs text-slate-500">Updated with Main A/C Hall Options 01, 02 &amp; 03 (Rs. 35,000/- Free 5-Hr Hall Policy, Rs. 2,500/hr additional, Rs. 5,000/hr Short Hours, Rs. 3,000/hr after 11:30 PM), VIP Room, Sounds, Buffet Menus 01–06, and 1KG Rate Card.</p>
           </div>
           <button type="button" id="btn-print-brochure" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm shadow-sm flex items-center gap-2 self-start sm:self-center cursor-pointer">
             <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
@@ -855,59 +1026,100 @@
             <div id="brochure-onekg-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs"></div>
           </div>
 
-          <!-- Brochure Section 3: Updated Hire Charges for A/C Hall & Sounds -->
+          <!-- Brochure Section 3: Updated Hire Charges for A/C Hall, VIP Room & Sounds -->
           <div class="print-break-inside border-t-2 border-slate-200 pt-6">
-            <h3 class="font-display text-lg font-bold text-slate-900 border-l-4 border-slate-900 pl-3 mb-4">Hire Charges for A/C Hall &amp; Sounds (Updated Policy)</h3>
+            <h3 class="font-display text-lg font-bold text-slate-900 border-l-4 border-slate-900 pl-3 mb-4">Hire Charges for Main A/C Hall, VIP Room &amp; Sounds (Updated Policy)</h3>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
               <!-- Option 01 -->
               <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
-                <h4 class="font-bold text-sm text-slate-900">Option 01 (Only A/C Hall — Outside Foods Allowed)</h4>
+                <h4 class="font-bold text-sm text-slate-900">Main A/C Hall — Option 01 (Only A/C Hall — Outside Foods Allowed)</h4>
                 <div class="flex justify-between py-1 border-b border-slate-200">
                   <span>A/C Hall for 05 Hours:</span>
                   <strong class="text-slate-900">Rs. 20,000.00</strong>
                 </div>
                 <div class="flex justify-between py-1">
-                  <span>A/C Hall Additional Hours (Per Hour):</span>
-                  <strong class="text-slate-900">Rs. 3,000.00</strong>
+                  <span>Additional Hours (Per Hour):</span>
+                  <strong class="text-slate-900">Rs. 2,500.00</strong>
                 </div>
               </div>
 
               <!-- Option 02 -->
               <div class="p-4 rounded-xl border-2 border-emerald-600 bg-emerald-50/40 space-y-2">
-                <h4 class="font-bold text-sm text-emerald-950">Option 02 (Outside Foods Are Not Allowed)</h4>
+                <h4 class="font-bold text-sm text-emerald-950">Main A/C Hall — Option 02 (Outside Foods Not Allowed)</h4>
                 <div class="flex justify-between py-1 border-b border-emerald-200">
-                  <span>Above Rs. 50,000/- Bills (A/C Hall for 05 Hours):</span>
-                  <strong class="text-emerald-700 uppercase">FREE *(Excl. Service Charges)</strong>
+                  <span>Bill Value Exceeds Rs. 35,000/- *(Excl. S/C):</span>
+                  <strong class="text-emerald-700 uppercase">FREE for 05 Hours</strong>
                 </div>
                 <div class="flex justify-between py-1 border-b border-emerald-200">
-                  <span>Below Rs. 50,000/- Bills (Per Hour):</span>
-                  <strong class="text-slate-900">Rs. 3,000.00 *(Excl. Service Charges)</strong>
+                  <span>Bill Value Below Rs. 35,000/- *(Excl. S/C):</span>
+                  <strong class="text-slate-900">Rs. 2,500/hr OR Round Bill to Rs. 35,000/-</strong>
                 </div>
                 <div class="flex justify-between py-1">
-                  <span>A/C Hall Additional Hours (Per Hour):</span>
-                  <strong class="text-slate-900">Rs. 3,000.00</strong>
+                  <span>Additional Hours (Per Hour):</span>
+                  <strong class="text-slate-900">Rs. 2,500.00</strong>
+                </div>
+              </div>
+
+              <!-- Option 03 -->
+              <div class="p-4 rounded-xl border border-amber-300 bg-amber-50/40 space-y-2">
+                <h4 class="font-bold text-sm text-amber-950">Main A/C Hall — Option 03 (Hall Rent for Short Hours)</h4>
+                <div class="flex justify-between py-1 border-b border-amber-200">
+                  <span>Short Hours Hall Rent (Per Hour):</span>
+                  <strong class="text-slate-900">Rs. 5,000.00</strong>
+                </div>
+                <p class="text-[11px] text-amber-900">Ideal for short meetings, briefings, or hourly hall rentals.</p>
+              </div>
+
+              <!-- VIP Room -->
+              <div class="p-4 rounded-xl border-2 border-purple-600 bg-purple-50/40 space-y-2">
+                <div class="flex items-center justify-between gap-1">
+                  <h4 class="font-bold text-sm text-purple-950">VIP Room</h4>
+                  <span class="px-2 py-0.5 rounded bg-purple-700 text-white text-[10px] font-bold">Max 15 PAX</span>
+                </div>
+                <div class="flex justify-between py-1 border-b border-purple-200">
+                  <span>Bill Exceeded Rs. 20,000/- (05 Hours):</span>
+                  <strong class="text-emerald-700 uppercase">FREE *(Excl. S/C)</strong>
+                </div>
+                <div class="flex justify-between py-1 border-b border-purple-200">
+                  <span>Below Rs. 20,000/- Bills &amp; Additional Hours:</span>
+                  <strong class="text-slate-900">Rs. 1,500.00 / hr</strong>
+                </div>
+                <div class="pt-1 text-[11px] text-purple-950">
+                  <strong>Facilities:</strong> Full A/C, JBL Partybox, Television, Attached Toilet
                 </div>
               </div>
             </div>
 
-            <!-- Sounds, Midnight Surcharge, Timings & Bank Details -->
+            <!-- Sounds, After 11:30 PM Surcharge, Timings & Bank Details -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4 text-xs">
               <div class="p-4 rounded-xl border border-slate-200 bg-white space-y-2">
                 <h4 class="font-bold text-sm text-slate-900">Sounds &amp; Equipment Hire</h4>
                 <div class="flex justify-between py-1 border-b border-slate-100">
-                  <span>Multimedia / Sound System (Mixer, Projector Screen, 02 Mic):</span>
+                  <span>Multimedia System (Mixer, Projector Screen, Mics):</span>
                   <strong>Rs. 5,000.00</strong>
                 </div>
                 <div class="flex justify-between py-1 border-b border-slate-100">
-                  <span>JBL Partybox 310 Speaker with Mic:</span>
+                  <span>Only Sounds (Mixer &amp; Mics):</span>
                   <strong>Rs. 3,000.00</strong>
                 </div>
-                <div class="flex justify-between py-1">
+                <div class="flex justify-between py-1 border-b border-slate-100">
+                  <span>Only Projector Screen:</span>
+                  <strong>Rs. 2,500.00</strong>
+                </div>
+                <div class="flex justify-between py-1 border-b border-slate-100">
+                  <span>JBL Partybox 310 Speaker with Mics:</span>
+                  <strong>Rs. 3,000.00</strong>
+                </div>
+                <div class="flex justify-between py-1 border-b border-slate-100">
                   <span>Buffet with Plates &amp; Glass:</span>
                   <strong>Rs. 5,000.00</strong>
                 </div>
+                <div class="flex justify-between py-1">
+                  <span>Outside Restaurant Area Charges (05 Hours):</span>
+                  <strong>Rs. 12,500.00</strong>
+                </div>
                 <div class="mt-2 p-2.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-900 font-semibold">
-                  After 12 Midnight — Additional payment of Rs. 3,500.00 per Hour will be charged for every hour.
+                  After 11:30 PM — Additional payment of Rs. 3,000.00 per Hour will be charged.
                 </div>
               </div>
 
@@ -926,7 +1138,7 @@
                   <strong>Flexible PAX</strong>
                 </div>
                 <div class="pt-1 text-slate-700">
-                  <strong>Reservation Advance:</strong> Rs. 10,000/- to <em>STRONGELLA SWIMMING POOL &amp; RESTAURANT</em> (Commercial Bank, Kadawatha — A/C: 1000638156).
+                  <strong>Reservation Advance:</strong> Advance payment required to confirm reservations — Account: <em>STRONGELLA SWIMMING POOL &amp; RESTAURANT</em> (Commercial Bank, Kadawatha — A/C: 1000638156).
                 </div>
               </div>
             </div>
@@ -944,11 +1156,8 @@
     <div id="quote-modal-card" class="bg-white max-w-3xl mx-auto rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
       <!-- Modal Action Header -->
       <div class="px-6 py-3.5 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-2 no-print">
-        <div class="flex flex-wrap items-center gap-2 min-w-0">
-          <span class="font-bold text-sm">Customer Quotation / Order Draft Preview</span>
-          <span id="modal-pdf-filename-badge" class="px-2.5 py-0.5 rounded-md bg-white/10 border border-white/15 text-amber-300 font-mono text-[11px] truncate max-w-[260px] sm:max-w-xs" title="PDF Save File Name">
-            Strongella_Valued Guest_2026-12-11.pdf
-          </span>
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="quote-modal-header-title" class="font-bold text-sm">Customer Quotation / Order Draft Preview</span>
         </div>
         <div class="flex items-center gap-2">
           <button type="button" id="btn-modal-print" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer">
@@ -1138,18 +1347,76 @@
       }
 
       // =========================================================================
-      // 1B. STAFF AUTHENTICATION CONFIGURATION & GLOBAL HANDLERS
+      // 1B. ZERO-PLAINTEXT SERVER-SIDE & SHA-256 AUTHENTICATION ENGINE
       // =========================================================================
-      const AUTHORIZED_USERS = {
-        dhammika: 'dhammika123',
-        seenu: 'seenu123',
-        ananda: 'ananda123'
+      // No plain-text passwords exist anywhere in this HTML/JS source code.
+      // Authentication verifies via Google Apps Script server first, with SHA-256
+      // salted hash fallback when operating in Local Offline Mode.
+      const AUTH_SALT = 'STRONGELLA_KADAWATHA_2026_SEC::';
+      const FALLBACK_USER_HASHES = {
+        dhammika: '41e94711d2bf3e686701c11273f2ba2253650e8b38f1745c90c9ab5024e2b9aa',
+        seenu: 'bf04cc32cbbe7bd1fa376bc33560b47be078079333a9238282909ff05da6d88c',
+        ananda: 'c05a745985cb3b90754a8be7a6a17c090425ae53775ed3a241715a6fb8629258',
+        sashi: '095607c475c70d5524379fd4a9d8279df3a0894a95f088d261790c57bc08288b'
       };
-      const DELETE_AUTH_USER = 'dhammika';
-      const DELETE_AUTH_PASS = 'dhammika123';
+      const FALLBACK_ADMIN_USER = 'dhammika';
       const SESSION_USER_KEY = 'strongella_logged_in_user_v1';
       let currentUser = null;
       let pendingDeletion = null;
+
+      async function computeSha256Hex(plainText) {
+        const msgBuffer = new TextEncoder().encode(AUTH_SALT + plainText);
+        if (window.crypto && window.crypto.subtle) {
+          const hashBuffer = await window.crypto.subtle.digest('SHA-256', msgBuffer);
+          const hashArray = Array.from(new Uint8Array(hashBuffer));
+          return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+        return '';
+      }
+
+      function updateLoginServerIndicator() {
+        const url = getConfiguredCloudUrl();
+        const dot = document.getElementById('login-server-dot');
+        const txt = document.getElementById('login-server-text');
+        const inp = document.getElementById('login-webhook-input');
+        if (inp && url) inp.value = url;
+        if (!dot || !txt) return;
+        if (url) {
+          dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+          txt.textContent = 'Cloud Server Connected';
+        } else {
+          dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+          txt.textContent = 'Local Mode (Server URL Optional)';
+        }
+      }
+
+      function toggleLoginServerBox() {
+        const box = document.getElementById('login-server-box');
+        if (box) {
+          box.classList.toggle('hidden');
+          const inp = document.getElementById('login-webhook-input');
+          if (inp && !box.classList.contains('hidden')) {
+            inp.value = getConfiguredCloudUrl();
+            inp.focus();
+          }
+        }
+      }
+
+      function saveLoginServerUrl() {
+        const inp = document.getElementById('login-webhook-input');
+        if (!inp) return;
+        const val = inp.value.trim();
+        if (!val || !val.startsWith('https://script.google.com/')) {
+          showToast('Enter a valid Google Apps Script Web App URL (https://script.google.com/...).', 'error');
+          return;
+        }
+        safeSetItem(STORAGE_CLOUD_URL_KEY, val);
+        cloudSyncUrl = val;
+        updateLoginServerIndicator();
+        const box = document.getElementById('login-server-box');
+        if (box) box.classList.add('hidden');
+        showToast('Cloud Server URL saved!');
+      }
 
       function applyAuthenticatedUI(username) {
         currentUser = username;
@@ -1162,7 +1429,51 @@
         if (appShell) appShell.classList.remove('hidden');
       }
 
-      function attemptStaffLogin(e) {
+      async function verifyCredentialsSecurely(username, password, requireAdmin = false) {
+        const cleanUser = (username || '').trim().toLowerCase();
+        const cleanPass = (password || '').trim();
+        if (!cleanUser || !cleanPass) return false;
+
+        const passwordHash = await computeSha256Hex(cleanPass);
+        const activeUrl = getConfiguredCloudUrl();
+
+        // 1. Primary verification via Google Apps Script Server-Side Endpoint
+        if (activeUrl) {
+          try {
+            const res = await fetch(activeUrl, {
+              method: 'POST',
+              redirect: 'follow',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({
+                action: requireAdmin ? 'verifyDeleteAuth' : 'verifyLogin',
+                username: cleanUser,
+                password: cleanPass,
+                passwordHash: passwordHash
+              })
+            });
+            if (res.ok) {
+              const data = await res.json();
+              if (data && data.status === 'ok' && data.authorized === true) {
+                return true;
+              }
+              if (data && data.status === 'ok' && data.authorized === false) {
+                return false;
+              }
+            }
+          } catch (err) {
+            // Fall through to salted SHA-256 offline verification if network is temporarily unreachable
+          }
+        }
+
+        // 2. Fallback SHA-256 salted hash check (no plain-text password stored)
+        if (requireAdmin && cleanUser !== FALLBACK_ADMIN_USER) {
+          return false;
+        }
+        const expectedHash = FALLBACK_USER_HASHES[cleanUser];
+        return Boolean(expectedHash && passwordHash && expectedHash === passwordHash);
+      }
+
+      async function attemptStaffLogin(e) {
         if (e && typeof e.preventDefault === 'function') {
           e.preventDefault();
         }
@@ -1170,6 +1481,7 @@
         const passEl = document.getElementById('login-password');
         const errBox = document.getElementById('login-error-box');
         const errMsg = document.getElementById('login-error-msg');
+        const submitBtn = document.getElementById('btn-login-submit');
         if (!userEl || !passEl) return false;
 
         const rawUser = userEl.value.trim().toLowerCase();
@@ -1181,10 +1493,24 @@
           return false;
         }
 
-        if (Object.prototype.hasOwnProperty.call(AUTHORIZED_USERS, rawUser) && AUTHORIZED_USERS[rawUser] === rawPass) {
+        const originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.innerHTML = '<span>Verifying Credentials...</span>';
+        }
+
+        const isValid = await verifyCredentialsSecurely(rawUser, rawPass, false);
+
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalBtnHtml;
+        }
+
+        if (isValid) {
           if (errBox) errBox.classList.add('hidden');
           safeSetSession(SESSION_USER_KEY, rawUser);
           applyAuthenticatedUI(rawUser);
+          startCloudAutoSync();
           showToast(`Welcome back, ${rawUser.charAt(0).toUpperCase() + rawUser.slice(1)}!`);
         } else {
           if (errMsg) errMsg.textContent = 'Invalid username or password. Please check your credentials and try again.';
@@ -1234,13 +1560,16 @@
         if (userInput) userInput.value = '';
         if (passInput) passInput.value = '';
         if (errBox) errBox.classList.add('hidden');
+        updateLoginServerIndicator();
         showToast('Logged out successfully.', 'warning');
       }
 
-      // Expose global inline handlers immediately on window so inline onclick/onsubmit always succeed
+      // Expose global inline handlers immediately on window
       window.attemptLogin = attemptStaffLogin;
       window.quickFillLogin = quickFillStaffLogin;
       window.toggleLoginPassword = toggleStaffLoginPassword;
+      window.toggleLoginServerBox = toggleLoginServerBox;
+      window.saveLoginServerUrl = saveLoginServerUrl;
       window.logoutUser = handleLogout;
 
       function openDeleteAuthModal(type, id, summaryTitle, summaryDetails) {
@@ -1309,16 +1638,30 @@
         closeDeleteAuthModal();
       }
 
-      function verifyAndExecuteDelete() {
+      async function verifyAndExecuteDelete() {
         const userEl = document.getElementById('delete-auth-username');
         const passEl = document.getElementById('delete-auth-password');
         const errorBox = document.getElementById('delete-auth-error');
+        const submitBtn = document.getElementById('btn-delete-auth-submit');
         if (!userEl || !passEl) return;
 
         const enteredUser = userEl.value.trim().toLowerCase();
         const enteredPass = passEl.value.trim();
 
-        if (enteredUser === DELETE_AUTH_USER && enteredPass === DELETE_AUTH_PASS) {
+        const origHtml = submitBtn ? submitBtn.innerHTML : '';
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.innerHTML = '<span>Verifying...</span>';
+        }
+
+        const isAdminAuthorized = await verifyCredentialsSecurely(enteredUser, enteredPass, true);
+
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = origHtml;
+        }
+
+        if (isAdminAuthorized) {
           if (errorBox) errorBox.classList.add('hidden');
           executeAuthorizedDeletion();
         } else {
@@ -1329,8 +1672,9 @@
       }
 
       function initAuthentication() {
+        updateLoginServerIndicator();
         const savedUser = safeGetSession(SESSION_USER_KEY);
-        if (savedUser && Object.prototype.hasOwnProperty.call(AUTHORIZED_USERS, savedUser.toLowerCase())) {
+        if (savedUser && Object.prototype.hasOwnProperty.call(FALLBACK_USER_HASHES, savedUser.toLowerCase())) {
           applyAuthenticatedUI(savedUser.toLowerCase());
         }
       }
@@ -1920,12 +2264,14 @@
         const endMins = startMins + dur * 60;
 
         const crossesKitchenClose = endMins > (22 * 60 + 30); // 10:30 PM
-        const crossesRestaurantClose = endMins > (23 * 60 + 30); // 11:30 PM
+        const crossesRestaurantClose = endMins > (23 * 60 + 30); // 11:30 PM (1410 mins)
 
+        // Hours after 11:30 PM (1410 mins)
         let midnightHours = 0;
-        if (endMins > 1440) {
-          const minsPastMidnight = endMins - Math.max(startMins, 1440);
-          midnightHours = Math.ceil(minsPastMidnight / 60);
+        const cutoffMins = 23 * 60 + 30; // 1410
+        if (endMins > cutoffMins) {
+          const minsPastCutoff = endMins - Math.max(startMins, cutoffMins);
+          midnightHours = Math.ceil(minsPastCutoff / 60);
         }
 
         let isUnder24Hours = false;
@@ -2025,8 +2371,16 @@
         const win = analyzeScheduleWindow(dateStr, startTime, hours);
         const conflict = findBookingConflict(dateStr, startTime, hours, editId);
 
+        const hallOpt = document.getElementById('bk-hall-option').value;
         const alerts = [];
         alerts.push(`<div class="px-3 py-2 rounded-xl bg-slate-100 text-slate-700 font-medium">🕒 Event Window: <strong>${formatMinutesTo12Hour(win.startMins)}</strong> to <strong>${win.endTimeLabel}</strong> (${hours} Hrs)</div>`);
+
+        if (hallOpt === 'vip_room') {
+          alerts.push(`<div class="px-3 py-2 rounded-xl bg-purple-50 border border-purple-200 text-purple-950 font-medium">👑 <strong>VIP Room (Max 15 PAX):</strong> Free for 5 hrs if bill &gt; Rs. 20,000/- (excl. S/C), otherwise Rs. 1,500/hr. Facilities: Full A/C, JBL Partybox, Television, Attached Toilet.</div>`);
+          if (pax > 15) {
+            alerts.push(`<div class="px-3 py-2 rounded-xl bg-rose-50 border border-rose-300 text-rose-900 font-semibold">⚠️ VIP Room maximum capacity is <strong>15 PAX</strong> (entered ${pax} PAX).</div>`);
+          }
+        }
 
         if (conflict) {
           alerts.push(`<div class="px-3 py-2 rounded-xl bg-rose-50 border border-rose-300 text-rose-900 font-semibold">🚫 Overlap Warning: Conflicts with <strong>${conflict.name}</strong> (${conflict.startTime}, ${conflict.hours}h) on ${conflict.date}.</div>`);
@@ -2038,7 +2392,7 @@
           alerts.push(`<div class="px-3 py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-900">🚪 Ends past <strong>11:30 PM Restaurant Closing Time</strong>.</div>`);
         }
         if (win.midnightHours > 0) {
-          alerts.push(`<div class="px-3 py-2 rounded-xl bg-rose-100 border border-rose-300 text-rose-950 font-semibold">🌙 After 12 Midnight Surcharge applies: <strong>${win.midnightHours} hr(s) × Rs. 3,500 = ${formatLKR(win.midnightHours * 3500)}</strong>.</div>`);
+          alerts.push(`<div class="px-3 py-2 rounded-xl bg-rose-100 border border-rose-300 text-rose-950 font-semibold">🌙 After 11:30 PM Surcharge applies: <strong>${win.midnightHours} hr(s) × Rs. 3,000 = ${formatLKR(win.midnightHours * 3000)}</strong>.</div>`);
         }
         if ((catering.includes('Buffet') || catering.includes('1KG')) && win.isUnder24Hours) {
           alerts.push(`<div class="px-3 py-2 rounded-xl bg-amber-50 border border-amber-300 text-amber-950 font-semibold">⏳ Pre-Booking Notice: Buffet Menu &amp; 1KG Bites require at least 24 hours (1 Day) advance booking.</div>`);
@@ -2055,8 +2409,9 @@
         const filterQuery = document.getElementById('filter-search').value.trim().toLowerCase();
 
         document.getElementById('kpi-total').textContent = bookings.length;
-        document.getElementById('kpi-confirmed').textContent = bookings.filter(b => b.status.includes('Confirmed')).length;
-        document.getElementById('kpi-tentative').textContent = bookings.filter(b => !b.status.includes('Confirmed')).length;
+        const isBkAdvPaid = (st) => st === 'Advance Paid' || (st && st.includes('Confirmed'));
+        document.getElementById('kpi-confirmed').textContent = bookings.filter(b => isBkAdvPaid(b.status)).length;
+        document.getElementById('kpi-tentative').textContent = bookings.filter(b => !isBkAdvPaid(b.status)).length;
 
         const importSel = document.getElementById('qt-import-booking');
         if (importSel) {
@@ -2078,19 +2433,36 @@
         }
 
         listEl.innerHTML = filtered.map(b => {
-          const isConfirmed = b.status.includes('Confirmed');
+          const isConfirmed = b.status === 'Advance Paid' || (b.status && b.status.includes('Confirmed'));
+          const displayStatus = isConfirmed ? 'Advance Paid' : 'Advance Not Paid';
+          const advAmt = Number(b.advancePaidAmount) || 0;
+          const statusBadgeText = isConfirmed && advAmt > 0 ? `Advance Paid (${formatLKR(advAmt)})` : displayStatus;
           const win = analyzeScheduleWindow(b.date, b.startTime, b.hours);
-          const optLabel = b.hallOption === 'option1' ? 'Option 01 (Outside Food Allowed)' : 'Option 02 (Restaurant Food)';
-          const soundLabel = b.sound === 'multimedia' ? 'Multimedia + 2 Mic (Rs. 5,000)' : b.sound === 'jbl' ? 'JBL Partybox 310 (Rs. 3,000)' : 'No Sound';
+          const optLabel = b.hallOption === 'vip_room'
+            ? 'VIP Room (Max 15 PAX)'
+            : b.hallOption === 'option1'
+              ? 'A/C Hall — Option 01 (Outside Food)'
+              : b.hallOption === 'option3'
+                ? 'A/C Hall — Option 03 (Short Hours)'
+                : 'A/C Hall — Option 02 (Restaurant Food)';
+          const soundLabel = b.sound === 'multimedia'
+            ? 'Multimedia System (Rs. 5,000)'
+            : b.sound === 'only_sounds'
+              ? 'Only Sounds (Mixer & Mics) (Rs. 3,000)'
+              : b.sound === 'only_projector'
+                ? 'Only Projector Screen (Rs. 2,500)'
+                : b.sound === 'jbl'
+                  ? 'JBL Partybox 310 + Mics (Rs. 3,000)'
+                  : 'No Sound';
 
           return `
-            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 hover:border-slate-300 transition">
+            <div class="bg-white/95 backdrop-blur-xs rounded-2xl border border-slate-200 shadow-sm p-4 hover:border-slate-300 transition">
               <div class="flex flex-wrap items-start justify-between gap-2">
                 <div>
                   <div class="flex flex-wrap items-center gap-2">
                     <h3 class="font-bold text-sm text-slate-900">${b.name}</h3>
                     <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${isConfirmed ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-amber-50 text-amber-800 border border-amber-200'}">
-                      ${b.status}
+                      ${statusBadgeText}
                     </span>
                   </div>
                   <p class="text-xs text-slate-600 mt-0.5">📞 ${b.phone} &nbsp;•&nbsp; 🎉 ${b.eventType} &nbsp;•&nbsp; 👥 <strong>${b.pax} PAX</strong></p>
@@ -2106,6 +2478,7 @@
                   <span class="px-2 py-0.5 rounded bg-slate-100 font-medium">${optLabel}</span>
                   <span class="px-2 py-0.5 rounded bg-slate-100 font-medium">${b.catering}</span>
                   <span class="px-2 py-0.5 rounded bg-slate-100 font-medium">${soundLabel}</span>
+                  ${b.outsideArea ? `<span class="px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 font-medium">Outside Restaurant Area</span>` : ''}
                   ${b.createdBy ? `<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-500 font-medium capitalize">By: ${b.createdBy}</span>` : ''}
                 </div>
                 <div class="flex items-center gap-1.5">
@@ -2126,6 +2499,17 @@
         }).join('');
       }
 
+      function toggleBookingAdvanceField() {
+        const statusVal = document.getElementById('bk-status').value;
+        const wrap = document.getElementById('bk-advance-amount-container');
+        if (!wrap) return;
+        if (statusVal === 'Advance Paid') {
+          wrap.classList.remove('hidden');
+        } else {
+          wrap.classList.add('hidden');
+        }
+      }
+
       function resetBookingForm() {
         document.getElementById('edit-booking-id').value = '';
         document.getElementById('booking-form-title').textContent = 'New A/C Hall Reservation';
@@ -2140,8 +2524,13 @@
         document.getElementById('bk-hall-option').value = 'option2';
         document.getElementById('bk-sound').value = 'none';
         document.getElementById('bk-catering').value = 'Buffet Menu';
-        document.getElementById('bk-status').value = 'Confirmed (Advance Paid)';
+        document.getElementById('bk-status').value = 'Advance Paid';
+        const bkAdvInput = document.getElementById('bk-advance-amount');
+        if (bkAdvInput) bkAdvInput.value = '';
+        const bkOutsideReset = document.getElementById('bk-outside-area');
+        if (bkOutsideReset) bkOutsideReset.checked = false;
         document.getElementById('bk-notes').value = '';
+        toggleBookingAdvanceField();
         updateBookingFormAlerts();
       }
 
@@ -2293,7 +2682,52 @@
         document.getElementById('btn-cancel-custom-edit').classList.add('hidden');
       }
 
+      function setDocumentType(docType) {
+        const isInvoice = docType === 'invoice';
+        const hiddenEl = document.getElementById('qt-doc-type');
+        if (hiddenEl) hiddenEl.value = isInvoice ? 'invoice' : 'quotation';
+
+        const qBtn = document.getElementById('btn-doc-quotation');
+        const iBtn = document.getElementById('btn-doc-invoice');
+        const badge = document.getElementById('doc-mode-badge');
+        const refLabel = document.getElementById('qt-ref-label');
+        const refInput = document.getElementById('qt-ref');
+        const summaryTitle = document.getElementById('summary-card-title');
+        const printBtnLabel = document.getElementById('btn-print-quote-label');
+        const settlementPanel = document.getElementById('invoice-settlement-panel');
+
+        if (qBtn && iBtn) {
+          if (isInvoice) {
+            qBtn.className = 'doc-type-btn px-3 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer';
+            iBtn.className = 'doc-type-btn px-3 py-1 rounded-lg text-xs font-bold bg-emerald-600 text-white transition cursor-pointer';
+          } else {
+            qBtn.className = 'doc-type-btn px-3 py-1 rounded-lg text-xs font-bold bg-emerald-600 text-white transition cursor-pointer';
+            iBtn.className = 'doc-type-btn px-3 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer';
+          }
+        }
+
+        if (badge) {
+          badge.textContent = isInvoice ? 'Final Tax / Customer Invoice' : 'Quotation Draft';
+          badge.className = isInvoice
+            ? 'px-2.5 py-1 rounded-lg bg-emerald-400 text-slate-950 text-[11px] font-extrabold uppercase tracking-wider'
+            : 'px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 text-[11px] font-extrabold uppercase tracking-wider';
+        }
+        if (refLabel) refLabel.textContent = isInvoice ? 'Invoice No' : 'Quotation Ref ID';
+        if (refInput && refInput.value) {
+          refInput.value = isInvoice
+            ? refInput.value.replace(/^STR-QT-/, 'STR-INV-')
+            : refInput.value.replace(/^STR-INV-/, 'STR-QT-');
+        }
+        if (summaryTitle) summaryTitle.textContent = isInvoice ? 'Live Final Invoice Summary' : 'Live Quotation & Order Draft';
+        if (printBtnLabel) printBtnLabel.textContent = isInvoice ? 'View / Print Final Invoice' : 'View / Print A4 Quote';
+        if (settlementPanel) settlementPanel.classList.toggle('hidden', !isInvoice);
+
+        recalculateBill();
+      }
+
       function recalculateBill() {
+        const docType = (document.getElementById('qt-doc-type') && document.getElementById('qt-doc-type').value) || 'quotation';
+        const isInvoice = docType === 'invoice';
         const customer = document.getElementById('qt-customer').value.trim() || 'Valued Guest';
         const phone = document.getElementById('qt-phone').value.trim() || 'N/A';
         const draftRef = document.getElementById('qt-ref').value || generateDraftRef();
@@ -2307,6 +2741,12 @@
         const includeSC = document.getElementById('qt-service-charge').checked;
         const advancePaid = document.getElementById('qt-advance-paid').checked;
         const orderNotes = document.getElementById('qt-order-notes').value.trim();
+
+        const extraHallHours = Math.max(0, Math.floor(Number(document.getElementById('qt-extra-hall-hours')?.value) || 0));
+        const extraHallFeeManual = Math.max(0, Number(document.getElementById('qt-extra-hall-fee')?.value) || 0);
+        const discountAmount = Math.max(0, Number(document.getElementById('qt-discount')?.value) || 0);
+        const paymentMethod = document.getElementById('inv-payment-method')?.value || 'Cash';
+        const finalSettlementPaid = Math.max(0, Number(document.getElementById('inv-final-paid')?.value) || 0);
 
         const lineItems = [];
         let foodSubtotal = 0;
@@ -2375,55 +2815,124 @@
           });
         }
 
+        // 3b. Outside Restaurant Area Charges (05 Hours — editable rate, default Rs. 12,500/-)
+        const outsideArea = Boolean(document.getElementById('qt-outside-area')?.checked);
+        const outsideAreaRateInput = document.getElementById('qt-outside-area-rate');
+        const outsideAreaRate = Math.max(0, Number(outsideAreaRateInput ? outsideAreaRateInput.value : 12500) || 0);
+        const outsideAreaAmount = outsideArea ? outsideAreaRate : 0;
+        if (outsideArea) {
+          lineItems.push({
+            title: 'Outside Restaurant Area Charges (05 Hours)',
+            amount: outsideAreaAmount
+          });
+        }
+
         // 4. 10% Service Charge on Food
         const serviceChargeAmount = includeSC ? Math.round(foodSubtotal * 0.10) : 0;
 
-        // 5. A/C Hall Hire Calculation
+        // 5. Venue / Hall Hire Calculation (A/C Hall Options 01, 02, 03, or VIP Room)
         const hallQualifyingBill = foodSubtotal + platesAmount;
+        const opt2BelowMode = document.getElementById('qt-opt2-below-mode')?.value || 'round35k';
+        const opt2RuleBox = document.getElementById('qt-opt2-rule-box');
+        if (opt2RuleBox) {
+          opt2RuleBox.classList.toggle('hidden', !(hallOption === 'option2' && hallQualifyingBill <= 35000));
+        }
+
         let hallHireAmount = 0;
         let hallChargeDesc = '';
         let isHallFree5Hrs = false;
+        const hourlyExtraRate = hallOption === 'vip_room' ? 1500 : hallOption === 'option3' ? 5000 : 2500;
 
-        if (hallOption === 'option1') {
-          const addHrs = Math.max(0, totalHours - 5);
-          hallHireAmount = 20000 + (addHrs * 3000);
-          hallChargeDesc = addHrs > 0
-            ? `Option 01: A/C Hall (5h Rs. 20,000 + ${addHrs} Add. Hr × Rs. 3,000)`
-            : `Option 01: A/C Hall (05 Hours — Outside Food Allowed)`;
-        } else {
-          if (hallQualifyingBill > 50000) {
+        if (hallOption === 'vip_room') {
+          if (hallQualifyingBill > 20000) {
             isHallFree5Hrs = true;
             const addHrs = Math.max(0, totalHours - 5);
-            hallHireAmount = addHrs * 3000;
+            hallHireAmount = addHrs * 1500;
             hallChargeDesc = addHrs > 0
-              ? `Option 02: 5 Hrs FREE (>Rs. 50k) + ${addHrs} Add. Hr × Rs. 3,000`
-              : `Option 02: A/C Hall 05 Hours FREE (Bill > Rs. 50,000/-)`;
+              ? `VIP Room: 5 Hrs FREE (>Rs. 20k) + ${addHrs} Add. Hr × Rs. 1,500`
+              : `VIP Room: 05 Hours FREE (Bill > Rs. 20,000/-)`;
           } else {
-            hallHireAmount = totalHours * 3000;
-            hallChargeDesc = `Option 02: A/C Hall (${totalHours} Hrs × Rs. 3,000/hr — Bill ≤ Rs. 50k)`;
+            hallHireAmount = totalHours * 1500;
+            hallChargeDesc = `VIP Room (${totalHours} Hrs × Rs. 1,500/hr — Bill ≤ Rs. 20k)`;
+          }
+        } else if (hallOption === 'option1') {
+          const addHrs = Math.max(0, totalHours - 5);
+          hallHireAmount = 20000 + (addHrs * 2500);
+          hallChargeDesc = addHrs > 0
+            ? `A/C Hall Option 01 (5h Rs. 20,000 + ${addHrs} Add. Hr × Rs. 2,500)`
+            : `A/C Hall Option 01 (05 Hours — Outside Food Allowed)`;
+        } else if (hallOption === 'option3') {
+          hallHireAmount = totalHours * 5000;
+          hallChargeDesc = `A/C Hall Option 03 — Short Hours (${totalHours} Hrs × Rs. 5,000/hr)`;
+        } else {
+          // Option 02: Outside foods are not allowed
+          if (hallQualifyingBill > 35000) {
+            isHallFree5Hrs = true;
+            const addHrs = Math.max(0, totalHours - 5);
+            hallHireAmount = addHrs * 2500;
+            hallChargeDesc = addHrs > 0
+              ? `A/C Hall Option 02: 5 Hrs FREE (>Rs. 35k) + ${addHrs} Add. Hr × Rs. 2,500`
+              : `A/C Hall Option 02: 05 Hours FREE (Bill > Rs. 35,000/-)`;
+          } else {
+            const addHrs = Math.max(0, totalHours - 5);
+            if (opt2BelowMode === 'round35k') {
+              const roundTopUp = Math.max(0, 35000 - hallQualifyingBill);
+              hallHireAmount = roundTopUp + (addHrs * 2500);
+              hallChargeDesc = addHrs > 0
+                ? `A/C Hall Option 02 (Rounded to Rs. 35,000: ${formatLKR(roundTopUp)} + ${addHrs} Add. Hr × Rs. 2,500)`
+                : `A/C Hall Option 02 (Hall Charge to Round Bill to Rs. 35,000/-)`;
+            } else {
+              hallHireAmount = totalHours * 2500;
+              hallChargeDesc = `A/C Hall Option 02 (${totalHours} Hrs × Rs. 2,500/hr — Bill ≤ Rs. 35k)`;
+            }
           }
         }
 
-        // 6. After 12:00 Midnight Surcharge (Rs. 3,500/hr)
-        const win = analyzeScheduleWindow(eventDate, startTime, totalHours);
-        const midnightAmount = win.midnightHours * 3500;
+        // 5b. Manual Extra Hall Hours & Custom Overtime / Hall Charges
+        const extraHallHoursAmount = extraHallHours * hourlyExtraRate;
+        const extraHallTotalAmount = extraHallHoursAmount + extraHallFeeManual;
+        let extraHallDesc = '';
+        if (extraHallHours > 0 && extraHallFeeManual > 0) {
+          extraHallDesc = `Extra Hall Charges (${extraHallHours} Add. Hr × ${formatLKR(hourlyExtraRate)} + ${formatLKR(extraHallFeeManual)})`;
+        } else if (extraHallHours > 0) {
+          extraHallDesc = `Extra Hall Additional Hours (${extraHallHours} Hr × ${formatLKR(hourlyExtraRate)})`;
+        } else if (extraHallFeeManual > 0) {
+          extraHallDesc = `Extra Hall / Overtime Charges`;
+        }
+
+        // 6. After 11:30 PM Surcharge (Rs. 3,000/hr)
+        const win = analyzeScheduleWindow(eventDate, startTime, totalHours + extraHallHours);
+        const midnightAmount = win.midnightHours * 3000;
 
         // 7. Sound / Multimedia Package
         let soundAmount = 0;
         let soundDesc = '';
         if (soundOption === 'multimedia') {
           soundAmount = 5000;
-          soundDesc = 'Multimedia / Sound System (Mixer, Projector Screen, 02 Mic)';
+          soundDesc = 'Multimedia System (Mixer, Projector Screen, Mics)';
+        } else if (soundOption === 'only_sounds') {
+          soundAmount = 3000;
+          soundDesc = 'Only Sounds (Mixer & Mics)';
+        } else if (soundOption === 'only_projector') {
+          soundAmount = 2500;
+          soundDesc = 'Only Projector Screen';
         } else if (soundOption === 'jbl') {
           soundAmount = 3000;
-          soundDesc = 'JBL Partybox 310 Speaker with Mic';
+          soundDesc = 'JBL Partybox 310 Speaker with Mics';
         }
 
-        const grandTotal = foodSubtotal + customAddonSubtotal + platesAmount + serviceChargeAmount + hallHireAmount + midnightAmount + soundAmount;
-        const advanceAmount = 10000;
-        const balanceAmount = Math.max(0, grandTotal - advanceAmount);
+        const grossTotal = foodSubtotal + customAddonSubtotal + platesAmount + outsideAreaAmount + serviceChargeAmount + hallHireAmount + extraHallTotalAmount + midnightAmount + soundAmount;
+        const grandTotal = Math.max(0, grossTotal - discountAmount);
+        const rawAdvanceInput = Math.max(0, Number(document.getElementById('qt-advance-amount')?.value) || 0);
+        const advanceAmount = advancePaid ? rawAdvanceInput : 0;
+        const balanceAfterAdvance = Math.max(0, grandTotal - advanceAmount);
+        const netBalanceDue = isInvoice
+          ? Math.max(0, balanceAfterAdvance - finalSettlementPaid)
+          : balanceAfterAdvance;
 
         latestCalculation = {
+          docType,
+          isInvoice,
           customer,
           phone,
           draftRef,
@@ -2431,11 +2940,22 @@
           startTime,
           endTimeLabel: win.endTimeLabel,
           totalHours,
+          extraHallHours,
+          extraHallFeeManual,
+          extraHallTotalAmount,
+          extraHallDesc,
+          discountAmount,
+          paymentMethod,
+          finalSettlementPaid,
           pax,
           hallOption,
+          opt2BelowMode,
           soundOption,
           soundDesc,
           platesGlass,
+          outsideArea,
+          outsideAreaRate,
+          outsideAreaAmount,
           includeSC,
           advancePaid,
           orderNotes,
@@ -2452,11 +2972,18 @@
           soundAmount,
           grandTotal,
           advanceAmount,
-          balanceAmount
+          balanceAfterAdvance,
+          balanceAmount: netBalanceDue
         };
 
-        // Update Pre-booking & Closing Alerts in Builder
+        // Update Pre-booking & VIP Capacity Alerts in Builder
         const alertParts = [];
+        if (hallOption === 'vip_room') {
+          alertParts.push(`<div class="p-2.5 rounded-xl bg-purple-50 border border-purple-200 text-purple-950 text-xs">👑 <strong>VIP Room (Max 15 PAX):</strong> Free for 5 hrs when bill exceeds Rs. 20,000/- (excl. S/C), else Rs. 1,500/hr. <em>Facilities: Full A/C, JBL Partybox, Television, Attached Toilet.</em></div>`);
+          if (pax > 15) {
+            alertParts.push(`<div class="p-2.5 rounded-xl bg-rose-50 border border-rose-300 text-rose-900 text-xs font-semibold">⚠️ VIP Room maximum capacity is <strong>15 PAX</strong> (currently ${pax} PAX).</div>`);
+          }
+        }
         if ((selectedBuffetId || hasOneKgItem) && win.isUnder24Hours) {
           alertParts.push(`<div class="p-2.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-950 text-xs font-semibold">⏳ Note: Buffet Menu &amp; 1KG Bites require pre-booking at least 24 hours (1 Day) in advance.</div>`);
         }
@@ -2466,14 +2993,26 @@
         document.getElementById('qt-prebook-alert').innerHTML = alertParts.join('');
 
         // Update Live Summary UI
-        document.getElementById('summary-ref-label').textContent = `Ref: ${draftRef}`;
+        document.getElementById('summary-ref-label').textContent = `${isInvoice ? 'Invoice' : 'Ref'}: ${draftRef}`;
         const badge = document.getElementById('summary-hall-badge');
-        if (hallOption === 'option2' && isHallFree5Hrs) {
+        if (hallOption === 'vip_room') {
+          if (isHallFree5Hrs) {
+            badge.textContent = '5 Hrs VIP Room FREE!';
+            badge.className = 'px-2.5 py-1 rounded-lg bg-purple-500/25 text-purple-200 border border-purple-400/40 text-[11px] font-bold';
+          } else {
+            const needed = Math.max(0, 20001 - hallQualifyingBill);
+            badge.textContent = `VIP: Add ${formatLKR(needed)} for Free 5h`;
+            badge.className = 'px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/30 text-[11px] font-bold';
+          }
+        } else if (hallOption === 'option2' && isHallFree5Hrs) {
           badge.textContent = '5 Hrs A/C Hall FREE!';
           badge.className = 'px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[11px] font-bold';
         } else if (hallOption === 'option2') {
-          const needed = Math.max(0, 50001 - hallQualifyingBill);
+          const needed = Math.max(0, 35001 - hallQualifyingBill);
           badge.textContent = `Add ${formatLKR(needed)} for Free Hall`;
+          badge.className = 'px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/30 text-[11px] font-bold';
+        } else if (hallOption === 'option3') {
+          badge.textContent = 'Option 03 Short Hours';
           badge.className = 'px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/30 text-[11px] font-bold';
         } else {
           badge.textContent = 'Option 01 Hall Tariff';
@@ -2482,7 +3021,7 @@
 
         const itemsContainer = document.getElementById('summary-line-items');
         if (lineItems.length === 0) {
-          itemsContainer.innerHTML = `<p class="text-slate-400 italic py-2">No menu items selected yet. Choose a Buffet Menu, 1KG Bites, or Normal Menu items on the left.</p>`;
+          itemsContainer.innerHTML = `<p class="text-slate-400 italic py-2">No menu items selected yet. Choose a Buffet Menu, 1KG Bites, Normal Menu, or Custom Items on the left.</p>`;
         } else {
           itemsContainer.innerHTML = lineItems.map(li => `
             <div class="py-1.5 flex justify-between gap-2">
@@ -2501,68 +3040,150 @@
           customAddonRow.classList.add('hidden');
         }
         document.getElementById('sum-plates').textContent = formatLKR(platesAmount);
+        const outsideAreaRow = document.getElementById('sum-outside-area-row');
+        const outsideAreaBox = document.getElementById('qt-outside-area-box');
+        const outsideAreaWrap = document.getElementById('qt-outside-area-rate-wrap');
+        const outsideAreaHint = document.getElementById('qt-outside-area-hint');
+        if (outsideAreaHint) {
+          outsideAreaHint.textContent = `05 Hours (${formatLKR(outsideAreaRate)})`;
+        }
+        if (outsideArea) {
+          if (outsideAreaRow) {
+            outsideAreaRow.classList.remove('hidden');
+            document.getElementById('sum-outside-area').textContent = formatLKR(outsideAreaAmount);
+          }
+          if (outsideAreaBox) outsideAreaBox.className = 'p-3 rounded-xl border border-emerald-400 bg-emerald-50/70 transition space-y-1.5';
+          if (outsideAreaWrap) outsideAreaWrap.classList.remove('hidden');
+        } else {
+          if (outsideAreaRow) outsideAreaRow.classList.add('hidden');
+          if (outsideAreaBox) outsideAreaBox.className = 'p-3 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-slate-100/70 transition space-y-1.5';
+          if (outsideAreaWrap) outsideAreaWrap.classList.add('hidden');
+        }
         document.getElementById('sum-sc').textContent = formatLKR(serviceChargeAmount);
         document.getElementById('sum-hall-label').textContent = hallChargeDesc + ':';
         document.getElementById('sum-hall').textContent = hallHireAmount === 0 ? 'FREE (Rs. 0.00)' : formatLKR(hallHireAmount);
 
+        const extraHallRow = document.getElementById('sum-extra-hall-row');
+        if (extraHallTotalAmount > 0) {
+          extraHallRow.classList.remove('hidden');
+          document.getElementById('sum-extra-hall-label').textContent = extraHallDesc + ':';
+          document.getElementById('sum-extra-hall').textContent = formatLKR(extraHallTotalAmount);
+        } else {
+          extraHallRow.classList.add('hidden');
+        }
+
         const midRow = document.getElementById('sum-midnight-row');
         if (win.midnightHours > 0) {
           midRow.classList.remove('hidden');
-          document.getElementById('sum-midnight-label').textContent = `After 12 Midnight (${win.midnightHours}h × Rs. 3,500):`;
+          document.getElementById('sum-midnight-label').textContent = `After 11:30 PM (${win.midnightHours}h × Rs. 3,000):`;
           document.getElementById('sum-midnight').textContent = formatLKR(midnightAmount);
         } else {
           midRow.classList.add('hidden');
         }
 
         document.getElementById('sum-sound').textContent = formatLKR(soundAmount);
+
+        const discountRow = document.getElementById('sum-discount-row');
+        if (discountAmount > 0) {
+          discountRow.classList.remove('hidden');
+          document.getElementById('sum-discount').textContent = `- ${formatLKR(discountAmount)}`;
+        } else {
+          discountRow.classList.add('hidden');
+        }
+
         document.getElementById('sum-grand-total').textContent = formatLKR(grandTotal);
 
-        // Conditional Advance Paid Styling & Notes
+        // Conditional Advance Paid & Final Invoice Settlement Styling
         const advBox = document.getElementById('sum-advance-status-box');
         const advCard = document.getElementById('qt-advance-paid-box');
         const advHint = document.getElementById('qt-advance-paid-hint');
         const advNoteLi = document.getElementById('preview-advance-note-li');
         const slipNote = document.getElementById('preview-slip-note');
+        const bankBlock = document.getElementById('preview-bank-block');
 
+        const advAmtWrap = document.getElementById('qt-advance-amount-wrap');
         if (advancePaid) {
-          advCard.className = 'flex items-start gap-2.5 p-3 rounded-xl border border-emerald-400 bg-emerald-50/80 cursor-pointer transition';
+          advCard.className = 'p-3 rounded-xl border border-emerald-400 bg-emerald-50/80 transition space-y-1.5';
           advHint.textContent = 'Checked: Advance Paid';
           advHint.className = 'text-emerald-800 font-semibold';
-
-          advBox.innerHTML = `
-            <div class="flex justify-between text-emerald-700 font-bold">
-              <span>Advance Paid (Confirmed):</span>
-              <span>- ${formatLKR(advanceAmount)}</span>
-            </div>
-            <div class="flex justify-between text-slate-900 font-extrabold">
-              <span>Balance Payable on Event Date:</span>
-              <span>${formatLKR(balanceAmount)}</span>
-            </div>
-          `;
-          if (advNoteLi) advNoteLi.classList.add('hidden');
-          if (slipNote) slipNote.classList.add('hidden');
+          if (advAmtWrap) advAmtWrap.classList.remove('hidden');
         } else {
-          advCard.className = 'flex items-start gap-2.5 p-3 rounded-xl border border-amber-300 bg-amber-50/70 hover:bg-amber-100/60 cursor-pointer transition';
+          advCard.className = 'p-3 rounded-xl border border-amber-300 bg-amber-50/70 hover:bg-amber-100/60 transition space-y-1.5';
           advHint.textContent = 'Unchecked: Pending Adv.';
           advHint.className = 'text-amber-800';
+          if (advAmtWrap) advAmtWrap.classList.add('hidden');
+        }
 
-          advBox.innerHTML = `
-            <div class="flex justify-between text-amber-800 font-semibold">
-              <span>Confirmation Advance Required:</span>
-              <span>${formatLKR(advanceAmount)}</span>
+        const requiredAdvanceText = hallOption === 'vip_room'
+          ? 'An advance payment of <strong>Rs. 5,000/-</strong> is required to reserve the VIP Room.'
+          : 'An advance payment of <strong>Rs. 10,000/-</strong> is required to reserve the Main A/C Hall.';
+
+        if (isInvoice) {
+          const rows = [];
+          if (advancePaid) {
+            rows.push(`
+              <div class="flex justify-between text-emerald-700 font-bold">
+                <span>Less: Advance Paid${advanceAmount > 0 ? '' : ' (Confirmed)'}:</span>
+                <span>${advanceAmount > 0 ? '- ' + formatLKR(advanceAmount) : 'PAID'}</span>
+              </div>
+            `);
+          }
+          if (finalSettlementPaid > 0) {
+            rows.push(`
+              <div class="flex justify-between text-emerald-700 font-bold">
+                <span>Less: Final Payment (${paymentMethod}):</span>
+                <span>- ${formatLKR(finalSettlementPaid)}</span>
+              </div>
+            `);
+          }
+          rows.push(`
+            <div class="flex justify-between text-slate-900 font-extrabold text-sm pt-0.5">
+              <span>${netBalanceDue === 0 ? 'NET BALANCE DUE (SETTLED):' : 'NET BALANCE DUE:'}</span>
+              <span class="${netBalanceDue === 0 ? 'text-emerald-700' : 'text-rose-700'}">${formatLKR(netBalanceDue)}</span>
             </div>
-            <div class="flex justify-between text-slate-700 font-semibold">
-              <span>Estimated Balance After Advance:</span>
-              <span>${formatLKR(balanceAmount)}</span>
-            </div>
-          `;
-          if (advNoteLi) advNoteLi.classList.remove('hidden');
-          if (slipNote) slipNote.classList.remove('hidden');
+          `);
+          advBox.innerHTML = rows.join('');
+          if (advNoteLi) advNoteLi.classList.add('hidden');
+          if (slipNote) slipNote.classList.add('hidden');
+          if (bankBlock) bankBlock.classList.toggle('hidden', netBalanceDue === 0);
+        } else {
+          if (bankBlock) bankBlock.classList.remove('hidden');
+          if (advancePaid) {
+            advBox.innerHTML = `
+              <div class="flex justify-between text-emerald-700 font-bold">
+                <span>Advance Paid (Confirmed):</span>
+                <span>${advanceAmount > 0 ? '- ' + formatLKR(advanceAmount) : 'PAID'}</span>
+              </div>
+              <div class="flex justify-between text-slate-900 font-extrabold">
+                <span>Balance Payable on Event Date:</span>
+                <span>${formatLKR(netBalanceDue)}</span>
+              </div>
+            `;
+            if (advNoteLi) advNoteLi.classList.add('hidden');
+            if (slipNote) slipNote.classList.add('hidden');
+          } else {
+            const reqAdvDisplay = hallOption === 'vip_room' ? 'Rs. 5,000.00' : 'Rs. 10,000.00';
+            advBox.innerHTML = `
+              <div class="flex justify-between text-amber-800 font-semibold">
+                <span>Reservation Advance Required:</span>
+                <span>${reqAdvDisplay}</span>
+              </div>
+              <div class="flex justify-between text-slate-700 font-semibold">
+                <span>Total Payable:</span>
+                <span>${formatLKR(netBalanceDue)}</span>
+              </div>
+            `;
+            if (advNoteLi) {
+              advNoteLi.innerHTML = requiredAdvanceText;
+              advNoteLi.classList.remove('hidden');
+            }
+            if (slipNote) slipNote.classList.remove('hidden');
+          }
         }
       }
 
       // =========================================================================
-      // 8. SAVED DRAFTS, WHATSAPP & PRINTABLE A4 QUOTATION
+      // 8. SAVED DRAFTS, WHATSAPP & PRINTABLE A4 QUOTATION / FINAL INVOICE
       // =========================================================================
       function updateDraftCounterBadge() {
         const el = document.getElementById('nav-drafts-count');
@@ -2594,10 +3215,10 @@
         }
 
         persistDrafts();
-        showToast(`Saved quotation draft ${c.draftRef} for ${c.customer}`);
+        showToast(`Saved ${c.isInvoice ? 'Final Invoice' : 'Quotation Draft'} ${c.draftRef} for ${c.customer}`);
       }
 
-      function loadDraftIntoBuilder(draftId) {
+      function loadDraftIntoBuilder(draftId, forceInvoiceMode = false) {
         const draft = savedDrafts.find(d => d.id === draftId);
         if (!draft) return;
 
@@ -2611,11 +3232,30 @@
         document.getElementById('qt-hours').value = String(c.totalHours);
         document.getElementById('qt-pax').value = String(c.pax);
         document.getElementById('qt-hall-option').value = c.hallOption;
+        const opt2ModeEl = document.getElementById('qt-opt2-below-mode');
+        if (opt2ModeEl) opt2ModeEl.value = c.opt2BelowMode || 'round35k';
         document.getElementById('qt-sound').value = c.soundOption;
         document.getElementById('qt-plates-glass').checked = !!c.platesGlass;
+        const qtOutsideLoad = document.getElementById('qt-outside-area');
+        const qtOutsideRateLoad = document.getElementById('qt-outside-area-rate');
+        if (qtOutsideLoad) qtOutsideLoad.checked = !!c.outsideArea;
+        if (qtOutsideRateLoad) qtOutsideRateLoad.value = String(c.outsideAreaRate !== undefined ? c.outsideAreaRate : 12500);
         document.getElementById('qt-service-charge').checked = !!c.includeSC;
         document.getElementById('qt-advance-paid').checked = !!c.advancePaid;
+        const advAmtInput = document.getElementById('qt-advance-amount');
+        if (advAmtInput) advAmtInput.value = String(c.advanceAmount || 0);
         document.getElementById('qt-order-notes').value = c.orderNotes || '';
+
+        const extraHrsEl = document.getElementById('qt-extra-hall-hours');
+        const extraFeeEl = document.getElementById('qt-extra-hall-fee');
+        const discountEl = document.getElementById('qt-discount');
+        const payMethodEl = document.getElementById('inv-payment-method');
+        const finalPaidEl = document.getElementById('inv-final-paid');
+        if (extraHrsEl) extraHrsEl.value = String(c.extraHallHours || 0);
+        if (extraFeeEl) extraFeeEl.value = String(c.extraHallFeeManual || 0);
+        if (discountEl) discountEl.value = String(c.discountAmount || 0);
+        if (payMethodEl) payMethodEl.value = c.paymentMethod || 'Cash';
+        if (finalPaidEl) finalPaidEl.value = String(c.finalSettlementPaid || 0);
 
         selectedBuffetId = draft.selectedBuffetId || null;
         customBuffetRate = draft.customBuffetRate || null;
@@ -2628,9 +3268,11 @@
         renderItemCategories('normal-items-list', NORMAL_MENU_CATEGORIES);
         resetCustomItemForm();
         renderCustomItemsList();
-        recalculateBill();
+
+        const targetDocType = forceInvoiceMode ? 'invoice' : (c.docType || 'quotation');
+        setDocumentType(targetDocType);
         switchTab('calculator');
-        showToast(`Loaded draft ${c.draftRef}`);
+        showToast(forceInvoiceMode ? `Opened ${c.draftRef} in Final Invoice mode` : `Loaded ${c.draftRef}`);
       }
 
       function resetQuotationBuilder() {
@@ -2643,12 +3285,31 @@
         document.getElementById('qt-hours').value = '5';
         document.getElementById('qt-pax').value = '30';
         document.getElementById('qt-hall-option').value = 'option2';
+        const opt2ModeReset = document.getElementById('qt-opt2-below-mode');
+        if (opt2ModeReset) opt2ModeReset.value = 'round35k';
         document.getElementById('qt-sound').value = 'none';
         document.getElementById('qt-plates-glass').checked = false;
+        const qtOutsideReset = document.getElementById('qt-outside-area');
+        const qtOutsideRateReset = document.getElementById('qt-outside-area-rate');
+        if (qtOutsideReset) qtOutsideReset.checked = false;
+        if (qtOutsideRateReset) qtOutsideRateReset.value = '12500';
         document.getElementById('qt-service-charge').checked = true;
         document.getElementById('qt-advance-paid').checked = false;
+        const advAmtReset = document.getElementById('qt-advance-amount');
+        if (advAmtReset) advAmtReset.value = '0';
         document.getElementById('qt-order-notes').value = '';
         document.getElementById('qt-import-booking').value = '';
+
+        const extraHrsEl = document.getElementById('qt-extra-hall-hours');
+        const extraFeeEl = document.getElementById('qt-extra-hall-fee');
+        const discountEl = document.getElementById('qt-discount');
+        const payMethodEl = document.getElementById('inv-payment-method');
+        const finalPaidEl = document.getElementById('inv-final-paid');
+        if (extraHrsEl) extraHrsEl.value = '0';
+        if (extraFeeEl) extraFeeEl.value = '0';
+        if (discountEl) discountEl.value = '0';
+        if (payMethodEl) payMethodEl.value = 'Cash';
+        if (finalPaidEl) finalPaidEl.value = '0';
 
         selectedBuffetId = null;
         customBuffetRate = null;
@@ -2661,7 +3322,7 @@
         renderItemCategories('normal-items-list', NORMAL_MENU_CATEGORIES);
         resetCustomItemForm();
         renderCustomItemsList();
-        recalculateBill();
+        setDocumentType('quotation');
       }
 
       function renderSavedDrafts() {
@@ -2677,18 +3338,24 @@
         if (filtered.length === 0) {
           grid.innerHTML = `
             <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-10 text-center text-slate-500 text-xs">
-              No saved quotation drafts found. Build a quotation in the <strong>Quotation Builder</strong> tab and click <strong>Save Draft</strong>.
+              No saved quotation or invoice drafts found. Build one in the <strong>Quotation &amp; Invoice</strong> tab and click <strong>Save Draft</strong>.
             </div>`;
           return;
         }
 
         grid.innerHTML = filtered.map(d => {
           const c = d.calculation;
+          const isInv = c.docType === 'invoice';
           return `
             <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex flex-col justify-between gap-3">
               <div>
-                <div class="flex items-center justify-between gap-2">
-                  <span class="px-2.5 py-0.5 rounded-md bg-slate-900 text-amber-300 font-mono text-[11px] font-bold">${c.draftRef}</span>
+                <div class="flex flex-wrap items-center justify-between gap-1.5">
+                  <div class="flex items-center gap-1.5">
+                    <span class="px-2.5 py-0.5 rounded-md bg-slate-900 text-amber-300 font-mono text-[11px] font-bold">${c.draftRef}</span>
+                    <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase ${isInv ? 'bg-purple-100 text-purple-800 border border-purple-200' : 'bg-slate-100 text-slate-700 border border-slate-200'}">
+                      ${isInv ? 'Final Invoice' : 'Quotation'}
+                    </span>
+                  </div>
                   <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${c.advancePaid ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-800 border border-amber-200'}">
                     ${c.advancePaid ? 'Advance Paid' : 'Pending Advance'}
                   </span>
@@ -2701,8 +3368,9 @@
                   <strong class="text-emerald-700 text-sm">${formatLKR(c.grandTotal)}</strong>
                 </div>
               </div>
-              <div class="flex items-center gap-1.5 pt-2 border-t border-slate-100 text-xs">
+              <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-100 text-xs">
                 <button type="button" data-action="load-draft" data-id="${d.id}" class="flex-1 py-1.5 px-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold cursor-pointer">Open / Edit</button>
+                <button type="button" data-action="make-invoice" data-id="${d.id}" class="py-1.5 px-2.5 rounded-lg bg-purple-50 hover:bg-purple-100 text-purple-800 border border-purple-200 font-bold cursor-pointer">Final Invoice</button>
                 <button type="button" data-action="print-draft" data-id="${d.id}" class="py-1.5 px-2.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold cursor-pointer">Print</button>
                 <button type="button" data-action="delete-draft" data-id="${d.id}" class="py-1.5 px-2.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold cursor-pointer">Delete</button>
               </div>
@@ -2712,17 +3380,22 @@
       }
 
       function buildWhatsAppMessage(c) {
+        const venueLabel = c.hallOption === 'vip_room' ? 'VIP ROOM' : 'A/C HALL';
+        const headerTitle = c.isInvoice
+          ? `*STRONGELLA RESTAURANT — FINAL INVOICE (${venueLabel})*`
+          : `*STRONGELLA RESTAURANT — ${venueLabel} QUOTATION*`;
+
         const lines = [
-          `*STRONGELLA RESTAURANT — A/C HALL QUOTATION*`,
+          headerTitle,
           `430/1A, Ganemulla Road, Kadawatha | Tel: 0776979121`,
           `----------------------------------------`,
-          `*Ref:* ${c.draftRef}`,
+          `*${c.isInvoice ? 'Invoice No' : 'Ref'}:* ${c.draftRef}`,
           `*Customer:* ${c.customer}`,
           `*Contact:* ${c.phone}`,
-          `*Date & Time:* ${c.eventDate} | ${formatMinutesTo12Hour(parseTimeToMinutes(c.startTime))} – ${c.endTimeLabel} (${c.totalHours} Hrs)`,
+          `*Date & Time:* ${c.eventDate} | ${formatMinutesTo12Hour(parseTimeToMinutes(c.startTime))} – ${c.endTimeLabel} (${c.totalHours + (c.extraHallHours || 0)} Hrs)`,
           `*Guests:* ${c.pax} PAX`,
           ``,
-          `*ORDER & TARIFF BREAKDOWN:*`
+          `*${c.isInvoice ? 'FINAL BILL BREAKDOWN' : 'ORDER & TARIFF BREAKDOWN'}:*`
         ];
 
         c.lineItems.forEach(li => {
@@ -2733,22 +3406,37 @@
           lines.push(`• 10% Service Charge (Food): ${formatLKR(c.serviceChargeAmount)}`);
         }
         lines.push(`• ${c.hallChargeDesc}: ${c.hallHireAmount === 0 ? 'FREE' : formatLKR(c.hallHireAmount)}`);
+        if (c.extraHallTotalAmount > 0) {
+          lines.push(`• ${c.extraHallDesc}: ${formatLKR(c.extraHallTotalAmount)}`);
+        }
         if (c.midnightHours > 0) {
-          lines.push(`• After 12 Midnight (${c.midnightHours}h × Rs. 3,500): ${formatLKR(c.midnightAmount)}`);
+          lines.push(`• After 11:30 PM (${c.midnightHours}h × Rs. 3,000): ${formatLKR(c.midnightAmount)}`);
         }
         if (c.soundAmount > 0) {
           lines.push(`• ${c.soundDesc}: ${formatLKR(c.soundAmount)}`);
+        }
+        if (c.discountAmount > 0) {
+          lines.push(`• Discount: - ${formatLKR(c.discountAmount)}`);
         }
 
         lines.push(``);
         lines.push(`*GRAND TOTAL: ${formatLKR(c.grandTotal)}*`);
 
-        if (c.advancePaid) {
-          lines.push(`*Advance Paid (Confirmed): ${formatLKR(c.advanceAmount)} (PAID)*`);
+        if (c.isInvoice) {
+          if (c.advancePaid) {
+            lines.push(c.advanceAmount > 0 ? `*Less Advance Paid: - ${formatLKR(c.advanceAmount)}*` : `*Advance Paid: CONFIRMED*`);
+          }
+          if (c.finalSettlementPaid > 0) {
+            lines.push(`*Final Payment (${c.paymentMethod}): - ${formatLKR(c.finalSettlementPaid)}*`);
+          }
+          lines.push(`*${c.balanceAmount === 0 ? 'NET BALANCE DUE: Rs. 0.00 (PAID IN FULL)' : 'NET BALANCE DUE: ' + formatLKR(c.balanceAmount)}*`);
+        } else if (c.advancePaid) {
+          lines.push(c.advanceAmount > 0 ? `*Advance Paid (Confirmed): ${formatLKR(c.advanceAmount)} (PAID)*` : `*Advance Paid: CONFIRMED*`);
           lines.push(`*Balance Payable: ${formatLKR(c.balanceAmount)}*`);
         } else {
-          lines.push(`*Confirmation Advance: ${formatLKR(c.advanceAmount)}*`);
-          lines.push(`*Balance Payable: ${formatLKR(c.balanceAmount)}*`);
+          const reqAdvWa = c.hallOption === 'vip_room' ? 'Rs. 5,000/-' : 'Rs. 10,000/-';
+          lines.push(`*Reservation Advance Required:* ${reqAdvWa}`);
+          lines.push(`*Total Payable:* ${formatLKR(c.balanceAmount)}`);
         }
 
         if (c.orderNotes) {
@@ -2756,27 +3444,35 @@
           lines.push(`*Order Notes:* ${c.orderNotes}`);
         }
 
-        lines.push(``);
-        lines.push(`*Important Notes:*`);
-        lines.push(`- Kitchen closing time: 10:30 PM`);
-        lines.push(`- Restaurant closing time: 11:30 PM`);
-        lines.push(`- Buffet Menu & 1KG Bites: Pre-booking required at least 24 hours (1 Day) in advance.`);
+        if (!c.isInvoice) {
+          lines.push(``);
+          lines.push(`*Important Notes:*`);
+          lines.push(`- Kitchen closing time: 10:30 PM`);
+          lines.push(`- Restaurant closing time: 11:30 PM`);
+          lines.push(`- Buffet Menu & 1KG Bites: Pre-booking required at least 24 hours (1 Day) in advance.`);
 
-        if (!c.advancePaid) {
-          lines.push(`- An advance payment of *Rs. 10,000/-* is required to confirm the reservation.`);
-          lines.push(``);
-          lines.push(`🏦 *Bank Details:*`);
-          lines.push(`Account Name: STRONGELLA SWIMMING POOL & RESTAURANT`);
-          lines.push(`Account Number: 1000638156 (Current Account)`);
-          lines.push(`Bank: Commercial Bank`);
-          lines.push(`Branch: Kadawatha`);
-          lines.push(``);
-          lines.push(`Please send us the payment slip to 0776979121 (WhatsApp) once the advance payment has been made.`);
+          if (!c.advancePaid) {
+            const reqAdvLine = c.hallOption === 'vip_room'
+              ? '- An advance payment of *Rs. 5,000/-* is required to reserve the VIP Room.'
+              : '- An advance payment of *Rs. 10,000/-* is required to reserve the Main A/C Hall.';
+            lines.push(reqAdvLine);
+            lines.push(``);
+            lines.push(`🏦 *Bank Details:*`);
+            lines.push(`Account Name: STRONGELLA SWIMMING POOL & RESTAURANT`);
+            lines.push(`Account Number: 1000638156 (Current Account)`);
+            lines.push(`Bank: Commercial Bank`);
+            lines.push(`Branch: Kadawatha`);
+            lines.push(``);
+            lines.push(`Please send us the payment slip to 0776979121 (WhatsApp) once the advance payment has been made.`);
+          }
         }
 
         lines.push(``);
-        lines.push(`Thank you, and we look forward to welcoming you to Strongella! 😊`);
-        return lines.join('\n');
+        lines.push(c.isInvoice
+          ? `Thank you for dining & celebrating with Strongella Restaurant! 🙏😊`
+          : `Thank you, and we look forward to welcoming you to Strongella! 😊`);
+        return lines.join('
+');
       }
 
       function copyWhatsAppText() {
@@ -2790,7 +3486,7 @@
         ta.select();
         try {
           document.execCommand('copy');
-          showToast('Quotation copied for WhatsApp!');
+          showToast(`${latestCalculation.isInvoice ? 'Final Invoice' : 'Quotation'} copied for WhatsApp!`);
         } catch (e) {
           showToast('Unable to copy text automatically.', 'error');
         }
@@ -2807,28 +3503,35 @@
         window.open(url, '_blank', 'noopener');
       }
 
-      const DEFAULT_DOCUMENT_TITLE = 'STRONGELLA RESTAURANT — A/C Hall Booking & Quotation System';
+      const DEFAULT_DOCUMENT_TITLE = 'STRONGELLA RESTAURANT — A/C Hall & VIP Room Booking, Quotation & Invoice System';
 
       function buildQuotationPdfFilename(c) {
+        const isInv = Boolean(c && c.isInvoice);
+        const rawDate = (c && c.eventDate ? c.eventDate : getTomorrowDateStr()).trim();
+        const safeDate = rawDate.replace(/[\/:*?"<>|]+/g, '-').trim() || getTomorrowDateStr();
         const rawName = (c && c.customer ? c.customer : 'Valued Guest').trim();
         const safeName = rawName
-          .replace(/[\\/:*?"<>|]+/g, '')
+          .replace(/[\/:*?"<>|]+/g, '')
           .replace(/\s+/g, ' ')
           .trim() || 'Valued Guest';
-        const rawDate = (c && c.eventDate ? c.eventDate : getTomorrowDateStr()).trim();
-        const safeDate = rawDate.replace(/[\\/:*?"<>|]+/g, '-').trim() || getTomorrowDateStr();
-        return `Strongella_${safeName}_${safeDate}`;
+        const rawRef = (c && c.draftRef ? c.draftRef : (isInv ? 'STR-INV-1001' : 'STR-QT-1001')).trim();
+        const safeRef = rawRef.replace(/[\/:*?"<>|]+/g, '-').trim();
+        const suffix = isInv ? 'strongella invoice' : 'strongella quotation';
+        return `${safeDate}_${safeName}_${safeRef}_${suffix}`;
       }
 
       function openPrintableQuotation() {
         recalculateBill();
         const c = latestCalculation;
-        const pdfBaseName = buildQuotationPdfFilename(c);
-        const badgeEl = document.getElementById('modal-pdf-filename-badge');
-        if (badgeEl) {
-          badgeEl.textContent = `${pdfBaseName}.pdf`;
-          badgeEl.title = `Save PDF filename: ${pdfBaseName}.pdf`;
+        const modalHeaderTitle = document.getElementById('quote-modal-header-title');
+        if (modalHeaderTitle) {
+          modalHeaderTitle.textContent = c.isInvoice ? 'Final Customer Invoice Preview' : 'Customer Quotation / Order Draft Preview';
         }
+
+        const venueSubtitle = c.hallOption === 'vip_room' ? 'VIP Room & Catering' : 'A/C Hall & Catering';
+        const docSubheading = c.isInvoice
+          ? `FINAL INVOICE — ${venueSubtitle}`
+          : `QUOTATION / ORDER DRAFT — ${venueSubtitle}`;
 
         const html = `
           <div class="border-b-2 border-slate-900 pb-4 flex flex-col sm:flex-row justify-between gap-4">
@@ -2856,15 +3559,16 @@
               <div>
                 <h1 class="font-display text-xl font-bold text-slate-900">STRONGELLA RESTAURANT</h1>
                 <p class="text-xs text-slate-600 mt-0.5">430/1A, Ganemulla Road, Kadawatha • Tel: +94 77 697 9121</p>
-                <p class="text-xs font-semibold text-emerald-800 mt-0.5">QUOTATION / ORDER DRAFT — A/C Hall &amp; Catering</p>
+                <p class="text-xs font-extrabold ${c.isInvoice ? 'text-purple-900' : 'text-emerald-800'} mt-0.5">${docSubheading}</p>
               </div>
             </div>
             <div class="text-left sm:text-right text-xs space-y-1">
-              <div class="inline-block px-2.5 py-0.5 rounded-md bg-slate-900 text-amber-300 font-mono font-bold">Ref: ${c.draftRef}</div>
+              <div class="inline-block px-2.5 py-0.5 rounded-md bg-slate-900 text-amber-300 font-mono font-bold">${c.isInvoice ? 'Invoice No' : 'Ref'}: ${c.draftRef}</div>
+              ${c.isInvoice ? `<div class="inline-block ml-1 px-2 py-0.5 rounded-md font-extrabold uppercase ${c.balanceAmount === 0 ? 'bg-emerald-100 text-emerald-900' : 'bg-amber-100 text-amber-900'}">${c.balanceAmount === 0 ? 'PAID IN FULL' : 'BALANCE DUE'}</div>` : ''}
               <div class="text-slate-500">Issued: ${new Date().toLocaleDateString('en-LK')}</div>
               <div class="font-bold text-slate-900">Customer: ${c.customer}</div>
               <div>Contact No: <strong>${c.phone}</strong></div>
-              <div>Event Date: <strong>${c.eventDate}</strong> | ${formatMinutesTo12Hour(parseTimeToMinutes(c.startTime))} – ${c.endTimeLabel} (${c.totalHours} Hrs)</div>
+              <div>Event Date: <strong>${c.eventDate}</strong> | ${formatMinutesTo12Hour(parseTimeToMinutes(c.startTime))} – ${c.endTimeLabel} (${c.totalHours + (c.extraHallHours || 0)} Hrs)</div>
               <div>Guest Count: <strong>${c.pax} PAX</strong></div>
             </div>
           </div>
@@ -2893,9 +3597,15 @@
                 <td class="py-2 px-3">${c.hallChargeDesc}</td>
                 <td class="py-2 px-3 text-right font-semibold">${c.hallHireAmount === 0 ? 'FREE (Rs. 0.00)' : formatLKR(c.hallHireAmount)}</td>
               </tr>
+              ${c.extraHallTotalAmount > 0 ? `
+                <tr>
+                  <td class="py-2 px-3 font-semibold text-slate-900">${c.extraHallDesc}</td>
+                  <td class="py-2 px-3 text-right font-semibold">${formatLKR(c.extraHallTotalAmount)}</td>
+                </tr>
+              ` : ''}
               ${c.midnightHours > 0 ? `
                 <tr>
-                  <td class="py-2 px-3 text-rose-800 font-semibold">After 12 Midnight Surcharge (${c.midnightHours} Hrs × Rs. 3,500.00)</td>
+                  <td class="py-2 px-3 text-rose-800 font-semibold">After 11:30 PM Surcharge (${c.midnightHours} Hrs × Rs. 3,000.00)</td>
                   <td class="py-2 px-3 text-right font-semibold text-rose-800">${formatLKR(c.midnightAmount)}</td>
                 </tr>
               ` : ''}
@@ -2905,14 +3615,37 @@
                   <td class="py-2 px-3 text-right font-semibold">${formatLKR(c.soundAmount)}</td>
                 </tr>
               ` : ''}
+              ${c.discountAmount > 0 ? `
+                <tr class="text-rose-800 font-semibold">
+                  <td class="py-2 px-3">Discount</td>
+                  <td class="py-2 px-3 text-right">- ${formatLKR(c.discountAmount)}</td>
+                </tr>
+              ` : ''}
               <tr class="bg-slate-100 font-extrabold text-sm">
                 <td class="py-2.5 px-3">GRAND TOTAL</td>
                 <td class="py-2.5 px-3 text-right text-emerald-800">${formatLKR(c.grandTotal)}</td>
               </tr>
-              ${c.advancePaid ? `
+              ${c.isInvoice ? `
+                ${c.advancePaid ? `
+                  <tr class="bg-emerald-50/70 font-bold text-emerald-900">
+                    <td class="py-2 px-3">Less: Advance Paid</td>
+                    <td class="py-2 px-3 text-right">${c.advanceAmount > 0 ? '- ' + formatLKR(c.advanceAmount) : 'PAID'}</td>
+                  </tr>
+                ` : ''}
+                ${c.finalSettlementPaid > 0 ? `
+                  <tr class="bg-emerald-50/70 font-bold text-emerald-900">
+                    <td class="py-2 px-3">Less: Final Payment (${c.paymentMethod})</td>
+                    <td class="py-2 px-3 text-right">- ${formatLKR(c.finalSettlementPaid)}</td>
+                  </tr>
+                ` : ''}
+                <tr class="bg-slate-50 font-extrabold text-slate-900">
+                  <td class="py-2 px-3">${c.balanceAmount === 0 ? 'NET BALANCE DUE (SETTLED IN FULL)' : 'NET BALANCE DUE'}</td>
+                  <td class="py-2 px-3 text-right ${c.balanceAmount === 0 ? 'text-emerald-800' : 'text-rose-800'}">${formatLKR(c.balanceAmount)}</td>
+                </tr>
+              ` : (c.advancePaid ? `
                 <tr class="bg-emerald-50/70 font-bold text-emerald-900">
                   <td class="py-2 px-3">Advance Paid (Confirmed)</td>
-                  <td class="py-2 px-3 text-right">- ${formatLKR(c.advanceAmount)} (PAID)</td>
+                  <td class="py-2 px-3 text-right">${c.advanceAmount > 0 ? '- ' + formatLKR(c.advanceAmount) + ' (PAID)' : 'PAID'}</td>
                 </tr>
                 <tr class="bg-slate-50 font-extrabold text-slate-900">
                   <td class="py-2 px-3">Balance Payable on Event Date</td>
@@ -2920,14 +3653,14 @@
                 </tr>
               ` : `
                 <tr class="bg-amber-50/70 font-bold text-amber-950">
-                  <td class="py-2 px-3">Confirmation Advance Required</td>
-                  <td class="py-2 px-3 text-right">${formatLKR(c.advanceAmount)}</td>
+                  <td class="py-2 px-3">Reservation Advance Required</td>
+                  <td class="py-2 px-3 text-right">${c.hallOption === 'vip_room' ? 'Rs. 5,000.00' : 'Rs. 10,000.00'}</td>
                 </tr>
                 <tr class="bg-slate-50 font-extrabold text-slate-900">
-                  <td class="py-2 px-3">Estimated Balance After Advance</td>
+                  <td class="py-2 px-3">Total Payable</td>
                   <td class="py-2 px-3 text-right">${formatLKR(c.balanceAmount)}</td>
                 </tr>
-              `}
+              `)}
             </tbody>
           </table>
 
@@ -2937,29 +3670,48 @@
             </div>
           ` : ''}
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-            <div class="p-4 rounded-xl bg-amber-50/60 border border-amber-200 space-y-1.5">
-              <h4 class="font-bold text-slate-900">Important Notes:</h4>
-              <ul class="list-disc pl-4 space-y-1 text-slate-700">
-                <li>Kitchen closing time: <strong>10:30 PM</strong></li>
-                <li>Restaurant closing time: <strong>11:30 PM</strong></li>
-                <li>Buffet Menu &amp; 1KG Bites: Pre-booking required at least <strong>24 hours (1 Day)</strong> in advance.</li>
-                ${!c.advancePaid ? `<li>An advance payment of <strong>Rs. 10,000/-</strong> is required to confirm the reservation.</li>` : ''}
-              </ul>
+          ${c.isInvoice ? `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs pt-2">
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+                <h4 class="font-bold text-slate-900">🏦 Bank / Settlement Account:</h4>
+                <div>Account Name: <strong>STRONGELLA SWIMMING POOL &amp; RESTAURANT</strong></div>
+                <div>Account Number: <strong>1000638156</strong> (Current Account)</div>
+                <div>Bank: <strong>Commercial Bank</strong> | Branch: <strong>Kadawatha</strong></div>
+              </div>
+              <div class="p-4 rounded-xl border border-slate-200 flex flex-col justify-between">
+                <div class="text-slate-600">Prepared By: <strong class="capitalize text-slate-900">${currentUser || 'Authorized Staff'}</strong></div>
+                <div class="pt-6 border-b border-dashed border-slate-400"></div>
+                <div class="text-[11px] text-slate-500 text-right pt-1">Authorized Signature / Stamp</div>
+              </div>
+            </div>
+            <p class="text-center text-xs font-semibold text-slate-600 pt-2">
+              Thank you for celebrating with Strongella Restaurant! We look forward to serving you again. 😊
+            </p>
+          ` : `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+              <div class="p-4 rounded-xl bg-amber-50/60 border border-amber-200 space-y-1.5">
+                <h4 class="font-bold text-slate-900">Important Notes:</h4>
+                <ul class="list-disc pl-4 space-y-1 text-slate-700">
+                  <li>Kitchen closing time: <strong>10:30 PM</strong></li>
+                  <li>Restaurant closing time: <strong>11:30 PM</strong></li>
+                  <li>Buffet Menu &amp; 1KG Bites: Pre-booking required at least <strong>24 hours (1 Day)</strong> in advance.</li>
+                  ${!c.advancePaid ? `<li>${c.hallOption === 'vip_room' ? 'An advance payment of <strong>Rs. 5,000/-</strong> is required to reserve the VIP Room.' : 'An advance payment of <strong>Rs. 10,000/-</strong> is required to reserve the Main A/C Hall.'}</li>` : ''}
+                </ul>
+              </div>
+
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+                <h4 class="font-bold text-slate-900">🏦 Bank Details:</h4>
+                <div>Account Name: <strong>STRONGELLA SWIMMING POOL &amp; RESTAURANT</strong></div>
+                <div>Account Number: <strong>1000638156</strong> (Current Account)</div>
+                <div>Bank: <strong>Commercial Bank</strong> | Branch: <strong>Kadawatha</strong></div>
+                ${!c.advancePaid ? `<p class="pt-1.5 text-emerald-800 font-semibold">Please send us the payment slip to 0776979121 (WhatsApp) once the advance payment has been made.</p>` : ''}
+              </div>
             </div>
 
-            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-              <h4 class="font-bold text-slate-900">🏦 Bank Details:</h4>
-              <div>Account Name: <strong>STRONGELLA SWIMMING POOL &amp; RESTAURANT</strong></div>
-              <div>Account Number: <strong>1000638156</strong> (Current Account)</div>
-              <div>Bank: <strong>Commercial Bank</strong> | Branch: <strong>Kadawatha</strong></div>
-              ${!c.advancePaid ? `<p class="pt-1.5 text-emerald-800 font-semibold">Please send us the payment slip to 0776979121 (WhatsApp) once the advance payment has been made.</p>` : ''}
-            </div>
-          </div>
-
-          <p class="text-center text-xs font-semibold text-slate-600 pt-2">
-            Thank you, and we look forward to welcoming you to Strongella! 😊
-          </p>
+            <p class="text-center text-xs font-semibold text-slate-600 pt-2">
+              Thank you, and we look forward to welcoming you to Strongella! 😊
+            </p>
+          `}
         `;
 
         document.getElementById('quote-modal-content').innerHTML = html;
@@ -3023,7 +3775,7 @@
         });
 
         // Hall Booking Form Live Alerts & Submission
-        ['bk-pax', 'bk-date', 'bk-start', 'bk-hours', 'bk-catering'].forEach(id => {
+        ['bk-pax', 'bk-date', 'bk-start', 'bk-hours', 'bk-catering', 'bk-hall-option'].forEach(id => {
           const el = document.getElementById(id);
           if (el) {
             el.addEventListener('input', updateBookingFormAlerts);
@@ -3031,6 +3783,7 @@
           }
         });
 
+        document.getElementById('bk-status').addEventListener('change', toggleBookingAdvanceField);
         document.getElementById('btn-reset-booking').addEventListener('click', resetBookingForm);
 
         document.getElementById('booking-form').addEventListener('submit', function (e) {
@@ -3047,8 +3800,13 @@
             showToast('Please fill all required booking fields.', 'error');
             return;
           }
+          const selectedVenueOpt = document.getElementById('bk-hall-option').value;
           if (pax < 1) {
             showToast('Guest count (PAX) must be at least 1.', 'error');
+            return;
+          }
+          if (selectedVenueOpt === 'vip_room' && pax > 15) {
+            showToast('VIP Room maximum capacity is 15 PAX.', 'error');
             return;
           }
           const conflict = findBookingConflict(date, startTime, hours, editId);
@@ -3056,6 +3814,11 @@
             showToast(`Time conflict with ${conflict.name} on ${date}!`, 'error');
             return;
           }
+
+          const bkStatusVal = document.getElementById('bk-status').value;
+          const bkAdvVal = bkStatusVal === 'Advance Paid'
+            ? Math.max(0, Number(document.getElementById('bk-advance-amount')?.value) || 0)
+            : 0;
 
           const record = {
             id: editId || ('bk-' + Date.now()),
@@ -3069,7 +3832,9 @@
             hallOption: document.getElementById('bk-hall-option').value,
             sound: document.getElementById('bk-sound').value,
             catering: document.getElementById('bk-catering').value,
-            status: document.getElementById('bk-status').value,
+            status: bkStatusVal,
+            advancePaidAmount: bkAdvVal,
+            outsideArea: Boolean(document.getElementById('bk-outside-area')?.checked),
             notes: document.getElementById('bk-notes').value.trim(),
             createdBy: currentUser || 'staff'
           };
@@ -3127,7 +3892,13 @@
             document.getElementById('bk-hall-option').value = bk.hallOption;
             document.getElementById('bk-sound').value = bk.sound;
             document.getElementById('bk-catering').value = bk.catering;
-            document.getElementById('bk-status').value = bk.status;
+            const normalizedBkStatus = (bk.status === 'Advance Paid' || (bk.status && bk.status.includes('Confirmed'))) ? 'Advance Paid' : 'Advance Not Paid';
+            document.getElementById('bk-status').value = normalizedBkStatus;
+            const bkAdvEditEl = document.getElementById('bk-advance-amount');
+            if (bkAdvEditEl) bkAdvEditEl.value = bk.advancePaidAmount ? String(bk.advancePaidAmount) : '';
+            toggleBookingAdvanceField();
+            const bkOutsideEdit = document.getElementById('bk-outside-area');
+            if (bkOutsideEdit) bkOutsideEdit.checked = !!bk.outsideArea;
             document.getElementById('bk-notes').value = bk.notes || '';
             updateBookingFormAlerts();
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -3138,10 +3909,32 @@
         });
 
         // Quotation Builder Inputs
+        document.querySelectorAll('.doc-type-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const dtype = btn.getAttribute('data-doc-type');
+            if (dtype) setDocumentType(dtype);
+          });
+        });
+
+        const settleFullBtn = document.getElementById('btn-settle-full-balance');
+        if (settleFullBtn) {
+          settleFullBtn.addEventListener('click', () => {
+            recalculateBill();
+            const c = latestCalculation;
+            const finalPaidEl = document.getElementById('inv-final-paid');
+            if (finalPaidEl && c) {
+              finalPaidEl.value = String(c.balanceAfterAdvance);
+              recalculateBill();
+              showToast('Full invoice balance marked as paid!');
+            }
+          });
+        }
+
         [
           'qt-customer', 'qt-phone', 'qt-date', 'qt-start', 'qt-hours', 'qt-pax',
-          'qt-hall-option', 'qt-sound', 'qt-plates-glass', 'qt-service-charge',
-          'qt-advance-paid', 'qt-order-notes'
+          'qt-hall-option', 'qt-opt2-below-mode', 'qt-sound', 'qt-plates-glass', 'qt-outside-area', 'qt-outside-area-rate', 'qt-service-charge',
+          'qt-advance-paid', 'qt-advance-amount', 'qt-order-notes', 'qt-extra-hall-hours',
+          'qt-extra-hall-fee', 'qt-discount', 'inv-payment-method', 'inv-final-paid'
         ].forEach(id => {
           const el = document.getElementById(id);
           if (el) {
@@ -3323,9 +4116,11 @@
           const action = btn.getAttribute('data-action');
           const id = btn.getAttribute('data-id');
           if (action === 'load-draft') {
-            loadDraftIntoBuilder(id);
+            loadDraftIntoBuilder(id, false);
+          } else if (action === 'make-invoice') {
+            loadDraftIntoBuilder(id, true);
           } else if (action === 'print-draft') {
-            loadDraftIntoBuilder(id);
+            loadDraftIntoBuilder(id, false);
             openPrintableQuotation();
           } else if (action === 'delete-draft') {
             const draft = savedDrafts.find(d => d.id === id);
@@ -3491,7 +4286,14 @@
         document.getElementById('qt-pax').value = String(bk.pax);
         document.getElementById('qt-hall-option').value = bk.hallOption;
         document.getElementById('qt-sound').value = bk.sound;
-        document.getElementById('qt-advance-paid').checked = bk.status.includes('Confirmed');
+        const qtOutsideImport = document.getElementById('qt-outside-area');
+        const qtOutsideRateImport = document.getElementById('qt-outside-area-rate');
+        if (qtOutsideImport) qtOutsideImport.checked = !!bk.outsideArea;
+        if (qtOutsideRateImport && !bk.outsideArea) qtOutsideRateImport.value = '12500';
+        const bkPaid = bk.status === 'Advance Paid' || (bk.status && bk.status.includes('Confirmed'));
+        document.getElementById('qt-advance-paid').checked = bkPaid;
+        const qtAdvInput = document.getElementById('qt-advance-amount');
+        if (qtAdvInput) qtAdvInput.value = bkPaid && bk.advancePaidAmount ? String(bk.advancePaidAmount) : '0';
         document.getElementById('qt-order-notes').value = bk.notes || '';
         recalculateBill();
         showToast(`Imported reservation for ${bk.name}`);
